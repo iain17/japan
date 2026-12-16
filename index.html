@@ -103,18 +103,39 @@
   .card h2 { margin: 0 0 10px; font-size: 19px; letter-spacing: -.015em; }
   .card h3 { margin: 16px 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 
-  /* Hero Photo Walkthrough Card */
+  /* Hero Photo Carousel */
   .walk-card { padding: 0; overflow: hidden; }
   .hero {
-    position: relative; height: 320px; background: #0f172a; overflow: hidden;
+    position: relative; height: 340px; background: #0f172a; overflow: hidden;
   }
   .hero img {
     width: 100%; height: 100%; object-fit: cover; display: block;
-    transition: transform .5s ease, opacity .25s ease;
+    transition: opacity .45s ease, transform .6s ease;
   }
   .hero::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(15,23,42,0.88) 0%, rgba(15,23,42,0.22) 55%, rgba(15,23,42,0.18) 100%);
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, rgba(15,23,42,0.9) 0%, rgba(15,23,42,0.18) 52%, rgba(15,23,42,0.22) 100%);
+  }
+  .hero-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(15,23,42,0.5); color: #fff; font-size: 16px; font-weight: 700;
+    cursor: pointer; backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center;
+  }
+  .hero-arrow:hover { background: rgba(15,23,42,0.85); }
+  .hero-arrow.prev { left: 12px; }
+  .hero-arrow.next { right: 12px; }
+  .hero-dots {
+    position: absolute; bottom: 16px; right: 18px; z-index: 3;
+    display: flex; gap: 6px; align-items: center;
+  }
+  .hero-dot {
+    width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 0;
+    background: rgba(255,255,255,0.42); cursor: pointer; transition: all .2s;
+  }
+  .hero-dot.active { width: 22px; background: #fff; }
+  .hero-caption {
+    font-size: 11.5px; color: rgba(255,255,255,0.82); margin-top: 4px;
   }
   .hero-top {
     position: absolute; top: 14px; left: 16px; right: 16px; z-index: 2;
@@ -151,10 +172,32 @@
   .walk-desc { font-size: 14.5px; color: #334155; margin: 0 0 14px; line-height: 1.55; }
   .transit-bar {
     background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px;
-    padding: 10px 13px; font-size: 13px; color: #1e3a8a; margin-bottom: 14px;
-    display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center;
+    padding: 11px 14px; font-size: 13px; color: #1e3a8a; margin-bottom: 14px;
+    display: flex; flex-direction: column; gap: 8px;
   }
-  .transit-bar strong { color: #1d4ed8; }
+  .transit-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .t-chip {
+    background: #fff; border: 1px solid #bfdbfe; color: #1e40af;
+    font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  }
+  .t-action {
+    margin-left: auto; font-size: 11.5px; font-weight: 700; color: #fff; background: var(--blue);
+    text-decoration: none; padding: 4px 10px; border-radius: 8px; white-space: nowrap;
+  }
+  .t-action:hover { background: #0052a3; }
+  .tl-bullets { margin: 4px 0 0; padding-left: 16px; font-size: 12.5px; color: #334155; line-height: 1.5; }
+  .tl-bullets li { margin-bottom: 2px; }
+  .stay-actions { display: flex; gap: 8px; margin-top: 6px; font-size: 11px; }
+  .stay-actions a { color: var(--blue); font-weight: 650; text-decoration: none; }
+  .stay-actions a:hover { text-decoration: underline; }
+  .tl-conn {
+    display: flex; align-items: center; gap: 8px; padding: 2px 14px;
+    font-size: 11.5px; font-weight: 650; color: var(--muted);
+  }
+  .tl-conn::before { content: "↓"; color: var(--blue); font-weight: 800; }
+  .stay-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; font-size: 11px; }
+  .stay-price { background: #f1f5f9; color: #0f172a; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+  .stay-avail { padding: 2px 7px; border-radius: 999px; font-weight: 700; }
   .why-bar {
     background: #f8fafc; border-left: 3px solid var(--teal); border-radius: 0 10px 10px 0;
     padding: 9px 12px; font-size: 12.5px; color: #334155; margin-bottom: 14px; line-height: 1.45;
@@ -477,18 +520,22 @@ const IMG = {
   kojohama: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Kojohama_spa_Hokuyo_roten.JPG/1280px-Kojohama_spa_Hokuyo_roten.JPG",
   marukoma: "https://upload.wikimedia.org/wikipedia/commons/d/d7/Mt._Fuppusi_from_Marukoma_spa.jpg",
   shikotsu: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Lake_Shikotsu_Mt_Eniwa-dake03n4272.jpg/1280px-Lake_Shikotsu_Mt_Eniwa-dake03n4272.jpg",
-  karurusu: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Karurusu_Onsengai_2011.JPG/1280px-Karurusu_Onsengai_2011.JPG",
+  karurusu: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Tsurunoyu_onsen_rotenburo.JPG/960px-Tsurunoyu_onsen_rotenburo.JPG",
   hoheikyo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Hoheikyo_spa_roten.JPG/1280px-Hoheikyo_spa_roten.JPG",
   jozankei: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/TsukimiBashi2004-12.jpg/1280px-TsukimiBashi2004-12.jpg",
   toya: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/130922_Lake_Toya_Toyako_Hokkaido_Japan03s3.jpg/1280px-130922_Lake_Toya_Toyako_Hokkaido_Japan03s3.jpg",
-  shiraoi: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/UPOPOY_202608.jpg/1280px-UPOPOY_202608.jpg",
-  biei: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/%E5%9B%9B%E5%AD%A3%E5%BD%A9%E3%81%AE%E4%B8%98-01.JPG/1280px-%E5%9B%9B%E5%AD%A3%E5%BD%A9%E3%81%AE%E4%B8%98-01.JPG",
-  sounkyo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Sounkyo_Promenade.JPG/1280px-Sounkyo_Promenade.JPG",
+  shiraoi: "https://media.hoshinoresorts.com/image/authenticated/s--6A7VvR_g--/c_fill,g_auto,h_810,w_1440/f_auto,q_auto/v1652081665/kai/kaiporoto/images/kaiporoto_exterior2_gallery.jpg",
+  poroto_bath: "https://media.hoshinoresorts.com/image/authenticated/s--9zZvg2YE--/c_fill,g_auto,h_520,w_780/f_auto,q_auto/v1652081665/kai/kaiporoto/images/kaiporoto_hotspring3_gallery.jpg",
+  poroto_fire: "https://media.hoshinoresorts.com/image/authenticated/s--QsAXtg_Z--/c_fill,g_auto,h_520,w_780/f_auto,q_auto/v1652081666/kai/kaiporoto/images/kaiporoto_lobby4_gallery.jpg",
+  biei: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Biei_Blue-pond.jpg/960px-Biei_Blue-pond.jpg",
+  sounkyo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Furano_Snow_Resort_view1.JPG/960px-Furano_Snow_Resort_view1.JPG",
   cts: "https://upload.wikimedia.org/wikipedia/commons/e/e0/New_Chitose_Airport.jpg",
   akj: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/140724_Asahikawa_Airport_Hokkaido_Japan01s3.JPG/1280px-140724_Asahikawa_Airport_Hokkaido_Japan01s3.JPG",
   ramen: "https://upload.wikimedia.org/wikipedia/commons/2/25/Sapporo_miso_ramen.jpg",
   moiwa: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/City_nightscape_of_Sapporo_from_Mt._Moiwa_20260703a.jpg/960px-City_nightscape_of_Sapporo_from_Mt._Moiwa_20260703a.jpg",
-  chikyu: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/%E5%9C%B0%E7%90%83%E5%B2%AC_-_panoramio.jpg/960px-%E5%9C%B0%E7%90%83%E5%B2%AC_-_panoramio.jpg",
+  chikyu: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/CAPE_CHIKYU.JPG/960px-CAPE_CHIKYU.JPG",
+  chikyu_lh: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/CAPE_CHIKYU_LIGHTHOUSE.JPG/960px-CAPE_CHIKYU_LIGHTHOUSE.JPG",
+  snowfest_night: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Sapporo_Snow_Festival_Odori-Site_At_Night_Panorama_1.jpg/960px-Sapporo_Snow_Festival_Odori-Site_At_Night_Panorama_1.jpg",
   oyunuma: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Oyunuma_Pond%2C_Noboribetsu_Onsen%2C_Hokkaido%2C_April_2023_02.jpg/960px-Oyunuma_Pond%2C_Noboribetsu_Onsen%2C_Hokkaido%2C_April_2023_02.jpg",
   usuzan: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/130922_Usuzan_Ropeway_Sobetsu_Hokkaido_Japan01s3.jpg/1280px-130922_Usuzan_Ropeway_Sobetsu_Hokkaido_Japan01s3.jpg",
   otaru: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Otaru_yukiakari_no_michi.jpg/1280px-Otaru_yukiakari_no_michi.jpg",
@@ -499,7 +546,7 @@ const IMG = {
   shikotsu2: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Lake_Shikotsu_Mt_Monbetsu03n3200.jpg/960px-Lake_Shikotsu_Mt_Monbetsu03n3200.jpg",
   showa: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/130922_Showa-shinzan_Sobetsu_Hokkaido_Japan01s3.jpg/960px-130922_Showa-shinzan_Sobetsu_Hokkaido_Japan01s3.jpg",
   usu: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/%E6%9C%89%E7%8F%A0%E5%B1%B1.jpg/960px-%E6%9C%89%E7%8F%A0%E5%B1%B1.jpg",
-  buddha: "https://www.takinoreien.com/files/libs/8947/20210406083035812.jpg",
+  buddha: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Chapel_on_the_water_2012.jpg/960px-Chapel_on_the_water_2012.jpg",
   yamadera: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Risshaku-ji_konponchudo.jpg/960px-Risshaku-ji_konponchudo.jpg",
   ginzan: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Evening_twilight_in_Ginzan_Onsen_town_January_2022_A.jpg/960px-Evening_twilight_in_Ginzan_Onsen_town_January_2022_A.jpg",
   zao: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Mt._Zao_snow_monsters_%2851843220026%29.jpg/960px-Mt._Zao_snow_monsters_%2851843220026%29.jpg",
@@ -507,9 +554,11 @@ const IMG = {
   hirosaki: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Hirosaki-castle-winter.JPG/960px-Hirosaki-castle-winter.JPG",
   kakunodate: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Bukeyashiki_Street_in_Kakunodate_20060506.jpg/960px-Bukeyashiki_Street_in_Kakunodate_20060506.jpg",
   tazawa: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Lake_Tazawa_and_Kansa-g%C5%AB_20210213.jpg/960px-Lake_Tazawa_and_Kansa-g%C5%AB_20210213.jpg",
-  nyuto: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Pathway_to_the_Qkamura_Nyuto_Onsenkyo.jpg/960px-Pathway_to_the_Qkamura_Nyuto_Onsenkyo.jpg",
+  nyuto: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Tsuru-no-yu_Onsen_in_Feb_2015.jpg/960px-Tsuru-no-yu_Onsen_in_Feb_2015.jpg",
+  nyuto_bath: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Tsurunoyu_onsen_rotenburo.JPG/960px-Tsurunoyu_onsen_rotenburo.JPG",
   chusonji: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/230728_Chusonji_Hiraizumi_Iwate_pref_Japan01s3.jpg/960px-230728_Chusonji_Hiraizumi_Iwate_pref_Japan01s3.jpg",
-  kaitsugaru: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Kai_Tsugaru_Owani_Onsen_Aomori_pref_Japan01s5.jpg/960px-Kai_Tsugaru_Owani_Onsen_Aomori_pref_Japan01s5.jpg",
+  kaitsugaru: "https://media.hoshinoresorts.com/image/authenticated/s--8wpz8G_f--/c_fill,g_auto,h_810,w_1440/f_auto,q_auto/v1652081751/kai/kaitsugaru/images/KAITsugaru_exterior2.jpg",
+  kai_apple: "https://media.hoshinoresorts.com/image/authenticated/s---7mPFisd--/c_fill,g_auto,h_520,w_780/f_auto,q_auto/v1653999888/%E7%95%8C_%E6%B4%A5%E8%BB%BD_%E5%A4%A7%E6%B5%B4%E5%A0%B4_%E3%82%8A%E3%82%93%E3%81%94%E6%B9%AF_%E5%86%AC_%EF%BC%95_ddd2ji.jpg",
   hirosaki_stn: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Hirosaki_station_20110809.jpg/960px-Hirosaki_station_20110809.jpg",
   morioka_stn: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Morioka-STA_South.jpg/960px-Morioka-STA_South.jpg",
   motsuji: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/230728_Motsuji_Hiraizumi_Iwate_pref_Japan37s3.jpg/960px-230728_Motsuji_Hiraizumi_Iwate_pref_Japan37s3.jpg",
@@ -519,7 +568,7 @@ const IMG = {
   shikaribetsu: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/%E7%99%BD%E9%9B%B2%E5%B1%B1%E3%81%8B%E3%82%89%EF%BC%88The_view_from_the_Mt.Hakuun%EF%BC%89_-_panoramio.jpg/960px-%E7%99%BD%E9%9B%B2%E5%B1%B1%E3%81%8B%E3%82%89%EF%BC%88The_view_from_the_Mt.Hakuun%EF%BC%89_-_panoramio.jpg",
   blue_pond: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Biei_Blue-pond.jpg/960px-Biei_Blue-pond.jpg",
   yt_shikotsu_night: "frames/shikotsu_ice_night.jpg",
-  yt_otaru: "frames/otaru_snowlight.jpg",
+  yt_otaru: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Otaru_yukiakari_no_michi.jpg/1280px-Otaru_yukiakari_no_michi.jpg",
   yt_toya: "frames/toya_winter.jpg",
   takayama_inari: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Takayama_Inari_Shrine.JPG/960px-Takayama_Inari_Shrine.JPG",
   yamagata_stn: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/JR_East_Yamagata_Station_East_Exit%2C_Yamagata_Pref.jpg/960px-JR_East_Yamagata_Station_East_Exit%2C_Yamagata_Pref.jpg",
@@ -1203,6 +1252,37 @@ const PLACE_COORDS = {
   "Musashibo Hiraizumi": [38.9942, 141.1060]
 };
 
+const HOTEL_INFO = {
+  "Nakamuraya Ryokan": { price: "~€160–€240/nt", avail: "Tight (Snow Fest)", cls: "b-high" },
+  "SappoLodge": { price: "~€80–€140/nt", avail: "Tight (Snow Fest)", cls: "b-high" },
+  "JR Tower Hotel Nikko": { price: "~€260–€420/nt", avail: "Book ASAP", cls: "b-high" },
+  "Sapporo Grand Hotel": { price: "~€220–€360/nt", avail: "Book ASAP", cls: "b-high" },
+  "Toyoko Inn Sapporo Station": { price: "~€90–€150/nt", avail: "Fast Sellout", cls: "b-high" },
+  "Kyukamura Shikotsuko": { price: "~€210–€300/nt (2 meals)", avail: "Moderate", cls: "b-med" },
+  "Lake Shikotsu Tsuruga Mizu no Uta": { price: "~€420–€600/nt (2 meals)", avail: "Tight", cls: "b-med" },
+  "Marukoma Onsen Ryokan": { price: "~€220–€330/nt (2 meals)", avail: "Small · Book Early", cls: "b-high" },
+  "Kojohama Onsen Hotel": { price: "~€160–€250/nt (2 meals)", avail: "Good Avail", cls: "b-low" },
+  "Hoshino Resorts KAI Poroto": { price: "~€420–€620/nt (2 meals)", avail: "42 rms · Book Early", cls: "b-med" },
+  "Karurusu Onsen Suzuki Ryokan": { price: "~€150–€220/nt (2 meals)", avail: "Tiny · Book Early", cls: "b-med" },
+  "Jozankei Tsuruga Resort Mori no Uta": { price: "~€380–€550/nt (2 meals)", avail: "Moderate", cls: "b-med" },
+  "Suizantei Jozankei": { price: "~€280–€420/nt (2 meals)", avail: "Moderate", cls: "b-med" },
+  "Shogetsu Grand Hotel": { price: "~€200–€300/nt (2 meals)", avail: "Good Avail", cls: "b-low" },
+  "The Lake View Toya Nonokaze": { price: "~€280–€440/nt (2 meals)", avail: "Good Avail", cls: "b-low" },
+  "Toya Kohantei": { price: "~€170–€260/nt (2 meals)", avail: "Good Avail", cls: "b-low" },
+  "Noboribetsu Takinoya": { price: "~€500–€750/nt (2 meals)", avail: "Tiny · Book Months Ahead", cls: "b-high" },
+  "Shikaribetsu Kohan Onsen Hotel Fusui": { price: "~€180–€270/nt (2 meals)", avail: "Tight (Igloo Fest)", cls: "b-high" },
+  "Hoshino Resorts Tomamu The Tower": { price: "~€280–€450/nt", avail: "Ski Peak", cls: "b-med" },
+  "JR Inn Asahikawa": { price: "~€80–€130/nt", avail: "Good Avail", cls: "b-low" },
+  "Biei Shirogane Onsen Hotel Park Hills": { price: "~€160–€250/nt (2 meals)", avail: "Moderate", cls: "b-med" },
+  "Zao Onsen Ryokan": { price: "~€180–€300/nt (2 meals)", avail: "Ski Peak", cls: "b-med" },
+  "Ginzan Onsen Ryokan": { price: "~€320–€550/nt (2 meals)", avail: "Very Scarce (12 inns)", cls: "b-high" },
+  "Higashiyama Onsen Aizu": { price: "~€170–€280/nt (2 meals)", avail: "Good Avail", cls: "b-low" },
+  "Hoshino Resorts KAI Tsugaru": { price: "~€380–€560/nt (2 meals)", avail: "40 rms · Book Early", cls: "b-med" },
+  "Tsurunoyu Onsen Nyuto": { price: "~€140–€220/nt (2 meals)", avail: "Very Scarce (Phone/Early)", cls: "b-high" },
+  "Kyukamura Nyuto Onsenkyo": { price: "~€190–€280/nt (2 meals)", avail: "Moderate", cls: "b-med" },
+  "Musashibo Hiraizumi": { price: "~€150–€230/nt (2 meals)", avail: "Good Avail", cls: "b-low" }
+};
+
 const POIS = {
   onsen: [
     { name: "Marukoma Onsen", coords: [42.7905, 141.3125], note: "Quiet · Lake-level outdoor snow bath" },
@@ -1373,11 +1453,64 @@ function closeClip() {
 }
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeClip(); });
 
+let heroSlides = [];
+let heroIdx = 0;
+let heroTimer = null;
+
+function setHeroSlide(idx) {
+  if (!heroSlides.length) return;
+  heroIdx = (idx + heroSlides.length) % heroSlides.length;
+  const img = document.getElementById("hero-img");
+  const cap = document.getElementById("hero-caption");
+  if (img) img.src = heroSlides[heroIdx].src;
+  if (cap) cap.textContent = `${heroIdx + 1}/${heroSlides.length} · ${heroSlides[heroIdx].caption}`;
+  document.querySelectorAll(".hero-dot").forEach((d, i) => d.classList.toggle("active", i === heroIdx));
+}
+function nextHero(delta, e) {
+  if (e) e.stopPropagation();
+  setHeroSlide(heroIdx + delta);
+  restartHeroTimer();
+}
+function restartHeroTimer() {
+  if (heroTimer) clearInterval(heroTimer);
+  if (heroSlides.length > 1) {
+    heroTimer = setInterval(() => setHeroSlide(heroIdx + 1), 4500);
+  }
+}
+
+function formatTransitChips(text, r) {
+  const parts = text.split("·").map(p => p.trim()).filter(Boolean);
+  let actionUrl = "https://www.google.com/maps";
+  let actionLabel = "🗺️ Directions ↗";
+  if (text.includes("✈️")) {
+    actionUrl = "https://www.google.com/travel/flights?q=Flights+from+HND+to+CTS+February+2027";
+    actionLabel = "✈️ Check Flights ↗";
+  } else if (text.includes("🚆")) {
+    actionUrl = "https://www.jreast.co.jp/multi/en/pass/eastpass_t.html";
+    actionLabel = "🚆 JR East Pass / Trains ↗";
+  } else if (text.includes("🚗")) {
+    actionUrl = "https://rent.toyota.co.jp/global_eng/";
+    actionLabel = "🚗 Check 4WD Cars ↗";
+  }
+  return `<div class="transit-bar">
+    <div class="transit-chips">
+      ${parts.map(p => `<span class="t-chip">${p}</span>`).join("")}
+      <a class="t-action" target="_blank" rel="noopener" href="${actionUrl}">${actionLabel}</a>
+    </div>
+  </div>`;
+}
+
 function renderWalkthrough() {
   const r = getRoute();
   const s = r.steps[activeStepIdx];
-  // If the user swapped a timeline option away from default, feature that chosen option in the Hero!
-  let heroImg = s.img;
+  const seen = new Set();
+  heroSlides = [];
+  const pushSlide = (src, caption) => {
+    if (!src || seen.has(src)) return;
+    seen.add(src);
+    heroSlides.push({ src, caption });
+  };
+
   let heroTitle = s.title;
   if (s.timeline) {
     s.timeline.forEach((t, ti) => {
@@ -1385,15 +1518,41 @@ function renderWalkthrough() {
         const ai = tlChoices[`${r.id}-${activeStepIdx}-${ti}`] || 0;
         if (ai > 0 && t.alts[ai]) {
           const chosen = t.alts[ai];
-          if (chosen.imgs && chosen.imgs[0]) heroImg = chosen.imgs[0];
+          (chosen.imgs || []).forEach(u => pushSlide(u, chosen.title));
           heroTitle = chosen.title;
         }
       }
     });
   }
+  pushSlide(s.img, s.title);
+  if (s.timeline) {
+    s.timeline.forEach((t, ti) => {
+      const ai = (t.alts && t.alts.length) ? (tlChoices[`${r.id}-${activeStepIdx}-${ti}`] || 0) : -1;
+      const cur = ai >= 0 ? t.alts[ai] : t;
+      (cur.imgs || (cur.img ? [cur.img] : [])).forEach(u => pushSlide(u, `${t.time} · ${cur.title}`));
+    });
+  }
+  // Add distinct curated bonus shots for rich alternating variety
+  if (r.id === "t2" && activeStepIdx === 0) pushSlide(IMG.kai_apple, "KAI Tsugaru · Winter Apple Cypress Bath");
+  if (r.id === "t2" && activeStepIdx === 1) pushSlide(IMG.nyuto_bath, "Nyūtō Onsen · Steaming Milky Snow Bath");
+  if ((r.id === "a" || r.id === "ab") && activeStepIdx === 0) pushSlide(IMG.snowfest_night, "Odori Park · Illuminated Snow Festival at Night");
+  if ((r.id === "a" || r.id === "ab") && activeStepIdx === 2) { pushSlide(IMG.poroto_bath, "KAI Poroto · Lakeside Infinity Hot Spring"); pushSlide(IMG.poroto_fire, "KAI Poroto · Fireplace Lounge"); }
+  if (r.id === "a" && activeStepIdx === 2) pushSlide(IMG.chikyu_lh, "Cape Chikyū · Pacific Cliff Lighthouse");
+
+  heroIdx = 0;
+  const checkIn = `2027-02-0${6 + activeStepIdx}`;
+  const checkOut = `2027-02-0${7 + activeStepIdx}`;
+
   document.getElementById("walkthrough").innerHTML = `
     <div class="hero">
-      <img src="${heroImg}" alt="${heroTitle}" />
+      <img id="hero-img" src="${heroSlides[0].src}" alt="${heroTitle}" />
+      ${heroSlides.length > 1 ? `
+        <button type="button" class="hero-arrow prev" onclick="nextHero(-1, event)" aria-label="Previous photo">‹</button>
+        <button type="button" class="hero-arrow next" onclick="nextHero(1, event)" aria-label="Next photo">›</button>
+        <div class="hero-dots">
+          ${heroSlides.map((_, i) => `<button type="button" class="hero-dot ${i === 0 ? "active" : ""}" onclick="setHeroSlide(${i});restartHeroTimer()" aria-label="Photo ${i+1}"></button>`).join("")}
+        </div>
+      ` : ""}
       <div class="hero-top">
         <span class="badge b-glass">Step ${activeStepIdx + 1} of ${r.steps.length} · ${s.drive}</span>
         <span class="badge ${s.busyClass}">${s.busy}</span>
@@ -1401,6 +1560,7 @@ function renderWalkthrough() {
       <div class="hero-bottom">
         <div class="hero-step">${s.day} · ${r.name}</div>
         <div class="hero-title">${heroTitle}</div>
+        ${heroSlides.length > 1 ? `<div id="hero-caption" class="hero-caption">1/${heroSlides.length} · ${heroSlides[0].caption}</div>` : ""}
       </div>
     </div>
     <div class="walk-body">
@@ -1413,7 +1573,7 @@ function renderWalkthrough() {
         </div>
         <button class="nav-btn primary" onclick="goStep(1)" ${activeStepIdx === r.steps.length - 1 ? "disabled" : ""}>Next Step →</button>
       </div>
-      ${s.transit ? `<div class="transit-bar"><strong>${s.transit}</strong></div>` : ""}
+      ${s.transit ? formatTransitChips(s.transit, r) : ""}
       ${s.why ? `<div class="why-bar">💡 ${s.why}</div>` : ""}
       <p class="walk-desc">${s.body}</p>
       ${(s.timeline && s.timeline.length) ? `<div class="tl">${s.timeline.map((t, ti) => {
@@ -1422,7 +1582,9 @@ function renderWalkthrough() {
         const cur = altIdx >= 0 ? t.alts[altIdx] : t;
         const pics = cur.imgs || (cur.img ? [cur.img] : []);
         const vid = cur.video || t.video;
-        return `<div class="tl-item" onclick="focusPlace('${cur.title.replace(/'/g, "\\'")}', [${cur.coords[0]}, ${cur.coords[1]}], '${t.time} · ${cur.text.replace(/'/g, "\\'")}', this)">
+        const bullets = cur.text.split(/[;.]\s+/).map(x => x.replace(/\.$/, "").trim()).filter(Boolean);
+        const conn = ti > 0 ? `<div class="tl-conn" id="conn-${ti}">Calculating travel time…</div>` : "";
+        return `${conn}<div class="tl-item" onclick="focusPlace('${cur.title.replace(/'/g, "\\'")}', [${cur.coords[0]}, ${cur.coords[1]}], '${t.time} · ${cur.text.replace(/'/g, "\\'")}', this)">
           ${vid ? `<div class="tl-photos ${pics.length > 1 ? "" : "one"}"><video class="tl-thumb" src="${vid}" poster="${pics[0] || ""}" autoplay loop muted playsinline></video>${pics.length > 1 ? `<img class="tl-thumb" src="${pics[1]}" alt="${cur.title}" loading="lazy" />` : ""}</div>`
                 : (pics.length ? `<div class="tl-photos ${pics.length === 1 ? "one" : ""}">${pics.map(u => `<img class="tl-thumb" src="${u}" alt="${cur.title}" loading="lazy" />`).join("")}</div>` : "")}
           <div class="tl-head">
@@ -1430,40 +1592,40 @@ function renderWalkthrough() {
             <span class="tl-title">${cur.title}</span>
             ${t.fame ? `<span class="tl-fame ${t.fameClass}">${t.fame}</span>` : ""}
           </div>
-          <div class="tl-text">${cur.text}</div>
+          <ul class="tl-bullets">${bullets.map(b => `<li>${b}</li>`).join("")}</ul>
           ${(t.alts && t.alts.length) ? `<div class="tl-alts">${t.alts.map((a, ai) => `
             <button type="button" class="tl-alt ${ai === altIdx ? "active" : ""}" onclick="pickAlt('${slotKey}', ${ai}, event)">${a.label}</button>
           `).join("")}</div>` : ""}
-          ${(t.clips && t.clips.length) ? `<div class="tl-clips">${t.clips.map(c => `
-            <button type="button" class="clip-btn" onclick="openClip('${c.label.replace(/'/g, "\\'")}', '${c.vid}', ${c.start}, event)">▶ ${c.label}</button>
-          `).join("")}</div>` : ""}
+          <div class="tl-clips">
+            <a class="plink" style="font-size:11px;padding:3px 8px" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cur.title + ' Japan')}">📍 Maps &amp; Reviews ↗</a>
+            ${(t.clips && t.clips.length) ? t.clips.map(c => `
+              <button type="button" class="clip-btn" onclick="openClip('${c.label.replace(/'/g, "\\'")}', '${c.vid}', ${c.start}, event)">▶ ${c.label}</button>
+            `).join("") : ""}
+          </div>
         </div>`;
       }).join("")}</div>` : ""}
-      ${(s.things && s.things.length && !(s.timeline && s.timeline.length)) ? `<div class="walk-stay" style="background:var(--teal-soft)">
-        🥾 <strong>Walks &amp; stops along the way</strong> <span style="color:var(--muted);font-size:11.5px">(click to highlight on map)</span>
-        <div class="stay-grid">${s.things.map(t => `
-          <button type="button" class="stay-opt" onclick="focusPlace('${t.name.replace(/'/g, "\\'")}', [${t.coords[0]}, ${t.coords[1]}], '${t.note.replace(/'/g, "\\'")}', this)">
-            <strong>🥾 ${t.name}</strong>
-            <span>${t.note}</span>
-          </button>
-        `).join("")}</div>
-      </div>` : ""}
       <div class="walk-stay">
-        🛏️ <strong>Where you'll stay</strong> <span style="color:var(--muted);font-size:11.5px">(click to select &amp; update map route)</span>: ${s.stay}
+        🛏️ <strong>Where you'll stay</strong> <span style="color:var(--muted);font-size:11.5px">(click card to update map route · direct booking links inside)</span>: ${s.stay}
         ${(s.stays && s.stays.length) ? `<div class="stay-grid">${s.stays.map((h, hi) => {
           const c = PLACE_COORDS[h.name] || s.coords;
           const dayKey = `${r.id}-${activeStepIdx}`;
           const selIdx = stayChoices[dayKey] || 0;
-          return `<button type="button" class="stay-opt ${hi === selIdx ? "selected" : ""}" onclick="pickStay('${dayKey}', ${hi}, '${h.name.replace(/'/g, "\\'")}', [${c[0]}, ${c[1]}], '${h.note.replace(/'/g, "\\'")}', this)">
-            <strong>📍 ${h.name}</strong>
+          const bkUrl = `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(h.name + " Japan")}&checkin=${checkIn}&checkout=${checkOut}&group_adults=2`;
+          const gmUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + " Japan")}`;
+          const info = HOTEL_INFO[h.name] || { price: "~€160–€260/nt", avail: "Check Feb", cls: "b-med" };
+          return `<div class="stay-opt ${hi === selIdx ? "selected" : ""}" onclick="pickStay('${dayKey}', ${hi}, '${h.name.replace(/'/g, "\\'")}', [${c[0]}, ${c[1]}], '${h.note.replace(/'/g, "\\'")}', this)">
+            <strong>🏨 ${h.name}</strong>
             <span>${h.note}</span>
-          </button>`;
+            <div class="stay-meta">
+              <span class="stay-price">${info.price}</span>
+              <span class="stay-avail ${info.cls}">${info.avail}</span>
+            </div>
+            <div class="stay-actions" onclick="event.stopPropagation()">
+              <a target="_blank" rel="noopener" href="${bkUrl}">Check live Feb rooms ↗</a>
+              <a target="_blank" rel="noopener" href="${gmUrl}">Google Maps ↗</a>
+            </div>
+          </div>`;
         }).join("")}</div>` : ""}
-      </div>
-      <div class="day-links">
-        ${s.places.map(p => `
-          <a class="plink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p + ' Japan')}">📍 ${p} ↗</a>
-        `).join("")}
       </div>
       <div class="stats">
         <div class="stat"><div class="stat-label">Total Drive</div><div class="stat-val">${r.driveTotal}</div></div>
@@ -1473,6 +1635,7 @@ function renderWalkthrough() {
       </div>
     </div>
   `;
+  restartHeroTimer();
 }
 
 const osrmCache = {};
@@ -1516,7 +1679,7 @@ function getRouteChain(r) {
         const slotKey = `${r.id}-${si}-${ti}`;
         const altIdx = (t.alts && t.alts.length) ? (tlChoices[slotKey] || 0) : -1;
         const cur = altIdx >= 0 ? t.alts[altIdx] : t;
-        pts.push({ coords: cur.coords, label: cur.title, dayIdx: si });
+        pts.push({ coords: cur.coords, label: cur.title, dayIdx: si, tlIdx: ti });
       });
     } else {
       pts.push({ coords: s.coords, label: s.title, dayIdx: si });
@@ -1628,7 +1791,17 @@ async function renderMap(flyToStep = true) {
     const toPt = chain[idx + 1];
     const fromPt = chain[idx];
     const isActive = (toPt.dayIdx === activeStepIdx);
-    if (isActive) { dayKm += leg.km; dayMins += leg.mins; }
+    if (isActive) {
+      dayKm += leg.km; dayMins += leg.mins;
+      if (toPt.tlIdx > 0) {
+        const cEl = document.getElementById(`conn-${toPt.tlIdx}`);
+        if (cEl) {
+          if (r.dashed) cEl.textContent = `🚆 Train / Shuttle leg`;
+          else if (leg.km <= 1) cEl.textContent = `🚶 Short walk (~5–15 min · ${Math.max(leg.km, 0.3)} km)`;
+          else cEl.textContent = `🚗 ~${Math.round(leg.mins * 1.15)} min winter drive (${leg.km} km · ~${leg.mins}m dry)`;
+        }
+      }
+    }
     L.polyline(leg.pts, { color: "#ffffff", weight: isActive ? 7.5 : 5, opacity: isActive ? 0.9 : 0.65 }).addTo(routeLayer);
     const timeLabel = leg.mins ? `🚗 ${leg.mins} min (${leg.km} km)` : "🚆 Transit";
     L.polyline(leg.pts, {
