@@ -546,7 +546,8 @@ const IMG = {
   shikotsu2: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Lake_Shikotsu_Mt_Monbetsu03n3200.jpg/960px-Lake_Shikotsu_Mt_Monbetsu03n3200.jpg",
   showa: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/130922_Showa-shinzan_Sobetsu_Hokkaido_Japan01s3.jpg/960px-130922_Showa-shinzan_Sobetsu_Hokkaido_Japan01s3.jpg",
   usu: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/%E6%9C%89%E7%8F%A0%E5%B1%B1.jpg/960px-%E6%9C%89%E7%8F%A0%E5%B1%B1.jpg",
-  buddha: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Chapel_on_the_water_2012.jpg/960px-Chapel_on_the_water_2012.jpg",
+  buddha: "frames/buddha_snow.jpg",
+  buddha_tunnel: "frames/buddha_tunnel.jpg",
   yamadera: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Risshaku-ji_konponchudo.jpg/960px-Risshaku-ji_konponchudo.jpg",
   ginzan: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Evening_twilight_in_Ginzan_Onsen_town_January_2022_A.jpg/960px-Evening_twilight_in_Ginzan_Onsen_town_January_2022_A.jpg",
   zao: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Mt._Zao_snow_monsters_%2851843220026%29.jpg/960px-Mt._Zao_snow_monsters_%2851843220026%29.jpg",
@@ -574,7 +575,8 @@ const IMG = {
   yamagata_stn: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/JR_East_Yamagata_Station_East_Exit%2C_Yamagata_Pref.jpg/960px-JR_East_Yamagata_Station_East_Exit%2C_Yamagata_Pref.jpg",
   koriyama_stn: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/260801_Koriyama_Station_Koriyama_Fukushima_pref_Japan02s3.jpg/960px-260801_Koriyama_Station_Koriyama_Fukushima_pref_Japan02s3.jpg",
   tokyo_stn: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Tokyo-STA_Marunouchi-Entrance_2023.jpg/960px-Tokyo-STA_Marunouchi-Entrance_2023.jpg",
-  haguro: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Five_tier_pagoda_at_Mt._Haguro_2006-10-29.jpg/960px-Five_tier_pagoda_at_Mt._Haguro_2006-10-29.jpg"
+  haguro: "frames/haguro_torii_snow.jpg",
+  haguro_cedars: "frames/haguro_cedars_snow.jpg"
 };
 const VID = {
   shikotsu_night: "clips/shikotsu_ice_night.mp4",
@@ -584,7 +586,7 @@ const VID = {
 const ROUTES = [
   {
     id: "a", name: "Pacific & Caldera", badge: "Easy Roads", badgeClass: "b-low",
-    driveTotal: "272 km · ~5h winter", snowRisk: "Easy", crowds: "Very quiet Sun–Tue", drop: "CTS Airport", color: "#0066cc",
+    driveTotal: "272 km · ~5h winter", snowRisk: "Easy", crowds: "Packed Sat · Busy midday · Calm eves", drop: "CTS Airport", color: "#0066cc",
     flightIn: { from: [35.5494, 139.7798], to: [42.7752, 141.6923], label: "✈️ HND → CTS (1h35 · ANA/JAL/Air Do · ~€70–€115 pp)" },
     flightOut: { from: [42.7752, 141.6923], to: [33.5859, 130.4507], label: "✈️ CTS → Fukuoka FUK (~15:00 · 2h35 · ~€80–€130 pp; alt: CTS → HND 1h40)" },
     path: [[43.0687,141.3508],[42.985,141.525],[42.825,141.615],[42.636,141.603],[42.553,141.352],[42.4631,141.2275],[42.4979,141.1489],[42.553,141.352],[42.665,141.480],[42.7697,141.3282],[42.820,141.550],[42.7752,141.6923]],
@@ -643,9 +645,9 @@ const ROUTES = [
         body: "Leave the city crowds behind via Hill of the Buddha, then take the flat Do-O Expressway via Chitose IC → Rt 16 into Shikotsu Kohan (avoids the winding snowy Rt 453 mountain road).",
         timeline: [
           { time: "10:00", title: "Pick up 4WD at Sapporo Station → Drive South", imgs: [IMG.sapporo_stn], coords: [43.0703, 141.3528], text: "Grab your 4WD + ETC card; after Hill of the Buddha, hop on Do-O Expressway via Chitose IC → Rt 16 (easier than Rt 453)." },
-          { time: "10:45", fame: "Quiet Gem", fameClass: "f-gem", title: "Hill of the Buddha (Tadao Ando)", imgs: [IMG.buddha], coords: [42.9203, 141.3636], text: "30 min south of Sapporo: walk the snow-covered concrete tunnel to a giant 13.5m stone Buddha framed by winter sky.",
+          { time: "10:45", fame: "Quiet Gem", fameClass: "f-gem", title: "Hill of the Buddha (Tadao Ando)", imgs: [IMG.buddha, IMG.buddha_tunnel], coords: [42.9203, 141.3636], text: "30 min south of Sapporo: walk the snow-covered concrete tunnel to a giant 13.5m stone Buddha framed by winter sky.",
             alts: [
-              { label: "🏛️ Hill of Buddha", title: "Hill of the Buddha (Tadao Ando)", imgs: [IMG.buddha], coords: [42.9203, 141.3636], text: "30 min south of Sapporo: walk the snow-covered concrete tunnel to a giant 13.5m stone Buddha framed by winter sky." },
+              { label: "🏛️ Hill of Buddha", title: "Hill of the Buddha (Tadao Ando)", imgs: [IMG.buddha, IMG.buddha_tunnel], coords: [42.9203, 141.3636], text: "30 min south of Sapporo: walk the snow-covered concrete tunnel to a giant 13.5m stone Buddha framed by winter sky." },
               { label: "❄️ Ashiribetsu Falls Walk", title: "Takino Park → Frozen Ashiribetsu Waterfall", imgs: [IMG.shikotsu2], coords: [42.9180, 141.3830], text: "Right next door: 2.5 km groomed forest walk to a 26m frozen waterfall (snowshoes rentable)." },
               { label: "🛷 200m Snow Tubing", title: "200m Snow Tubing at Takino Snow World", imgs: [IMG.shikotsu2], coords: [42.9180, 141.3830], text: "Japan's longest 200m snow-tubing hill with a magic-carpet lift — zero ski skill needed, pure fun together!" }
             ]
@@ -726,7 +728,7 @@ const ROUTES = [
   },
   {
     id: "ab", name: "Jozankei Candles + Coast", badge: "Snow Candles", badgeClass: "b-low",
-    driveTotal: "~4h total", snowRisk: "Low–Mod", crowds: "Quiet Sun–Tue", drop: "CTS Airport", color: "#0284c7",
+    driveTotal: "~4h drive", snowRisk: "Low–Mod", crowds: "Packed Sat · Calm Sun eve & Mon", drop: "CTS Airport", color: "#0284c7",
     flightIn: { from: [35.5494, 139.7798], to: [42.7752, 141.6923], label: "✈️ HND → CTS (1h35 · ~€70–€115 pp)" },
     flightOut: { from: [42.7752, 141.6923], to: [33.5859, 130.4507], label: "✈️ CTS → Fukuoka FUK (~15:00 · 2h35)" },
     steps: [
@@ -801,7 +803,7 @@ const ROUTES = [
   },
   {
     id: "b", name: "Jozankei & Lake Tōya", badge: "Scenic Lakes", badgeClass: "b-med",
-    driveTotal: "~4.5h total", snowRisk: "Moderate", crowds: "Quiet at Tōya", drop: "CTS Airport", color: "#0d9488",
+    driveTotal: "~4.5h drive", snowRisk: "Moderate", crowds: "Packed Sat · Moderate Sun · Quiet Mon", drop: "CTS Airport", color: "#0d9488",
     flightIn: { from: [35.5494, 139.7798], to: [42.7752, 141.6923], label: "✈️ HND → CTS (1h35 · ~€70–€115 pp)" },
     flightOut: { from: [42.7752, 141.6923], to: [33.5859, 130.4507], label: "✈️ CTS → Fukuoka FUK (~15:00 · 2h35)" },
     path: [[43.0687,141.3508],[42.9665,141.1642],[42.985,141.525],[42.636,141.603],[42.463,141.227],[42.470,140.865],[42.5646,140.8168],[42.470,140.865],[42.636,141.603],[42.7752,141.6923]],
@@ -904,7 +906,7 @@ const ROUTES = [
   },
   {
     id: "c", name: "Train & Shuttle", badge: "No Driving", badgeClass: "b-low",
-    driveTotal: "0 min driving", snowRisk: "None", crowds: "Quiet evenings", drop: "No car", color: "#7c3aed", dashed: true,
+    driveTotal: "~6h trains/waits (0m drive)", snowRisk: "None", crowds: "Packed Sat · Busy transfers · Calm eves", drop: "No car", color: "#7c3aed", dashed: true,
     flightIn: { from: [35.5494, 139.7798], to: [42.7752, 141.6923], label: "✈️ HND → CTS (1h35 · ~€70–€115 pp)" },
     flightOut: { from: [42.7752, 141.6923], to: [33.5859, 130.4507], label: "✈️ CTS → Fukuoka FUK (~15:00 · 2h35)" },
     path: [[43.0687,141.3508],[42.828,141.652],[42.639,141.603],[42.553,141.352],[42.456,141.181],[42.828,141.652],[42.7697,141.3282],[42.7752,141.6923]],
@@ -1072,7 +1074,7 @@ const ROUTES = [
           { time: "11:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Yamadera Cliff Temple (or Mont Haguro 5-Story Snow Pagoda)", imgs: [IMG.yamadera], coords: [38.3125, 140.4375], text: "1,000 snowy stone steps up a cedar cliff to wooden temple halls — or swap to Bruno Maltor's Mont Haguro (giant 1,000-yr cedar forest & 5-story pagoda in snow).",
             alts: [
               { label: "⛩️ Yamadera Cliff Temple", title: "Yamadera (Risshaku-ji) Cliff Temple Walk", imgs: [IMG.yamadera], coords: [38.3125, 140.4375], text: "1,000 snowy stone steps up a cedar cliff to wooden temple halls overlooking a white mountain valley." },
-              { label: "🌲 Mont Haguro (Bruno Map)", title: "Mont Haguro 5-Story Snow Pagoda (Dewa Sanzan)", imgs: [IMG.haguro], coords: [38.7003, 140.0003], text: "From Bruno Maltor's map (101 km / 82m NW of Yamagata Stn): 1,000-year-old giant cedar avenue & 5-story wooden pagoda buried in winter snow." }
+              { label: "🌲 Mont Haguro (Bruno Map)", title: "Mont Haguro Snowy Cedar Forest & Pagoda (Dewa Sanzan)", imgs: [IMG.haguro, IMG.haguro_cedars], coords: [38.7003, 140.0003], text: "From Bruno Maltor's map (101 km / 82m NW of Yamagata Stn): snow-buried torii gate, 1,000-yr cedar avenue & 5-story wooden pagoda." }
             ]
           },
           { time: "16:30", fame: "Iconic Twilight", fameClass: "f-mod", title: "Ginzan Onsen or Zao Onsen", imgs: [IMG.ginzan], coords: [38.5703, 140.5305], text: "40m bus from Yamagata to Zao Onsen (or train+bus to gas-lit Ginzan Onsen — book early)." }
@@ -1628,7 +1630,7 @@ function renderWalkthrough() {
         }).join("")}</div>` : ""}
       </div>
       <div class="stats">
-        <div class="stat"><div class="stat-label">Total Drive</div><div class="stat-val">${r.driveTotal}</div></div>
+        <div class="stat"><div class="stat-label">Total Transit</div><div class="stat-val">${r.driveTotal}</div></div>
         <div class="stat"><div class="stat-label">Winter Roads</div><div class="stat-val">${r.snowRisk}</div></div>
         <div class="stat"><div class="stat-label">Crowds</div><div class="stat-val">${r.crowds}</div></div>
         <div class="stat"><div class="stat-label">Drop-off</div><div class="stat-val">${r.drop}</div></div>
