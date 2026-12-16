@@ -326,6 +326,7 @@
       <div class="map-wrap"><div id="map"></div></div>
       <div class="map-actions">
         <button class="nav-btn" style="padding:6px 11px;font-size:12px" onclick="fitFullRoute()">🗺️ Show Full Route</button>
+        <span id="leg-summary" style="font-size:12px;font-weight:600;color:var(--muted)"></span>
         <a id="gmaps-link" class="gmaps-btn" href="#" target="_blank" rel="noopener">Open route in Google Maps ↗</a>
       </div>
     </div>
@@ -1396,17 +1397,27 @@ function renderTabs() {
 }
 
 const tlChoices = JSON.parse(localStorage.getItem("hokkaido_tl_choices") || "{}");
+const stayChoices = JSON.parse(localStorage.getItem("hokkaido_stay_choices") || "{}");
+
 function pickAlt(slotKey, altIdx, e) {
   e.stopPropagation();
   tlChoices[slotKey] = altIdx;
   localStorage.setItem("hokkaido_tl_choices", JSON.stringify(tlChoices));
   renderWalkthrough();
+  renderMap(false);
   const r = getRoute();
   const s = r.steps[activeStepIdx];
   const ti = parseInt(slotKey.split("-").pop(), 10);
-  const item = s.timeline[ti];
-  const cur = item.alts[altIdx];
-  focusPlace(cur.title, cur.coords, item.time + " · " + cur.text, null);
+  const cur = s.timeline[ti].alts[altIdx];
+  focusPlace(cur.title, cur.coords, s.timeline[ti].time + " · " + cur.text, null);
+}
+
+function pickStay(dayKey, stayIdx, name, coords, note, el) {
+  stayChoices[dayKey] = stayIdx;
+  localStorage.setItem("hokkaido_stay_choices", JSON.stringify(stayChoices));
+  renderWalkthrough();
+  renderMap(false);
+  focusPlace(name, coords, note, el);
 }
 
 function openClip(title, vid, start, e) {
@@ -1478,10 +1489,12 @@ function renderWalkthrough() {
         `).join("")}</div>
       </div>` : ""}
       <div class="walk-stay">
-        🛏️ <strong>Where you'll stay</strong> <span style="color:var(--muted);font-size:11.5px">(click to highlight on map)</span>: ${s.stay}
-        ${(s.stays && s.stays.length) ? `<div class="stay-grid">${s.stays.map(h => {
+        🛏️ <strong>Where you'll stay</strong> <span style="color:var(--muted);font-size:11.5px">(click to select &amp; update map route)</span>: ${s.stay}
+        ${(s.stays && s.stays.length) ? `<div class="stay-grid">${s.stays.map((h, hi) => {
           const c = PLACE_COORDS[h.name] || s.coords;
-          return `<button type="button" class="stay-opt" onclick="focusPlace('${h.name.replace(/'/g, "\\'")}', [${c[0]}, ${c[1]}], '${h.note.replace(/'/g, "\\'")}', this)">
+          const dayKey = `${r.id}-${activeStepIdx}`;
+          const selIdx = stayChoices[dayKey] || 0;
+          return `<button type="button" class="stay-opt ${hi === selIdx ? "selected" : ""}" onclick="pickStay('${dayKey}', ${hi}, '${h.name.replace(/'/g, "\\'")}', [${c[0]}, ${c[1]}], '${h.note.replace(/'/g, "\\'")}', this)">
             <strong>📍 ${h.name}</strong>
             <span>${h.note}</span>
           </button>`;
@@ -1504,21 +1517,55 @@ function renderWalkthrough() {
 }
 
 const osrmCache = {};
-async function getLegLatLngs(from, to, isTransit) {
-  if (isTransit) return [from, to];
-  const key = `${from[0]},${from[1]}->${to[0]},${to[1]}`;
+async function getLegRoute(from, to, isTransit) {
+  if (isTransit) return { pts: [from, to], km: 0, mins: 0 };
+  const key = `${from[0].toFixed(4)},${from[1].toFixed(4)}->${to[0].toFixed(4)},${to[1].toFixed(4)}`;
   if (osrmCache[key]) return osrmCache[key];
   try {
     const url = `https://router.project-osrm.org/route/v1/driving/${from[1]},${from[0]};${to[1]},${to[0]}?overview=simplified&geometries=geojson`;
     const res = await fetch(url);
     const data = await res.json();
     if (data.code === "Ok" && data.routes && data.routes[0]) {
-      const pts = data.routes[0].geometry.coordinates.map(([lng, lat]) => [lat, lng]);
-      osrmCache[key] = pts;
-      return pts;
+      const rt = data.routes[0];
+      const out = {
+        pts: rt.geometry.coordinates.map(([lng, lat]) => [lat, lng]),
+        km: Math.round(rt.distance / 1000),
+        mins: Math.round(rt.duration / 60)
+      };
+      osrmCache[key] = out;
+      return out;
     }
   } catch (e) {}
-  return [from, to];
+  return { pts: [from, to], km: 0, mins: 0 };
+}
+
+function getRouteChain(r) {
+  // Build the exact connected sequence of points across all days using active timeline swaps & chosen hotels
+  const pts = [];
+  r.steps.forEach((s, si) => {
+    if (s.timeline && s.timeline.length) {
+      s.timeline.forEach((t, ti) => {
+        const slotKey = `${r.id}-${si}-${ti}`;
+        const altIdx = (t.alts && t.alts.length) ? (tlChoices[slotKey] || 0) : -1;
+        const cur = altIdx >= 0 ? t.alts[altIdx] : t;
+        pts.push({ coords: cur.coords, label: cur.title, dayIdx: si });
+      });
+    } else {
+      pts.push({ coords: s.coords, label: s.title, dayIdx: si });
+    }
+    if (s.stays && s.stays.length) {
+      const selIdx = stayChoices[`${r.id}-${si}`] || 0;
+      const h = s.stays[selIdx] || s.stays[0];
+      const hc = PLACE_COORDS[h.name];
+      if (hc) pts.push({ coords: hc, label: h.name, dayIdx: si });
+    }
+  });
+  // Deduplicate consecutive near-identical points (< ~200m)
+  return pts.filter((p, i) => {
+    if (i === 0) return true;
+    const prev = pts[i - 1].coords;
+    return Math.abs(p.coords[0] - prev[0]) + Math.abs(p.coords[1] - prev[1]) > 0.002;
+  });
 }
 
 let renderSeq = 0;
@@ -1528,7 +1575,7 @@ async function renderMap(flyToStep = true) {
   stepMarkers = [];
   const r = getRoute();
 
-  // Draw markers immediately
+  // Draw day anchor markers
   r.steps.forEach((s, i) => {
     const icon = L.divIcon({
       className: "",
@@ -1536,65 +1583,71 @@ async function renderMap(flyToStep = true) {
       iconSize: [26, 26], iconAnchor: [13, 13]
     });
     const m = L.marker(s.coords, { icon, zIndexOffset: i === activeStepIdx ? 500 : 100 })
-      .bindPopup(`<strong>${i + 1}. ${s.title}</strong><br>${s.day} · ${s.busy}<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.title + ' Hokkaido')}">Google Maps ↗</a>`)
+      .bindPopup(`<strong>${i + 1}. ${s.title}</strong><br>${s.day} · ${s.busy}<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.title + ' Japan')}">Google Maps ↗</a>`)
       .on("click", () => { if (activeStepIdx !== i) setStep(i); })
       .addTo(routeLayer);
     stepMarkers.push(m);
   });
 
-  const gmapsUrl = "https://www.google.com/maps/dir/" +
-    r.steps.map(s => encodeURIComponent(s.places[0] + ", Hokkaido, Japan")).join("/");
-  document.getElementById("gmaps-link").href = gmapsUrl;
+  const chain = getRouteChain(r);
+  const gmapsStops = chain.slice(0, 10).map(p => `${p.coords[0]},${p.coords[1]}`);
+  document.getElementById("gmaps-link").href = "https://www.google.com/maps/dir/" + gmapsStops.join("/");
 
   if (flyToStep) {
     const cur = r.steps[activeStepIdx];
     map.flyTo(cur.coords, cur.zoom || 11, { duration: 0.7 });
     stepMarkers[activeStepIdx].openPopup();
   } else {
-    map.fitBounds(L.latLngBounds(r.steps.map(s => s.coords)).pad(0.22));
+    map.fitBounds(L.latLngBounds(chain.map(p => p.coords)).pad(0.2));
   }
 
-  // If Day 1 starts with a Shinkansen from Tokyo, draw a dashed rail line on the map
+  // Shinkansen outbound & return lines
   if (r.steps[0].trainFrom) {
     const tf = r.steps[0].trainFrom;
-    L.polyline([tf, r.steps[0].coords], {
+    L.polyline([tf, chain[0].coords], {
       color: "#2563eb", weight: 4, opacity: activeStepIdx === 0 ? 0.9 : 0.35, dashArray: "8 6"
     }).bindTooltip("🚆 Shinkansen from Tokyo Station", { sticky: true }).addTo(routeLayer);
     const tIcon = L.divIcon({ className: "", html: `<div class="poi-pin" style="border-color:#2563eb">🚆</div>`, iconSize: [24, 24], iconAnchor: [12, 12] });
-    L.marker(tf, { icon: tIcon }).bindPopup("<strong>🚆 Tokyo Station</strong><br>Start of Shinkansen journey").addTo(routeLayer);
+    L.marker(tf, { icon: tIcon }).bindPopup("<strong>🚆 Tokyo Station</strong><br>Start / End of Shinkansen").addTo(routeLayer);
   }
-
-  // If last day returns to Tokyo by Shinkansen, draw a dashed return rail line on the map
   const lastStep = r.steps[r.steps.length - 1];
   if (lastStep.trainTo) {
-    const tt = lastStep.trainTo;
-    L.polyline([lastStep.coords, tt], {
+    L.polyline([chain[chain.length - 1].coords, lastStep.trainTo], {
       color: "#2563eb", weight: 4, opacity: activeStepIdx === r.steps.length - 1 ? 0.9 : 0.35, dashArray: "8 6"
     }).bindTooltip("🚆 Shinkansen back to Tokyo Station", { sticky: true }).addTo(routeLayer);
   }
 
-  // Fetch & draw each day's leg separately along real roads
+  // Fetch & draw every connected leg with live OSRM travel time + km
   const legPromises = [];
-  for (let i = 1; i < r.steps.length; i++) {
-    legPromises.push(getLegLatLngs(r.steps[i - 1].coords, r.steps[i].coords, !!r.dashed));
+  for (let i = 1; i < chain.length; i++) {
+    legPromises.push(getLegRoute(chain[i - 1].coords, chain[i].coords, !!r.dashed));
   }
   const legs = await Promise.all(legPromises);
-  if (seq !== renderSeq) return; // superseded by newer click
+  if (seq !== renderSeq) return;
 
-  legs.forEach((pts, idx) => {
-    const legStep = idx + 1; // leg from step (legStep-1) -> legStep
-    const isActiveLeg = (activeStepIdx === legStep) || (activeStepIdx === 0);
-    if (isActiveLeg) {
-      L.polyline(pts, { color: "#ffffff", weight: 7, opacity: 0.85 }).addTo(routeLayer);
+  let dayKm = 0, dayMins = 0;
+  legs.forEach((leg, idx) => {
+    const toPt = chain[idx + 1];
+    const fromPt = chain[idx];
+    const isActive = (toPt.dayIdx === activeStepIdx);
+    if (isActive) { dayKm += leg.km; dayMins += leg.mins; }
+    if (isActive) {
+      L.polyline(leg.pts, { color: "#ffffff", weight: 7, opacity: 0.85 }).addTo(routeLayer);
     }
-    L.polyline(pts, {
+    const timeLabel = leg.mins ? `🚗 ${leg.mins} min (${leg.km} km)` : "🚆 Transit";
+    L.polyline(leg.pts, {
       color: r.color,
-      weight: isActiveLeg ? 4.5 : 3,
-      opacity: isActiveLeg ? 0.95 : 0.32,
-      dashArray: r.dashed ? "8 6" : (isActiveLeg ? null : "6 6")
-    }).bindTooltip(`Day ${legStep + 1} leg: ${r.steps[legStep - 1].day} → ${r.steps[legStep].day}`, { sticky: true })
+      weight: isActive ? 4.5 : 2.8,
+      opacity: isActive ? 0.95 : 0.3,
+      dashArray: r.dashed ? "8 6" : (isActive ? null : "5 5")
+    }).bindTooltip(`${fromPt.label} → ${toPt.label}<br><strong>${timeLabel}</strong>`, { sticky: true })
       .addTo(routeLayer);
   });
+
+  const sumEl = document.getElementById("leg-summary");
+  if (sumEl) {
+    sumEl.textContent = dayMins > 0 ? `Day ${activeStepIdx + 1} drive: ~${dayMins} min (${dayKm} km)` : "";
+  }
 }
 
 function fitFullRoute() {
