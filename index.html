@@ -536,6 +536,7 @@
       <a class="plink plink-img" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=dCon0A8ffQ0">▶ 5 Days in Hokkaido Winter Wonderland — Andy Escapes ↗</a>
       <a class="plink plink-img" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=MkibTJmaXj0&t=507s">▶ Currently Hannah: 10 Unique Japan Hidden Gems (Hokkaido @ 8:27) ↗</a>
       <a class="plink plink-img" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=V055peD0mDI">▶ Bruno Maltor: J'explore le Japon Caché (Tōhoku &amp; KAI Tsugaru) ↗</a>
+      <a class="plink" target="_blank" rel="noopener" href="https://www.google.fr/maps/d/viewer?mid=19bKf9tKmrhqG2BeYJsKadE5vhyS4GMI">🗺️ Bruno Maltor's 'Le Japon méconnu' Google My Map (24 pins) ↗</a>
     </div>
     <h3>Map, Routing &amp; Photography</h3>
     <div class="sub" style="margin-top:6px">
@@ -1036,7 +1037,12 @@ const ROUTES = [
         body: "Skip domestic flights completely: ride the Shinkansen straight from Tokyo to Yamagata, climb 1,000 snowy stone steps to cliffside Yamadera temple, and spend the night in Zao or gas-lit Ginzan Onsen.",
         timeline: [
           { time: "08:00", title: "Yamagata Shinkansen (Tsubasa) · Tokyo → Yamagata (2h45)", imgs: [IMG.yamadera], coords: [38.2486, 140.3275], text: "Direct from Tokyo Station (~¥11,500/person, reserved). Store bags at Yamagata Stn, then 20m JR Senzan Line to Yamadera." },
-          { time: "11:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Yamadera (Risshaku-ji) Cliff Temple Walk", imgs: [IMG.yamadera], coords: [38.3125, 140.4375], text: "1,000 snowy stone steps up a cedar cliff to wooden temple halls overlooking a white mountain valley." },
+          { time: "11:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Yamadera Cliff Temple (or Mont Haguro 5-Story Snow Pagoda)", imgs: [IMG.yamadera], coords: [38.3125, 140.4375], text: "1,000 snowy stone steps up a cedar cliff to wooden temple halls — or swap to Bruno Maltor's Mont Haguro (giant 1,000-yr cedar forest & 5-story pagoda in snow).",
+            alts: [
+              { label: "⛩️ Yamadera Cliff Temple", title: "Yamadera (Risshaku-ji) Cliff Temple Walk", imgs: [IMG.yamadera], coords: [38.3125, 140.4375], text: "1,000 snowy stone steps up a cedar cliff to wooden temple halls overlooking a white mountain valley." },
+              { label: "🌲 Mont Haguro (Bruno Map)", title: "Mont Haguro 5-Story Snow Pagoda (Dewa Sanzan)", imgs: [IMG.chusonji], coords: [38.7003, 140.0003], text: "From Bruno Maltor's map: 1,000-year-old giant cedar avenue & 5-story wooden pagoda buried in winter snow." }
+            ]
+          },
           { time: "16:30", fame: "Iconic Twilight", fameClass: "f-mod", title: "Ginzan Onsen or Zao Onsen", imgs: [IMG.ginzan], coords: [38.5703, 140.5305], text: "40m bus from Yamagata to Zao Onsen (or train+bus to gas-lit Ginzan Onsen — book early)." }
         ],
         stay: "Sat night in Zao Onsen or Ginzan Onsen",
@@ -1109,7 +1115,12 @@ const ROUTES = [
         why: "Why Nyūtō Onsen: 7 tiny wooden ryokans buried in 2m beech-forest snow — zero tour-bus crowds. Obvious alt: if Nyūtō is sold out, stay lakeside at Lake Tazawa (25m below) or in Kakunodate.",
         body: "Clean daylight drive south (stick to Tōhoku Expwy + Rt 341 — Hachimantai Aspite Line is closed in winter): Edo samurai street, cobalt caldera lake shrine, and 2m forest snow at Nyūtō Onsen before sunset.",
         timeline: [
-          { time: "08:45", title: "Shuttle + JR 12m → Pick up 4WD at Hirosaki Stn (09:30)", imgs: [IMG.hirosaki_stn], coords: [40.5990, 140.4855], text: "Pick up 4WD + ETC at Toyota/Nippon/Times outside Hirosaki Stn (one-way drop at Ichinoseki ~¥5k–¥8k). Drive south via Tōhoku Expwy + Rt 341 (2h)." },
+          { time: "08:45", title: "Shuttle + JR 12m → Pick up 4WD at Hirosaki Stn (09:30)", imgs: [IMG.hirosaki_stn], coords: [40.5990, 140.4855], text: "Pick up 4WD + ETC at Toyota/Nippon/Times outside Hirosaki Stn (one-way drop at Ichinoseki ~¥5k–¥8k). Optional 45m morning detour north to Takayama Inari Shrine (200+ red torii gates in snow, Bruno Maltor's map) before heading south!",
+            alts: [
+              { label: "🚗 Direct South (2h)", title: "Hirosaki 4WD Pickup → Direct South to Kakunodate", imgs: [IMG.hirosaki_stn], coords: [40.5990, 140.4855], text: "Pick up 4WD + ETC at Hirosaki Stn and drive 2h south via Tōhoku Expwy + Rt 341." },
+              { label: "⛩️ Takayama Inari Shrine", title: "Detour: Takayama Inari Shrine (200+ Red Torii in Snow)", imgs: [IMG.hirosaki], coords: [40.9373, 140.3130], text: "From Bruno Maltor's map (45m north of Hirosaki): winding tunnel of 200+ vermilion torii gates in snow with zero Fushimi Inari crowds." }
+            ]
+          },
           { time: "12:00", fame: "Quiet Gem", fameClass: "f-gem", title: "Kakunodate Samurai Street & Inaniwa Udon Lunch", imgs: [IMG.kakunodate], coords: [39.6003, 140.5614], text: "Walk black-walled Edo samurai residences under snow + famous silky Akita Inaniwa udon." },
           { time: "14:00", fame: "Hidden Gem", fameClass: "f-gem", title: "Lake Tazawa & Goza-no-ishi Red Torii Shrine", imgs: [IMG.tazawa], coords: [39.7236, 140.6611], text: "25m drive: Japan's deepest unfrozen cobalt lake with a vermilion shrine gate right on the icy shore." },
           { time: "15:15", fame: "Bucket-List Onsen", fameClass: "f-gem", title: "Arrive Nyūtō Onsen Before Sunset (25m drive)", imgs: [IMG.nyuto], coords: [39.8058, 140.7997], text: "Check in before 16:45 dark; soak in milky open-air forest baths surrounded by silent beech snow." }
