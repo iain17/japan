@@ -525,6 +525,7 @@
       <a class="plink plink-img" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=116um4L9pq0">▶ What's It Like to Drive in Hokkaido in Winter? (11m) ↗</a>
       <a class="plink plink-img" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=dCon0A8ffQ0">▶ 5 Days in Hokkaido Winter Wonderland — Andy Escapes ↗</a>
       <a class="plink plink-img" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=MkibTJmaXj0&t=507s">▶ Currently Hannah: 10 Unique Japan Hidden Gems (Hokkaido @ 8:27) ↗</a>
+      <a class="plink plink-img" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=V055peD0mDI">▶ Bruno Maltor: J'explore le Japon Caché (Tōhoku &amp; KAI Tsugaru) ↗</a>
     </div>
     <h3>Map, Routing &amp; Photography</h3>
     <div class="sub" style="margin-top:6px">
@@ -578,7 +579,16 @@ const IMG = {
   shikotsu2: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Lake_Shikotsu_Mt_Monbetsu03n3200.jpg/960px-Lake_Shikotsu_Mt_Monbetsu03n3200.jpg",
   showa: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/130922_Showa-shinzan_Sobetsu_Hokkaido_Japan01s3.jpg/960px-130922_Showa-shinzan_Sobetsu_Hokkaido_Japan01s3.jpg",
   usu: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/%E6%9C%89%E7%8F%A0%E5%B1%B1.jpg/960px-%E6%9C%89%E7%8F%A0%E5%B1%B1.jpg",
-  buddha: "https://www.takinoreien.com/files/libs/8947/20210406083035812.jpg"
+  buddha: "https://www.takinoreien.com/files/libs/8947/20210406083035812.jpg",
+  yamadera: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Risshaku-ji_konponchudo.jpg/960px-Risshaku-ji_konponchudo.jpg",
+  ginzan: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Evening_twilight_in_Ginzan_Onsen_town_January_2022_A.jpg/960px-Evening_twilight_in_Ginzan_Onsen_town_January_2022_A.jpg",
+  zao: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Mount_Za%C5%8D_and_Sakura_01.jpg/960px-Mount_Za%C5%8D_and_Sakura_01.jpg",
+  ouchi: "https://upload.wikimedia.org/wikipedia/commons/6/61/Ja-fukushima-ohuchijuku-4.jpg",
+  hirosaki: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Hirosaki-castle_Aomori_with_Sakura_blossoms.jpg/960px-Hirosaki-castle_Aomori_with_Sakura_blossoms.jpg",
+  kakunodate: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Bukeyashiki_Street_in_Kakunodate_20060506.jpg/960px-Bukeyashiki_Street_in_Kakunodate_20060506.jpg",
+  tazawa: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Lake_Tazawa_and_Kansa-g%C5%AB_20210213.jpg/960px-Lake_Tazawa_and_Kansa-g%C5%AB_20210213.jpg",
+  nyuto: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Pathway_to_the_Qkamura_Nyuto_Onsenkyo.jpg/960px-Pathway_to_the_Qkamura_Nyuto_Onsenkyo.jpg",
+  chusonji: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/230728_Chusonji_Hiraizumi_Iwate_pref_Japan01s3.jpg/960px-230728_Chusonji_Hiraizumi_Iwate_pref_Japan01s3.jpg"
 };
 
 const ROUTES = [
@@ -996,6 +1006,112 @@ const ROUTES = [
         stay: "No Hokkaidō hotel tonight — fly out of AKJ",
         stays: [],
         places: ["Asahikawa Airport"]
+      }
+    ]
+  },
+  {
+    id: "t1", name: "Main Island: Yamadera, Zao & Ōuchi-juku", badge: "No Flight · Tōhoku", badgeClass: "b-low",
+    driveTotal: "~3.5h · Shinkansen + Car", snowRisk: "Moderate", crowds: "Quiet", drop: "Kōriyama Stn", color: "#16a34a",
+    steps: [
+      {
+        day: "Sat Feb 6", title: "Shinkansen → Yamadera Cliff Temple & Ginzan/Zao", drive: "Shinkansen 2h45", busy: "Quiet", busyClass: "b-low",
+        coords: [38.3125, 140.4375], zoom: 11, img: IMG.yamadera,
+        body: "Skip domestic flights completely: ride the Shinkansen straight from Tokyo to Yamagata, climb 1,000 snowy stone steps to cliffside Yamadera temple, and spend the night in Zao or gas-lit Ginzan Onsen.",
+        timeline: [
+          { time: "11:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Yamadera (Risshaku-ji) Cliff Temple Walk", imgs: [IMG.yamadera], coords: [38.3125, 140.4375], text: "1,000 snowy stone steps up a cedar cliff to wooden temple halls overlooking a white mountain valley." },
+          { time: "16:30", fame: "Iconic Twilight", fameClass: "f-mod", title: "Ginzan Onsen or Zao Onsen", imgs: [IMG.ginzan], coords: [38.5703, 140.5305], text: "Fairy-tale gas-lit wooden snow village (book early) or sulfur snow baths in Zao." }
+        ],
+        stay: "Sat night in Zao Onsen or Ginzan Onsen",
+        stays: [
+          { name: "Zao Onsen Ryokan", note: "Right beside Mt. Zao Ropeway" },
+          { name: "Ginzan Onsen Ryokan", note: "Gas-lit snow village (books early)" }
+        ],
+        places: ["Yamadera Temple Yamagata", "Ginzan Onsen"]
+      },
+      {
+        day: "Sun Feb 7", title: "Mt. Zao Snow Monsters (Juhyō) → Drive South", drive: "2h · Daylight", busy: "Moderate", busyClass: "b-med",
+        coords: [38.1517, 140.4005], zoom: 11, img: IMG.zao,
+        body: "Ride the Mt. Zao Ropeway up into surreal giant ice-sculpted fir trees ('Snow Monsters', peaking in early Feb — no skiing needed!), then pick up a 4WD car and drive south to Aizu-Wakamatsu.",
+        timeline: [
+          { time: "09:30", fame: "Seasonal Wonder", fameClass: "f-mod", title: "Mt. Zao Ropeway Snow Monsters (Juhyō)", imgs: [IMG.zao], coords: [38.1517, 140.4005], text: "Cable car to a panoramic alpine ridge of giant snow-encrusted trees." }
+        ],
+        stay: "Sun night in Aizu-Wakamatsu / Higashiyama Onsen",
+        stays: [{ name: "Higashiyama Onsen Aizu", note: "Quiet historic canyon onsen" }],
+        places: ["Zao Ropeway Yamagata", "Higashiyama Onsen Aizu"]
+      },
+      {
+        day: "Mon Feb 8", title: "Ōuchi-juku Thatched Edo Snow Village", drive: "1h · Scenic valley", busy: "Quiet Gem", busyClass: "b-low",
+        coords: [37.3340, 139.8608], zoom: 12, img: IMG.ouchi,
+        body: "Step back into Edo-period Japan at Ōuchi-juku — a preserved street of snow-capped thatched-roof inns (also in Currently Hannah's hidden-gems video!) where you eat soba noodles with a whole leek instead of chopsticks.",
+        timeline: [
+          { time: "10:30", fame: "Hidden Gem", fameClass: "f-gem", title: "Ōuchi-juku Snow Village & Viewpoint Walk", imgs: [IMG.ouchi], coords: [37.3340, 139.8608], text: "Walk the thatched-roof main street and climb the short snowy hill for the classic valley view.",
+            clips: [{ label: "Currently Hannah: Ouchi-Juku (11:36)", vid: "MkibTJmaXj0", start: 696 }]
+          }
+        ],
+        stay: "Mon night in Aizu / Higashiyama Onsen",
+        stays: [{ name: "Higashiyama Onsen Aizu", note: "Quiet second night — no unpacking" }],
+        places: ["Ouchi-juku Fukushima"]
+      },
+      {
+        day: "Tue Feb 9", title: "Drop Car at Kōriyama Stn → Shinkansen South", drive: "1h · Plowed", busy: "Quiet", busyClass: "b-low",
+        coords: [37.3982, 140.3886], zoom: 11, img: IMG.yamadera,
+        body: "Drop your 4WD right at Kōriyama Station and ride the Shinkansen straight south to Tokyo/Kyoto — zero flights, zero weather cancellations.",
+        stay: "Shinkansen straight south to Kyoto / Tokyo",
+        stays: [],
+        places: ["Koriyama Station Fukushima"]
+      }
+    ]
+  },
+  {
+    id: "t2", name: "Main Island: KAI Tsugaru, Nyūtō & Hiraizumi", badge: "Bruno Maltor · Tōhoku", badgeClass: "b-low",
+    driveTotal: "~4h · Shinkansen + Car", snowRisk: "Moderate", crowds: "Very Quiet", drop: "Ichinoseki Stn", color: "#9333ea",
+    steps: [
+      {
+        day: "Sat Feb 6", title: "Shinkansen → Hirosaki & KAI Tsugaru (Aomori)", drive: "Shinkansen 3h15", busy: "Quiet", busyClass: "b-low",
+        coords: [40.6075, 140.4640], zoom: 11, img: IMG.hirosaki,
+        body: "Inspired by Bruno Maltor's 'J'explore le Japon Caché': ride the Shinkansen to Aomori, explore snow-draped Hirosaki Castle, and unwind at Hoshino Resorts KAI Tsugaru (apple cypress baths & live shamisen).",
+        timeline: [
+          { time: "13:00", fame: "Quiet Gem", fameClass: "f-gem", title: "Hirosaki Castle Park & KAI Tsugaru", imgs: [IMG.hirosaki], coords: [40.6075, 140.4640], text: "Snowy castle grounds far calmer than Sapporo, then Bruno Maltor's favorite Tōhoku ryokan.",
+            clips: [{ label: "Bruno Maltor: Japon Caché (0:00)", vid: "V055peD0mDI", start: 0 }]
+          }
+        ],
+        stay: "Sat night at Hoshino Resorts KAI Tsugaru",
+        stays: [{ name: "Hoshino Resorts KAI Tsugaru", note: "Bruno Maltor pick · Apple cypress onsen" }],
+        places: ["Hirosaki Castle", "Hoshino Resorts KAI Tsugaru"]
+      },
+      {
+        day: "Sun Feb 7", title: "Kakunodate Samurai Street, Lake Tazawa & Nyūtō Onsen", drive: "2h30 · Daylight", busy: "Very Quiet", busyClass: "b-low",
+        coords: [39.8058, 140.7997], zoom: 11, img: IMG.nyuto,
+        body: "Walk Kakunodate's preserved snowy samurai district, stop at Japan's deepest unfrozen cobalt lake (Lake Tazawa), and sleep in Nyūtō Onsen — 7 tiny rustic wooden ryokans buried in 2 meters of forest snow.",
+        timeline: [
+          { time: "11:00", fame: "Quiet Gem", fameClass: "f-gem", title: "Kakunodate Samurai District & Lake Tazawa", imgs: [IMG.kakunodate, IMG.tazawa], coords: [39.6003, 140.5614], text: "Black-walled samurai residences in snow + deep cobalt caldera shoreline." },
+          { time: "15:30", fame: "Bucket-List Onsen", fameClass: "f-gem", title: "Nyūtō Onsen Forest Ryokans", imgs: [IMG.nyuto], coords: [39.8058, 140.7997], text: "Milky open-air baths surrounded by silent beech forest snow." }
+        ],
+        stay: "Sun night in Nyūtō Onsen (Tsurunoyu or Kyukamura Nyuto)",
+        stays: [
+          { name: "Tsurunoyu Onsen Nyuto", note: "1600s thatched-roof snow onsen" },
+          { name: "Kyukamura Nyuto Onsenkyo", note: "Easier to book · Forest baths" }
+        ],
+        places: ["Kakunodate Samurai District", "Lake Tazawa", "Nyuto Onsen"]
+      },
+      {
+        day: "Mon Feb 8", title: "Hiraizumi UNESCO Cedar-Forest Temples (Chūson-ji)", drive: "1h45 · South", busy: "Quiet", busyClass: "b-low",
+        coords: [39.0014, 141.1003], zoom: 12, img: IMG.chusonji,
+        body: "Walk up the towering snow-dusted cedar avenue of Chūson-ji in Hiraizumi to the 12th-century gold-leaf Konjikidō hall — serene, spiritual, and virtually empty in February.",
+        timeline: [
+          { time: "13:00", fame: "UNESCO Quiet Gem", fameClass: "f-gem", title: "Chūson-ji & Mōtsū-ji Cedar Temples", imgs: [IMG.chusonji], coords: [39.0014, 141.1003], text: "Ancient cedar forest walk to the Golden Hall + snowy Pure Land temple garden." }
+        ],
+        stay: "Mon night in Hiraizumi or Ichinoseki",
+        stays: [{ name: "Musashibo Hiraizumi", note: "Quiet ryokan right by the temples" }],
+        places: ["Chuson-ji Temple Hiraizumi"]
+      },
+      {
+        day: "Tue Feb 9", title: "Drop Car at Ichinoseki Stn → Shinkansen South", drive: "15m", busy: "Quiet", busyClass: "b-low",
+        coords: [38.9265, 141.1384], zoom: 11, img: IMG.chusonji,
+        body: "Drop your car right at Ichinoseki Station (15 min from Hiraizumi) and board the Tōhoku Shinkansen straight south to Kyoto/Tokyo — zero flights!",
+        stay: "Shinkansen straight south to Kyoto / Tokyo",
+        stays: [],
+        places: ["Ichinoseki Station Iwate"]
       }
     ]
   }
