@@ -42,6 +42,26 @@
   h1 { margin: 4px 0 0; font-size: 30px; font-weight: 750; letter-spacing: -.025em; }
   .sub { color: var(--muted); font-size: 14px; margin-top: 3px; }
   .kbd-hint { font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; }
+  .search-wrap { position: relative; min-width: 260px; flex: 0 1 320px; }
+  .search-input {
+    width: 100%; padding: 8px 13px; border-radius: 999px; border: 1.5px solid var(--line);
+    background: var(--card); font-size: 13px; color: var(--ink); outline: none;
+  }
+  .search-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,102,204,0.12); }
+  .search-results {
+    position: absolute; top: 42px; left: 0; right: 0; background: var(--card);
+    border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(15,23,42,0.14);
+    max-height: 280px; overflow-y: auto; z-index: 2000; display: none;
+  }
+  .search-results.open { display: block; }
+  .search-row {
+    display: block; width: 100%; text-align: left; border: 0; background: transparent;
+    padding: 9px 12px; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 12.5px;
+  }
+  .search-row:last-child { border-bottom: 0; }
+  .search-row:hover { background: var(--blue-soft); }
+  .search-row strong { display: block; color: var(--ink); }
+  .search-row span { color: var(--muted); font-size: 11px; }
 
   /* Itinerary switcher */
   .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-bottom: 20px; }
@@ -283,7 +303,11 @@
       <h1>Hokkaidō Winter Explorer</h1>
       <div class="sub">Sapporo Snow Festival + quiet snow onsen, low winter-driving stress</div>
     </div>
-    <div class="kbd-hint">Use <strong>← / →</strong> keys or <strong>Next Step</strong> to walk through</div>
+    <div class="search-wrap">
+      <input id="search-input" class="search-input" type="search" placeholder="🔍 Jump to place (e.g. Mont Haguro, Upopoy…)" oninput="onSearch(this.value)" onfocus="onSearch(this.value)" />
+      <div id="search-results" class="search-results"></div>
+    </div>
+    <div class="kbd-hint">Use <strong>← / →</strong> keys or <strong>Next Step</strong></div>
   </header>
 
   <div class="tabs" id="tabs"></div>
@@ -1620,8 +1644,55 @@ function toggleCheck(i, val) {
 }
 
 document.addEventListener("keydown", e => {
+  if (document.activeElement && document.activeElement.tagName === "INPUT") return;
   if (e.key === "ArrowRight") goStep(1);
   if (e.key === "ArrowLeft") goStep(-1);
+});
+
+const SEARCH_INDEX = [];
+ROUTES.forEach(r => {
+  r.steps.forEach((s, si) => {
+    SEARCH_INDEX.push({ label: s.title, sub: `${r.name} · ${s.day}`, routeId: r.id, stepIdx: si, coords: s.coords });
+    (s.timeline || []).forEach(t => {
+      SEARCH_INDEX.push({ label: t.title, sub: `${r.name} · ${s.day} (${t.time})`, routeId: r.id, stepIdx: si, coords: t.coords });
+      (t.alts || []).forEach(a => {
+        SEARCH_INDEX.push({ label: a.title, sub: `${r.name} · ${s.day} (option)`, routeId: r.id, stepIdx: si, coords: a.coords });
+      });
+    });
+  });
+});
+
+function onSearch(q) {
+  const box = document.getElementById("search-results");
+  const term = (q || "").trim().toLowerCase();
+  if (!term) { box.classList.remove("open"); box.innerHTML = ""; return; }
+  const hits = SEARCH_INDEX.filter(x => (x.label + " " + x.sub).toLowerCase().includes(term)).slice(0, 10);
+  if (!hits.length) {
+    box.innerHTML = `<div class="search-row"><span>No matches for "${q}"</span></div>`;
+  } else {
+    box.innerHTML = hits.map((h, i) => `
+      <button type="button" class="search-row" onclick="jumpToHit('${h.routeId}', ${h.stepIdx}, '${h.label.replace(/'/g, "\\'")}', [${h.coords[0]}, ${h.coords[1]}])">
+        <strong>${h.label}</strong>
+        <span>${h.sub}</span>
+      </button>
+    `).join("");
+  }
+  box.classList.add("open");
+}
+
+function jumpToHit(routeId, stepIdx, label, coords) {
+  document.getElementById("search-results").classList.remove("open");
+  activeRouteId = routeId;
+  activeStepIdx = stepIdx;
+  saveState();
+  renderTabs();
+  renderWalkthrough();
+  renderMap(false);
+  focusPlace(label, coords, "", null);
+}
+
+document.addEventListener("click", e => {
+  if (!e.target.closest(".search-wrap")) document.getElementById("search-results").classList.remove("open");
 });
 
 renderTabs();
