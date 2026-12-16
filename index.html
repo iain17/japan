@@ -473,6 +473,49 @@
   </div>
 
   <div class="card" style="margin-top:22px">
+    <h2>📏 Measured Driving Distances (OSRM Road Routing · +20% Winter Buffer)</h2>
+    <div class="sub">Exact road km &amp; drive times between every consecutive stop — Option A is nearly half the driving of T2</div>
+    <div class="stay-grid" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">
+      <div class="stay-opt" style="cursor:default">
+        <strong>Option A · Hokkaidō Pacific &amp; Caldera <span class="badge b-low" style="float:right">272 km · ~5h winter</span></strong>
+        <span style="display:block;margin-top:6px;line-height:1.5">
+          • Sapporo Stn → Hill of the Buddha: <strong>19 km</strong> (20m)<br>
+          • Hill of the Buddha → Lake Shikotsu: <strong>62 km</strong> (63m)<br>
+          • Lake Shikotsu → Noboribetsu Hell Valley: <strong>63 km</strong> (58m)<br>
+          • Hell Valley → Cape Chikyū: <strong>33 km</strong> (30m)<br>
+          • Cape Chikyū → Kojohama Onsen: <strong>30 km</strong> (25m)<br>
+          • Kojohama → Upopoy (Shiraoi): <strong>17 km</strong> (14m)<br>
+          • Upopoy → CTS Airport: <strong>47 km</strong> (44m)
+        </span>
+      </div>
+      <div class="stay-opt" style="cursor:default">
+        <strong>Option T1 · Yamagata &amp; Fukushima <span class="badge b-med" style="float:right">267 km · ~5.5h winter</span></strong>
+        <span style="display:block;margin-top:6px;line-height:1.5">
+          • Yamagata Stn → Yamadera: <strong>19 km</strong> (19m; or 20m JR)<br>
+          • <em>(Alt) Yamagata Stn → Mont Haguro: <strong>101 km</strong> (82m)</em><br>
+          • Yamagata Stn → Zao Onsen: <strong>23 km</strong> (27m)<br>
+          • Zao Onsen → Higashiyama Onsen (Aizu): <strong>124 km</strong> (1h46)<br>
+          • Higashiyama → Ōuchi-juku: <strong>33 km</strong> (32m)<br>
+          • Ōuchi-juku → Kōriyama Stn: <strong>69 km</strong> (63m)
+        </span>
+      </div>
+      <div class="stay-opt" style="cursor:default">
+        <strong>Option T2 · Aomori, Akita &amp; Hiraizumi <span class="badge b-high" style="float:right">479 km · ~8.5h winter</span></strong>
+        <span style="display:block;margin-top:6px;line-height:1.5">
+          • Shin-Aomori → Takayama Inari Shrine: <strong>46 km</strong> (43m)<br>
+          • Takayama Inari → Hirosaki Castle: <strong>46 km</strong> (47m)<br>
+          • Hirosaki Castle → KAI Tsugaru: <strong>17 km</strong> (19m)<br>
+          • KAI Tsugaru → Kakunodate: <strong>147 km</strong> (1h57)<br>
+          • Kakunodate → Lake Tazawa: <strong>20 km</strong> (16m)<br>
+          • Lake Tazawa → Nyūtō Onsen: <strong>25 km</strong> (25m)<br>
+          • Nyūtō → Hiraizumi (Chūson-ji): <strong>143 km</strong> (1h51)<br>
+          • Hiraizumi → Geibikei → Ichinoseki: <strong>35 km</strong> (45m)
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:22px">
     <h2>🛟 Stranded / Bad-Weather Backup Plans</h2>
     <div class="sub">Snow is guaranteed everywhere — here is the real stranding risk and exact Plan B if a storm hits</div>
     <div class="stay-grid" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
@@ -611,7 +654,7 @@ const IMG = {
 const ROUTES = [
   {
     id: "a", name: "Pacific & Caldera Nature Loop", badge: "Low Snow", badgeClass: "b-low",
-    driveTotal: "~3h total", snowRisk: "Low", crowds: "Very quiet Sun–Tue", drop: "CTS Airport", color: "#0066cc",
+    driveTotal: "272 km · ~5h winter", snowRisk: "Low", crowds: "Very quiet Sun–Tue", drop: "CTS Airport", color: "#0066cc",
     path: [[43.0687,141.3508],[42.985,141.525],[42.825,141.615],[42.636,141.603],[42.553,141.352],[42.4631,141.2275],[42.4979,141.1489],[42.553,141.352],[42.665,141.480],[42.7697,141.3282],[42.820,141.550],[42.7752,141.6923]],
     steps: [
       {
@@ -1028,7 +1071,7 @@ const ROUTES = [
   },
   {
     id: "t1", name: "Main Island: Yamadera, Zao & Ōuchi-juku", badge: "No Flight · Tōhoku", badgeClass: "b-low",
-    driveTotal: "~3.5h · Shinkansen + Car", snowRisk: "Moderate", crowds: "Quiet", drop: "Kōriyama Stn", color: "#16a34a",
+    driveTotal: "267 km · ~5.5h winter", snowRisk: "Moderate", crowds: "Quiet", drop: "Kōriyama Stn", color: "#16a34a",
     steps: [
       {
         day: "Sat Feb 6", title: "Shinkansen → Yamadera Cliff Temple & Ginzan/Zao", drive: "🚆 Shinkansen 2h45", busy: "Quiet", busyClass: "b-low",
@@ -1089,7 +1132,7 @@ const ROUTES = [
   },
   {
     id: "t2", name: "Main Island: KAI Tsugaru, Nyūtō & Hiraizumi", badge: "No Flight · Tōhoku", badgeClass: "b-low",
-    driveTotal: "~4.5h · Shinkansen + 4WD", snowRisk: "Moderate", crowds: "Very Quiet", drop: "Ichinoseki Stn", color: "#9333ea",
+    driveTotal: "479 km · ~8.5h winter", snowRisk: "Moderate", crowds: "Very Quiet", drop: "Ichinoseki Stn", color: "#9333ea",
     steps: [
       {
         day: "Sat Feb 6", title: "Tokyo → Shin-Aomori 4WD → Takayama Inari Shrine → KAI Tsugaru", drive: "🚆 3h10 + 🚗 1h55", busy: "Quiet", busyClass: "b-low",
