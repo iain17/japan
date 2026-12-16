@@ -1092,36 +1092,32 @@ const ROUTES = [
     driveTotal: "~4.5h · Shinkansen + 4WD", snowRisk: "Moderate", crowds: "Very Quiet", drop: "Ichinoseki Stn", color: "#9333ea",
     steps: [
       {
-        day: "Sat Feb 6", title: "Tokyo → Hirosaki Castle & KAI Tsugaru (All Train)", drive: "🚆 Shinkansen 3h10 + JR", busy: "Quiet", busyClass: "b-low",
-        coords: [40.6075, 140.4640], trainFrom: [35.6812, 139.7671], zoom: 8, img: IMG.hirosaki,
-        transit: "🚆 TRAIN: Tokyo Station → Shin-Aomori (Hayabusa · 3h10) → Hirosaki (JR 35m) → Ōwani-Onsen (JR 12m) · ~€108 / ¥17,800 pp (or €180 JR East Tōhoku 5-day Pass covers Sat + Tue!)",
-        why: "Why KAI Tsugaru: 12 min by train from Hirosaki (zero Day-1 driving after a 3h Shinkansen) and one of northern Japan's best design ryokans. Obvious alt: stay right at Hirosaki Station (budget ~€60/night) if you want to skip the splurge.",
-        body: "Zero car needed on Day 1: ride the Hayabusa Shinkansen to Aomori, explore snow-draped Hirosaki Castle, then hop 12 min down the line to Hoshino Resorts KAI Tsugaru.",
+        day: "Sat Feb 6", title: "Tokyo → Shin-Aomori 4WD → Takayama Inari Shrine → KAI Tsugaru", drive: "🚆 3h10 + 🚗 1h55", busy: "Quiet", busyClass: "b-low",
+        coords: [40.9373, 140.3130], trainFrom: [35.6812, 139.7671], zoom: 8, img: IMG.hirosaki,
+        transit: "🚆→🚗 TRAIN + 4WD: Hayabusa Tokyo → Shin-Aomori (3h10 · ~€105 pp, or €180 Tōhoku Pass) → pick up 4WD at Shin-Aomori Stn (11:45) · 1h55 daylight driving",
+        why: "Why pick up the car at Shin-Aomori on Sat: Takayama Inari Shrine is 50m west of Shin-Aomori and directly on the way south to Hirosaki & KAI Tsugaru — zero backtracking on Sunday morning! Obvious alt: skip the shrine if you want zero Day-1 driving and take the JR train to Hirosaki.",
+        body: "Step off the Shinkansen at Shin-Aomori, grab your 4WD, and sweep straight through Bruno Maltor's 200+ red torii gates in snow at Takayama Inari Shrine, Hirosaki Castle, and into KAI Tsugaru before sunset.",
         timeline: [
-          { time: "08:20", title: "Hayabusa Shinkansen · Tokyo → Shin-Aomori (3h10)", imgs: [IMG.hirosaki_stn], coords: [40.8275, 140.6935], text: "All-reserved (~¥17,500; JR East Tōhoku Area Pass ¥30k pays for itself on T2). Transfer at Shin-Aomori to JR Ōu Line → Hirosaki (35m); drop bags in station lockers." },
-          { time: "12:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Hirosaki Castle Park & Tsugaru Lunch", imgs: [IMG.hirosaki], coords: [40.6075, 140.4640], text: "15m from station: snow-draped wooden castle keep, frozen moats & quiet cedar grounds far calmer than Sapporo." },
-          { time: "15:30", fame: "Design Ryokan", fameClass: "f-gem", title: "JR 12m → Ōwani-Onsen → KAI Tsugaru Shuttle", imgs: [IMG.kaitsugaru], coords: [40.5170, 140.5560], text: "12-min JR Ōu Line to Ōwani-Onsen + free 5-min shuttle to KAI Tsugaru (apple cypress onsen & live Tsugaru-shamisen).",
+          { time: "08:20", title: "Hayabusa Shinkansen · Tokyo → Shin-Aomori (3h10)", imgs: [IMG.hirosaki_stn], coords: [40.8275, 140.6935], text: "All-reserved (~€105 pp; €180 JR East Tōhoku 5-day Pass covers Sat + Tue). Pick up 4WD + ETC right outside Shin-Aomori Stn at 11:45." },
+          { time: "12:45", fame: "Hidden Gem", fameClass: "f-gem", title: "Takayama Inari Shrine (200+ Red Torii in Snow)", imgs: [IMG.hirosaki], coords: [40.9373, 140.3130], text: "50m west of Shin-Aomori (Bruno Maltor's map): winding tunnel of 200+ vermilion torii gates in snow with zero Fushimi Inari crowds." },
+          { time: "14:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Hirosaki Castle Park (45m south)", imgs: [IMG.hirosaki], coords: [40.6075, 140.4640], text: "Snow-draped wooden castle keep, frozen moats & quiet cedar grounds." },
+          { time: "16:15", fame: "Design Ryokan", fameClass: "f-gem", title: "Check in at KAI Tsugaru (20m south · before sunset)", imgs: [IMG.kaitsugaru], coords: [40.5170, 140.5560], text: "Apple-scented cypress onsen & live evening Tsugaru-shamisen.",
             clips: [{ label: "Bruno Maltor: Japon Caché (Tōhoku)", vid: "V055peD0mDI", start: 0 }]
           }
         ],
-        stay: "Sat night at Hoshino Resorts KAI Tsugaru (Ōwani-Onsen)",
-        stays: [{ name: "Hoshino Resorts KAI Tsugaru", note: "Free shuttle from Ōwani-Onsen Stn · Apple cypress onsen" }],
-        places: ["Hirosaki Castle", "Hoshino Resorts KAI Tsugaru"]
+        stay: "Sat night at Hoshino Resorts KAI Tsugaru (free parking)",
+        stays: [{ name: "Hoshino Resorts KAI Tsugaru", note: "20m south of Hirosaki · Apple cypress onsen" }],
+        places: ["Takayama Inari Shrine Aomori", "Hirosaki Castle", "Hoshino Resorts KAI Tsugaru"]
       },
       {
-        day: "Sun Feb 7", title: "Hirosaki 4WD Pickup → Kakunodate → Lake Tazawa → Nyūtō", drive: "🚗 2h50 · Plowed Hwy", busy: "Very Quiet", busyClass: "b-low",
+        day: "Sun Feb 7", title: "KAI Tsugaru → Kakunodate → Lake Tazawa → Nyūtō Onsen", drive: "🚗 2h40 · Plowed Hwy", busy: "Very Quiet", busyClass: "b-low",
         coords: [39.8058, 140.7997], zoom: 10, img: IMG.nyuto,
-        transit: "🚗 4WD CAR: Pick up Hirosaki Station (09:30) → Tōhoku Expwy + Rt 341 → Nyūtō · 2h50 driving · ~€190–€240 total for 3-day 4WD + fuel + Ichinoseki drop",
+        transit: "🚗 4WD CAR: Drive straight south from KAI Tsugaru via Tōhoku Expwy (Ōwani-Hirosaki IC) + Rt 341 → Nyūtō · 2h40 total (zero backtracking!)",
         why: "Why Nyūtō Onsen: 7 tiny wooden ryokans buried in 2m beech-forest snow — zero tour-bus crowds. Obvious alt: if Nyūtō is sold out, stay lakeside at Lake Tazawa (25m below) or in Kakunodate.",
-        body: "Clean daylight drive south (stick to Tōhoku Expwy + Rt 341 — Hachimantai Aspite Line is closed in winter): Edo samurai street, cobalt caldera lake shrine, and 2m forest snow at Nyūtō Onsen before sunset.",
+        body: "Zero backtracking: pull straight out of KAI Tsugaru onto the Tōhoku Expressway south (skip winter-closed Hachimantai Aspite Line) for Edo samurai streets, Lake Tazawa's red shore torii, and 2m forest snow at Nyūtō before sunset.",
         timeline: [
-          { time: "08:45", title: "Shuttle + JR 12m → Pick up 4WD at Hirosaki Stn (09:30)", imgs: [IMG.hirosaki_stn], coords: [40.5990, 140.4855], text: "Pick up 4WD + ETC at Toyota/Nippon/Times outside Hirosaki Stn (one-way drop at Ichinoseki ~¥5k–¥8k). Optional 45m morning detour north to Takayama Inari Shrine (200+ red torii gates in snow, Bruno Maltor's map) before heading south!",
-            alts: [
-              { label: "🚗 Direct South (2h)", title: "Hirosaki 4WD Pickup → Direct South to Kakunodate", imgs: [IMG.hirosaki_stn], coords: [40.5990, 140.4855], text: "Pick up 4WD + ETC at Hirosaki Stn and drive 2h south via Tōhoku Expwy + Rt 341." },
-              { label: "⛩️ Takayama Inari Shrine", title: "Detour: Takayama Inari Shrine (200+ Red Torii in Snow)", imgs: [IMG.hirosaki], coords: [40.9373, 140.3130], text: "From Bruno Maltor's map (45m north of Hirosaki): winding tunnel of 200+ vermilion torii gates in snow with zero Fushimi Inari crowds." }
-            ]
-          },
-          { time: "12:00", fame: "Quiet Gem", fameClass: "f-gem", title: "Kakunodate Samurai Street & Inaniwa Udon Lunch", imgs: [IMG.kakunodate], coords: [39.6003, 140.5614], text: "Walk black-walled Edo samurai residences under snow + famous silky Akita Inaniwa udon." },
+          { time: "09:30", title: "Drive South from KAI Tsugaru → Kakunodate (1h50)", imgs: [IMG.kakunodate], coords: [40.5170, 140.5560], text: "Hop straight onto Tōhoku Expwy at Ōwani-Hirosaki IC (5m from hotel) → Rt 341 south." },
+          { time: "11:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Kakunodate Samurai Street & Inaniwa Udon Lunch", imgs: [IMG.kakunodate], coords: [39.6003, 140.5614], text: "Walk black-walled Edo samurai residences under snow + famous silky Akita Inaniwa udon." },
           { time: "14:00", fame: "Hidden Gem", fameClass: "f-gem", title: "Lake Tazawa & Goza-no-ishi Red Torii Shrine", imgs: [IMG.tazawa], coords: [39.7236, 140.6611], text: "25m drive: Japan's deepest unfrozen cobalt lake with a vermilion shrine gate right on the icy shore." },
           { time: "15:15", fame: "Bucket-List Onsen", fameClass: "f-gem", title: "Arrive Nyūtō Onsen Before Sunset (25m drive)", imgs: [IMG.nyuto], coords: [39.8058, 140.7997], text: "Check in before 16:45 dark; soak in milky open-air forest baths surrounded by silent beech snow." }
         ],
