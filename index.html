@@ -65,18 +65,24 @@
   .search-row strong { display: block; color: var(--ink); }
   .search-row span { color: var(--muted); font-size: 11px; }
 
-  /* Itinerary switcher */
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  /* Itinerary switcher — grouped cleanly by island */
+  .tab-groups { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .tab-group-label { font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 6px 2px; }
+  .tabs-row { display: grid; gap: 10px; }
+  .tabs-row.hokkaido { grid-template-columns: repeat(5, 1fr); }
+  .tabs-row.tohoku { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 960px) { .tabs-row.hokkaido { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); } }
+  @media (max-width: 600px) { .tabs-row.tohoku { grid-template-columns: 1fr; } }
   .tab {
-    flex: 1 1 200px; max-width: 295px;
     text-align: left; background: var(--card); border: 1.5px solid var(--line); border-radius: 12px;
-    padding: 10px 13px; cursor: pointer; transition: all .15s ease; box-shadow: var(--shadow);
+    padding: 11px 14px; cursor: pointer; transition: all .15s ease; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 4px;
   }
   .tab:hover { border-color: #94a3b8; transform: translateY(-1px); }
-  .tab.active { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 2px rgba(0,102,204,0.12); }
-  .tab-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
-  .tab-title { font-weight: 700; font-size: 13.5px; color: var(--ink); line-height: 1.25; }
-  .tab-meta { font-size: 11.5px; color: var(--muted); }
+  .tab.active { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 2px rgba(0,102,204,0.14); }
+  .tab-top { display: flex; align-items: center; gap: 6px; }
+  .tab-title { font-weight: 700; font-size: 14px; color: var(--ink); line-height: 1.25; }
+  .tab-meta { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
 
   .badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; display: inline-block; }
   .b-low { background: var(--teal-soft); color: var(--teal); }
@@ -325,7 +331,7 @@
     <div class="kbd-hint">Use <strong>← / →</strong> keys or <strong>Next Step</strong></div>
   </header>
 
-  <div class="tabs" id="tabs"></div>
+  <div class="tab-groups" id="tabs"></div>
 
   <div class="stage-grid">
     <div class="card walk-card" id="walkthrough"></div>
@@ -510,7 +516,7 @@ const VID = {
 
 const ROUTES = [
   {
-    id: "a", name: "Pacific & Caldera Nature Loop", badge: "Easy Roads", badgeClass: "b-low",
+    id: "a", name: "Pacific & Caldera", badge: "Easy Roads", badgeClass: "b-low",
     driveTotal: "272 km · ~5h winter", snowRisk: "Easy", crowds: "Very quiet Sun–Tue", drop: "CTS Airport", color: "#0066cc",
     flightIn: { from: [35.5494, 139.7798], to: [42.7752, 141.6923], label: "✈️ HND → CTS (1h35 · ANA/JAL/Air Do · ~€70–€115 pp)" },
     flightOut: { from: [42.7752, 141.6923], to: [33.5859, 130.4507], label: "✈️ CTS → Fukuoka FUK (~15:00 · 2h35 · ~€80–€130 pp; alt: CTS → HND 1h40)" },
@@ -646,7 +652,7 @@ const ROUTES = [
     ]
   },
   {
-    id: "ab", name: "Jozankei Candles + Pacific Coast", badge: "Snow Candles", badgeClass: "b-low",
+    id: "ab", name: "Jozankei Candles + Coast", badge: "Snow Candles", badgeClass: "b-low",
     driveTotal: "~4h total", snowRisk: "Low–Mod", crowds: "Quiet Sun–Tue", drop: "CTS Airport", color: "#0284c7",
     flightIn: { from: [35.5494, 139.7798], to: [42.7752, 141.6923], label: "✈️ HND → CTS (1h35 · ~€70–€115 pp)" },
     flightOut: { from: [42.7752, 141.6923], to: [33.5859, 130.4507], label: "✈️ CTS → Fukuoka FUK (~15:00 · 2h35)" },
@@ -805,7 +811,7 @@ const ROUTES = [
     ]
   },
   {
-    id: "c", name: "Zero-Driving Train & Shuttle", badge: "0% Snow Stress", badgeClass: "b-low",
+    id: "c", name: "Train & Shuttle", badge: "No Driving", badgeClass: "b-low",
     driveTotal: "0 min driving", snowRisk: "None", crowds: "Quiet evenings", drop: "No car", color: "#7c3aed", dashed: true,
     flightIn: { from: [35.5494, 139.7798], to: [42.7752, 141.6923], label: "✈️ HND → CTS (1h35 · ~€70–€115 pp)" },
     flightOut: { from: [42.7752, 141.6923], to: [33.5859, 130.4507], label: "✈️ CTS → Fukuoka FUK (~15:00 · 2h35)" },
@@ -871,7 +877,7 @@ const ROUTES = [
     ]
   },
   {
-    id: "d", name: "Igloo Village, Chapel & Blue Pond", badge: "Harder Roads", badgeClass: "b-high",
+    id: "d", name: "Igloo Village & Chapel", badge: "Harder Roads", badgeClass: "b-high",
     driveTotal: "~5.5h total", snowRisk: "Challenging", crowds: "Off-the-beaten-track", drop: "AKJ Airport", color: "#d97706",
     flightIn: { from: [35.5494, 139.7798], to: [42.7752, 141.6923], label: "✈️ HND → CTS (1h35 · ~€70–€115 pp)" },
     flightOut: { from: [43.6708, 142.4475], to: [35.5494, 139.7798], label: "✈️ AKJ → Haneda HND (1h50 · ~€85–€140 pp)" },
@@ -939,7 +945,7 @@ const ROUTES = [
     ]
   },
   {
-    id: "t1", name: "Main Island: Yamadera, Zao & Ōuchi-juku", badge: "No Flight · Tōhoku", badgeClass: "b-low",
+    id: "t1", name: "Yamadera, Zao & Ōuchi-juku", badge: "Shinkansen + Car", badgeClass: "b-low",
     driveTotal: "267 km · ~5.5h winter", snowRisk: "Moderate", crowds: "Quiet", drop: "Kōriyama Stn", color: "#16a34a",
     steps: [
       {
@@ -1006,7 +1012,7 @@ const ROUTES = [
     ]
   },
   {
-    id: "t2", name: "Main Island: KAI Tsugaru, Nyūtō & Hiraizumi", badge: "No Flight · Tōhoku", badgeClass: "b-low",
+    id: "t2", name: "KAI Tsugaru, Nyūtō & Hiraizumi", badge: "Shinkansen + Car", badgeClass: "b-low",
     driveTotal: "479 km · ~8.5h winter", snowRisk: "Moderate", crowds: "Very Quiet", drop: "Ichinoseki Stn", color: "#9333ea",
     steps: [
       {
@@ -1184,16 +1190,16 @@ function saveState() {
 
 const map = L.map("map", { scrollWheelZoom: false, zoomControl: false }).setView([42.85, 141.4], 8);
 L.control.zoom({ position: "bottomright" }).addTo(map);
-const baseVoyager = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-  attribution: "&copy; OpenStreetMap &copy; CARTO", maxZoom: 19
+const baseTopo = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
+  attribution: "&copy; Esri World Topo", maxZoom: 18
 }).addTo(map);
-const baseTopo = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
-  attribution: "&copy; OpenStreetMap &copy; OpenTopoMap", maxZoom: 17
+const baseOsm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: "&copy; OpenStreetMap contributors", maxZoom: 19
 });
 const baseSat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
   attribution: "&copy; Esri World Imagery", maxZoom: 18
 });
-L.control.layers({ "🗺️ Clean Map": baseVoyager, "⛰️ Mountains / Topo": baseTopo, "🛰️ Satellite": baseSat }, null, { position: "topright" }).addTo(map);
+L.control.layers({ "⛰️ Clean Terrain": baseTopo, "🗺️ Street Map (OSM)": baseOsm, "🛰️ Satellite": baseSat }, null, { position: "topright" }).addTo(map);
 const routeLayer = L.layerGroup().addTo(map);
 const focusLayer = L.layerGroup().addTo(map);
 let stepMarkers = [];
@@ -1237,15 +1243,25 @@ function toggleLayer(key, btn) {
 function getRoute() { return ROUTES.find(r => r.id === activeRouteId); }
 
 function renderTabs() {
-  document.getElementById("tabs").innerHTML = ROUTES.map(r => `
+  const card = r => `
     <button class="tab ${r.id === activeRouteId ? "active" : ""}" onclick="selectRoute('${r.id}')">
-      <div class="tab-top">
-        <span class="tab-title">${r.name}</span>
-        <span class="badge ${r.badgeClass}">${r.badge}</span>
-      </div>
-      <div class="tab-meta">${r.driveTotal} · Roads: ${r.snowRisk} · ${r.drop}</div>
+      <div class="tab-top"><span class="badge ${r.badgeClass}">${r.badge}</span></div>
+      <div class="tab-title">${r.name}</div>
+      <div class="tab-meta">${r.driveTotal} · ${r.drop}</div>
     </button>
-  `).join("");
+  `;
+  const hok = ROUTES.filter(r => !r.id.startsWith("t"));
+  const toh = ROUTES.filter(r => r.id.startsWith("t"));
+  document.getElementById("tabs").innerHTML = `
+    <div>
+      <div class="tab-group-label">✈️ Hokkaidō (Flight from Tokyo Haneda)</div>
+      <div class="tabs-row hokkaido">${hok.map(card).join("")}</div>
+    </div>
+    <div>
+      <div class="tab-group-label">🚄 Main Island · Tōhoku (Shinkansen from Tokyo — No Flights)</div>
+      <div class="tabs-row tohoku">${toh.map(card).join("")}</div>
+    </div>
+  `;
 }
 
 const tlChoices = JSON.parse(localStorage.getItem("hokkaido_tl_choices") || "{}");
