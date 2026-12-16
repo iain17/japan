@@ -1145,12 +1145,18 @@ const ROUTES = [
         places: ["Ouchi-juku Fukushima"]
       },
       {
-        day: "Tue Feb 9", title: "Drop Car at Kōriyama Stn → Shinkansen South", drive: "1h · Plowed", busy: "Quiet", busyClass: "b-low",
-        coords: [37.3982, 140.3886], zoom: 11, img: IMG.yamadera,
-        body: "Drop your 4WD right at Kōriyama Station (~¥3k–¥6k one-way fee) and ride the Tōhoku Shinkansen (Yamabiko, 1h20) to Tokyo → connect straight onto the Tōkaidō Shinkansen south to Kyoto/Hiroshima.",
-        stay: "Shinkansen straight south to Kyoto / Tokyo",
+        day: "Tue Feb 9", title: "Drop Car at Kōriyama Stn → Shinkansen Back to Tokyo", drive: "🚗 1h + 🚆 1h20", busy: "Quiet", busyClass: "b-low",
+        coords: [37.3982, 140.3886], trainTo: [35.6812, 139.7671], zoom: 8, img: IMG.yamadera,
+        transit: "🚗→🚆 RETURN TO TOKYO: Drop 4WD Kōriyama Stn (11:30 · ~€20–€35 drop fee) → Tōhoku Shinkansen Yamabiko (12:10 → Tokyo Stn 13:30 · 1h20 · ~€52 / ¥8,500 pp)",
+        why: "Why Kōriyama drop: 1h20 direct Shinkansen straight into Tokyo Station (arriving 13:30 with the whole afternoon free — or connect immediately onto the Tōkaidō Shinkansen to Kyoto in 2h15).",
+        body: "Drop your 4WD right at Kōriyama Station (~¥3k–¥6k one-way fee) and ride the Tōhoku Shinkansen (Yamabiko, 1h20) straight back to Tokyo Station — zero flights, zero weather cancellations.",
+        timeline: [
+          { time: "10:15", title: "Drive Ōuchi-juku / Aizu → Kōriyama Station (69 km · 1h)", imgs: [IMG.ouchi], coords: [37.3982, 140.3886], text: "Drop your 4WD at Toyota/Nippon/Times right outside Kōriyama Station by 11:30." },
+          { time: "12:10", title: "Tōhoku Shinkansen (Yamabiko) → Tokyo Station (13:30)", imgs: [IMG.yamadera], coords: [35.6812, 139.7671], text: "1h20 direct to Tokyo Station (~€52 / ¥8,500 pp). Stay in Tokyo or transfer straight to Kyoto (2h15 Tōkaidō Shinkansen)." }
+        ],
+        stay: "Arrive Tokyo Station ~13:30 (or continue to Kyoto by 16:00)",
         stays: [],
-        places: ["Koriyama Station Fukushima"]
+        places: ["Koriyama Station Fukushima", "Tokyo Station"]
       }
     ]
   },
@@ -1211,9 +1217,9 @@ const ROUTES = [
         places: ["Chuson-ji Temple Hiraizumi", "Motsu-ji Temple Hiraizumi"]
       },
       {
-        day: "Tue Feb 9", title: "Geibikei Kotatsu Snow Boat → Ichinoseki Drop → Shinkansen South", drive: "🚗→🚆 Drop + 2h15 Train", busy: "Quiet", busyClass: "b-low",
-        coords: [38.9265, 141.1384], zoom: 11, img: IMG.geibikei,
-        transit: "🚗→🚆 CAR DROP + TRAIN: Drop 4WD Ichinoseki Station (11:30) → Yamabiko Shinkansen to Tokyo (12:15 · 2h15 · ~€85 / ¥14,000 pp, or covered by Tōhoku Pass)",
+        day: "Tue Feb 9", title: "Geibikei Kotatsu Snow Boat → Ichinoseki Drop → Shinkansen Back to Tokyo", drive: "🚗→🚆 Drop + 2h15 Train", busy: "Quiet", busyClass: "b-low",
+        coords: [38.9265, 141.1384], trainTo: [35.6812, 139.7671], zoom: 8, img: IMG.geibikei,
+        transit: "🚗→🚆 RETURN TO TOKYO: Drop 4WD Ichinoseki Stn (11:30) → Yamabiko Shinkansen (12:15 → Tokyo Stn 14:30 · 2h15 · ~€85 / ¥14,000 pp, or covered by €180 Tōhoku Pass)",
         why: "Why Ichinoseki drop: closest Shinkansen hub to Hiraizumi & Geibikei Gorge (15m drive), so you never backtrack north. Obvious alt: skip Geibikei Gorge and take an earlier 09:30 Shinkansen to reach Kyoto by early afternoon.",
         body: "Optional heated-kotatsu wooden boat through 100m snow cliffs at Geibikei Gorge, drop your 4WD at Ichinoseki Station, and ride the Shinkansen straight south to Kyoto/Tokyo.",
         timeline: [
@@ -1556,6 +1562,15 @@ async function renderMap(flyToStep = true) {
     }).bindTooltip("🚆 Shinkansen from Tokyo Station", { sticky: true }).addTo(routeLayer);
     const tIcon = L.divIcon({ className: "", html: `<div class="poi-pin" style="border-color:#2563eb">🚆</div>`, iconSize: [24, 24], iconAnchor: [12, 12] });
     L.marker(tf, { icon: tIcon }).bindPopup("<strong>🚆 Tokyo Station</strong><br>Start of Shinkansen journey").addTo(routeLayer);
+  }
+
+  // If last day returns to Tokyo by Shinkansen, draw a dashed return rail line on the map
+  const lastStep = r.steps[r.steps.length - 1];
+  if (lastStep.trainTo) {
+    const tt = lastStep.trainTo;
+    L.polyline([lastStep.coords, tt], {
+      color: "#2563eb", weight: 4, opacity: activeStepIdx === r.steps.length - 1 ? 0.9 : 0.35, dashArray: "8 6"
+    }).bindTooltip("🚆 Shinkansen back to Tokyo Station", { sticky: true }).addTo(routeLayer);
   }
 
   // Fetch & draw each day's leg separately along real roads
