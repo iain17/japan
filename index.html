@@ -28,20 +28,22 @@
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
-    background: var(--bg);
+    background: linear-gradient(180deg, #eef2f9 0%, #f7f9fc 320px, #f4f6fa 100%);
     color: var(--ink);
     line-height: 1.5;
   }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 26px 20px 72px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 22px 80px; }
 
   header {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
-    gap: 14px; margin-bottom: 20px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 16px; margin-bottom: 22px;
+    background: #0f172a; color: #fff; border-radius: 18px; padding: 22px 26px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
   }
-  .kicker { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
-  h1 { margin: 4px 0 0; font-size: 30px; font-weight: 750; letter-spacing: -.025em; }
-  .sub { color: var(--muted); font-size: 14px; margin-top: 3px; }
-  .kbd-hint { font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; }
+  .kicker { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #60a5fa; }
+  h1 { margin: 4px 0 0; font-size: 30px; font-weight: 750; letter-spacing: -.025em; color: #fff; }
+  header .sub { color: #94a3b8; font-size: 13.5px; margin-top: 3px; }
+  .kbd-hint { font-size: 11.5px; color: #cbd5e1; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); padding: 6px 12px; border-radius: 999px; }
   .search-wrap { position: relative; min-width: 260px; flex: 0 1 320px; }
   .search-input {
     width: 100%; padding: 8px 13px; border-radius: 999px; border: 1.5px solid var(--line);
@@ -160,7 +162,8 @@
   .tl-item.selected { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 2px rgba(0,102,204,0.16); }
   .tl-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
   .tl-photos.one { grid-template-columns: 1fr; }
-  .tl-thumb { width: 100%; height: 112px; border-radius: 9px; object-fit: cover; display: block; background: #1e293b; }
+  .tl-thumb { width: 100%; height: 144px; border-radius: 10px; object-fit: cover; display: block; background: #0f172a; transition: transform .3s ease; }
+  .tl-item:hover .tl-thumb { transform: scale(1.02); }
   .tl-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .tl-time { font-size: 11px; font-weight: 750; color: var(--blue); background: var(--blue-soft); padding: 2px 7px; border-radius: 999px; }
   .tl-fame { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: auto; }
@@ -673,7 +676,22 @@ const IMG = {
   morioka_stn: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Morioka-STA_South.jpg/960px-Morioka-STA_South.jpg",
   motsuji: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/230728_Motsuji_Hiraizumi_Iwate_pref_Japan37s3.jpg/960px-230728_Motsuji_Hiraizumi_Iwate_pref_Japan37s3.jpg",
   geibikei: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/230729_Geibikei_Ichinoseki_Iwate_pref_Japan22s3.jpg/960px-230729_Geibikei_Ichinoseki_Iwate_pref_Japan22s3.jpg",
-  ichinoseki_stn: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/JR_East_Ichinoseki_Station_West_Exit%2C_Iwate_Pref.jpg/960px-JR_East_Ichinoseki_Station_West_Exit%2C_Iwate_Pref.jpg"
+  ichinoseki_stn: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/JR_East_Ichinoseki_Station_West_Exit%2C_Iwate_Pref.jpg/960px-JR_East_Ichinoseki_Station_West_Exit%2C_Iwate_Pref.jpg",
+  yt_chapel: "frames/chapel_water.jpg",
+  yt_igloo: "frames/shikaribetsu_igloo.jpg",
+  yt_shirogane: "frames/shirogane_winter.jpg",
+  yt_shikotsu_night: "frames/shikotsu_ice_night.jpg",
+  yt_otaru: "frames/otaru_snowlight.jpg",
+  yt_salmon: "frames/kotobuki_salmon.jpg",
+  yt_snowfest: "frames/sapporo_snowfest.jpg",
+  yt_toya: "frames/toya_winter.jpg"
+};
+const VID = {
+  chapel: "clips/chapel_water.mp4",
+  igloo: "clips/shikaribetsu_igloo.mp4",
+  shikotsu_night: "clips/shikotsu_ice_night.mp4",
+  snowfest: "clips/sapporo_snowfest.mp4",
+  toya: "clips/toya_winter.mp4"
 };
 
 const ROUTES = [
@@ -688,7 +706,7 @@ const ROUTES = [
         body: "Start with pure winter spectacle — no car needed today. Hit the Snow Festival by day and night, thaw out over steaming ramen, and finish above the snowy city lights.",
         timeline: [
           { time: "10:30", title: "Land at CTS → JR Express to Sapporo", imgs: [IMG.cts, IMG.sapporo_stn], coords: [43.0687, 141.3508], text: "37-min warm train straight into central Sapporo. Drop bags at your hotel near the station." },
-          { time: "12:30", fame: "Famous", fameClass: "f-fam", title: "Odori Park Snow Festival (Daylight)", imgs: [IMG.sapporo, IMG.odori], coords: [43.0606, 141.3545], text: "Walk the 1.5 km park of towering 15m snow castles while crisp daylight shows every carved detail.",
+          { time: "12:30", fame: "Famous", fameClass: "f-fam", title: "Odori Park Snow Festival (Daylight)", video: VID.snowfest, imgs: [IMG.yt_snowfest, IMG.odori], coords: [43.0606, 141.3545], text: "Walk the 1.5 km park of towering 15m snow castles while crisp daylight shows every carved detail.",
             clips: [
               { label: "Odori Park Vlog — Mona (24:20)", vid: "Ey356ksgrP8", start: 1460 }
             ],
@@ -739,7 +757,7 @@ const ROUTES = [
               { label: "🛷 200m Snow Tubing", title: "200m Snow Tubing at Takino Snow World", imgs: [IMG.shikotsu2], coords: [42.9180, 141.3830], text: "Japan's longest 200m snow-tubing hill with a magic-carpet lift — zero ski skill needed, pure fun together!" }
             ]
           },
-          { time: "13:00", fame: "Local Favorite", fameClass: "f-gem", title: "Lake Shikotsu Shoreline Walk & Salmon Lunch", imgs: [IMG.shikotsu, IMG.shikotsu2], coords: [42.7705, 141.4048], text: "Walk the flat 2 km shoreline & red Yamasen Bridge right from Shikotsu Kohan, then grab local Kokanee salmon at Kotobuki.",
+          { time: "13:00", fame: "Local Favorite", fameClass: "f-gem", title: "Lake Shikotsu Shoreline Walk & Salmon Lunch", imgs: [IMG.shikotsu, IMG.yt_salmon], coords: [42.7705, 141.4048], text: "Walk the flat 2 km shoreline & red Yamasen Bridge right from Shikotsu Kohan, then grab local Kokanee salmon at Kotobuki.",
             alts: [
               { label: "🥾 Shore Walk & Salmon", title: "Lake Shikotsu Shoreline Walk & Salmon Lunch", imgs: [IMG.shikotsu, IMG.shikotsu2], coords: [42.7705, 141.4048], text: "Walk the flat 2 km shoreline & red Yamasen Bridge right from Shikotsu Kohan, then grab local Kokanee salmon at Kotobuki." },
               { label: "🛶 Winter Clear-Kayak", title: "Clear-Bottom Winter Kayaking on Lake Shikotsu", imgs: [IMG.shikotsu, IMG.marukoma], coords: [42.7705, 141.4048], text: "Lake Shikotsu never freezes — paddle a clear-bottom kayak over crystal-blue water ringed by snowy volcanoes." }
@@ -749,7 +767,7 @@ const ROUTES = [
               { label: "Lake Shikotsu Day (8:50)", vid: "PSkyBDmCeCA", start: 530 }
             ]
           },
-          { time: "16:30", fame: "Quiet After 16:00", fameClass: "f-gem", title: "Lake Shikotsu Ice Festival at Dusk (Walkable!)", imgs: [IMG.marukoma, IMG.shikotsu], coords: [42.7710, 141.4035], text: "Walk from Kyukamura/Mizu no Uta to the glowing blue ice sculptures — zero night driving!",
+          { time: "16:30", fame: "Quiet After 16:00", fameClass: "f-gem", title: "Lake Shikotsu Ice Festival at Dusk (Walkable!)", video: VID.shikotsu_night, imgs: [IMG.yt_shikotsu_night, IMG.marukoma], coords: [42.7710, 141.4035], text: "Walk from Kyukamura/Mizu no Uta to the glowing blue ice sculptures — zero night driving!",
             clips: [
               { label: "Ice Festival Night (3:03)", vid: "PSkyBDmCeCA", start: 183 },
               { label: "Ice Festival Walk (2:15)", vid: "Ey356ksgrP8", start: 135 }
@@ -922,7 +940,7 @@ const ROUTES = [
         coords: [42.5646, 140.8168], zoom: 11, img: IMG.toya,
         body: "A full day of short, high-reward winter walks around Lake Tōya — active volcano crater, caldera panorama, and lakeside infinity bath.",
         timeline: [
-          { time: "12:00", fame: "Quiet in Winter", fameClass: "f-gem", title: "Lake Tōya & Silo Observatory Panorama", imgs: [IMG.toya, IMG.showa], coords: [42.6075, 140.7850], text: "Take the flat Do-O Expressway if snowy; stop at Silo Observatory for postcard caldera views + Hokkaidō yogurt.",
+          { time: "12:00", fame: "Quiet in Winter", fameClass: "f-gem", title: "Lake Tōya & Silo Observatory Panorama", video: VID.toya, imgs: [IMG.yt_toya, IMG.showa], coords: [42.6075, 140.7850], text: "Take the flat Do-O Expressway if snowy; stop at Silo Observatory for postcard caldera views + Hokkaidō yogurt.",
             clips: [
               { label: "Lake Toya Winter (8:46)", vid: "IweUbKSWnf0", start: 526 }
             ]
@@ -1048,10 +1066,10 @@ const ROUTES = [
         coords: [43.2723, 143.1182], zoom: 9, img: IMG.hyoubaku,
         body: "Two of Currently Hannah's top Hokkaidō winter hidden gems in one unforgettable day: Tadao Ando's snow-framed Chapel on the Water in Tomamu, then a real frozen-lake Igloo Village (ice bar, ice chapel, and an open-air onsen built right on the frozen lake!).",
         timeline: [
-          { time: "10:30", fame: "Hidden Gem", fameClass: "f-gem", title: "Chapel on the Water (Tadao Ando · Tomamu)", imgs: [IMG.furano], coords: [43.0637, 142.6263], text: "Iconic glass-and-concrete chapel opening onto a snow-blanketed frozen pond & cross (check viewing hours at Hoshino Tomamu).",
+          { time: "10:30", fame: "Hidden Gem", fameClass: "f-gem", title: "Chapel on the Water (Tadao Ando · Tomamu)", video: VID.chapel, imgs: [IMG.yt_chapel], coords: [43.0637, 142.6263], text: "Iconic glass-and-concrete chapel opening onto a snow-blanketed frozen pond & cross (check viewing hours at Hoshino Tomamu).",
             clips: [{ label: "Currently Hannah: Hokkaido Gems (8:27)", vid: "MkibTJmaXj0", start: 507 }]
           },
-          { time: "14:30", fame: "Bucket-List Gem", fameClass: "f-gem", title: "Lake Shikaribetsu Kotan (Frozen-Lake Igloo Village)", imgs: [IMG.hyoubaku, IMG.sounkyo], coords: [43.2723, 143.1182], text: "A village built entirely of ice & snow on a frozen mountain lake — ice bar, ice chapel, and a steaming rotenburo right on the ice!",
+          { time: "14:30", fame: "Bucket-List Gem", fameClass: "f-gem", title: "Lake Shikaribetsu Kotan (Frozen-Lake Igloo Village)", video: VID.igloo, imgs: [IMG.yt_igloo, IMG.hyoubaku], coords: [43.2723, 143.1182], text: "A village built entirely of ice & snow on a frozen mountain lake — ice bar, ice chapel, and a steaming rotenburo right on the ice!",
             clips: [{ label: "Currently Hannah: Igloo Village (8:27)", vid: "MkibTJmaXj0", start: 507 }]
           }
         ],
@@ -1067,7 +1085,7 @@ const ROUTES = [
         coords: [43.4934, 142.6140], zoom: 11, img: IMG.biei,
         body: "Head northwest through Biei's vast white hills to Currently Hannah's 3rd Hokkaidō gem — the frozen Shirogane Blue Pond & steaming cobalt Shirahige Waterfall — plus twilight Ningle Terrace cabins in Furano.",
         timeline: [
-          { time: "11:00", fame: "Well-Known (Magical Winter)", fameClass: "f-mod", title: "Shirogane Blue Pond & Shirahige Waterfall (Biei)", imgs: [IMG.biei, IMG.furano], coords: [43.4934, 142.6140], text: "Steaming mineral-blue river cascading into deep snow; Blue Pond is illuminated after dusk.",
+          { time: "11:00", fame: "Well-Known (Magical Winter)", fameClass: "f-mod", title: "Shirogane Blue Pond & Shirahige Waterfall (Biei)", imgs: [IMG.yt_shirogane, IMG.furano], coords: [43.4934, 142.6140], text: "Steaming mineral-blue river cascading into deep snow; Blue Pond is illuminated after dusk.",
             clips: [
               { label: "Currently Hannah: Shirogane (8:27)", vid: "MkibTJmaXj0", start: 507 },
               { label: "Andy Escapes: Furano & Asahikawa (0:00)", vid: "dCon0A8ffQ0", start: 0 }
@@ -1463,8 +1481,10 @@ function renderWalkthrough() {
         const altIdx = (t.alts && t.alts.length) ? (tlChoices[slotKey] || 0) : -1;
         const cur = altIdx >= 0 ? t.alts[altIdx] : t;
         const pics = cur.imgs || (cur.img ? [cur.img] : []);
+        const vid = cur.video || t.video;
         return `<div class="tl-item" onclick="focusPlace('${cur.title.replace(/'/g, "\\'")}', [${cur.coords[0]}, ${cur.coords[1]}], '${t.time} · ${cur.text.replace(/'/g, "\\'")}', this)">
-          ${pics.length ? `<div class="tl-photos ${pics.length === 1 ? "one" : ""}">${pics.map(u => `<img class="tl-thumb" src="${u}" alt="${cur.title}" loading="lazy" />`).join("")}</div>` : ""}
+          ${vid ? `<div class="tl-photos ${pics.length > 1 ? "" : "one"}"><video class="tl-thumb" src="${vid}" poster="${pics[0] || ""}" autoplay loop muted playsinline></video>${pics.length > 1 ? `<img class="tl-thumb" src="${pics[1]}" alt="${cur.title}" loading="lazy" />` : ""}</div>`
+                : (pics.length ? `<div class="tl-photos ${pics.length === 1 ? "one" : ""}">${pics.map(u => `<img class="tl-thumb" src="${u}" alt="${cur.title}" loading="lazy" />`).join("")}</div>` : "")}
           <div class="tl-head">
             <span class="tl-time">${t.time}</span>
             <span class="tl-title">${cur.title}</span>
