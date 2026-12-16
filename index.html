@@ -492,13 +492,11 @@ const IMG = {
   motsuji: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/230728_Motsuji_Hiraizumi_Iwate_pref_Japan37s3.jpg/960px-230728_Motsuji_Hiraizumi_Iwate_pref_Japan37s3.jpg",
   geibikei: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/230729_Geibikei_Ichinoseki_Iwate_pref_Japan22s3.jpg/960px-230729_Geibikei_Ichinoseki_Iwate_pref_Japan22s3.jpg",
   ichinoseki_stn: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/JR_East_Ichinoseki_Station_West_Exit%2C_Iwate_Pref.jpg/960px-JR_East_Ichinoseki_Station_West_Exit%2C_Iwate_Pref.jpg",
-  yt_chapel: "frames/chapel_water.jpg",
-  yt_igloo: "frames/shikaribetsu_igloo.jpg",
-  yt_shirogane: "frames/shirogane_winter.jpg",
+  chapel_real: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Chapel_on_the_water_2012.jpg/960px-Chapel_on_the_water_2012.jpg",
+  shikaribetsu: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/%E7%99%BD%E9%9B%B2%E5%B1%B1%E3%81%8B%E3%82%89%EF%BC%88The_view_from_the_Mt.Hakuun%EF%BC%89_-_panoramio.jpg/960px-%E7%99%BD%E9%9B%B2%E5%B1%B1%E3%81%8B%E3%82%89%EF%BC%88The_view_from_the_Mt.Hakuun%EF%BC%89_-_panoramio.jpg",
+  blue_pond: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Biei_Blue-pond.jpg/960px-Biei_Blue-pond.jpg",
   yt_shikotsu_night: "frames/shikotsu_ice_night.jpg",
   yt_otaru: "frames/otaru_snowlight.jpg",
-  yt_salmon: "frames/kotobuki_salmon.jpg",
-  yt_snowfest: "frames/sapporo_snowfest.jpg",
   yt_toya: "frames/toya_winter.jpg",
   takayama_inari: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Takayama_Inari_Shrine.JPG/960px-Takayama_Inari_Shrine.JPG",
   yamagata_stn: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/JR_East_Yamagata_Station_East_Exit%2C_Yamagata_Pref.jpg/960px-JR_East_Yamagata_Station_East_Exit%2C_Yamagata_Pref.jpg",
@@ -507,10 +505,7 @@ const IMG = {
   haguro: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Five_tier_pagoda_at_Mt._Haguro_2006-10-29.jpg/960px-Five_tier_pagoda_at_Mt._Haguro_2006-10-29.jpg"
 };
 const VID = {
-  chapel: "clips/chapel_water.mp4",
-  igloo: "clips/shikaribetsu_igloo.mp4",
   shikotsu_night: "clips/shikotsu_ice_night.mp4",
-  snowfest: "clips/sapporo_snowfest.mp4",
   toya: "clips/toya_winter.mp4"
 };
 
@@ -529,7 +524,7 @@ const ROUTES = [
         body: "Start with pure winter spectacle — no car needed today. Hit the Snow Festival by day and night, thaw out over steaming ramen, and finish above the snowy city lights.",
         timeline: [
           { time: "10:30", title: "Land at CTS → JR Express to Sapporo", imgs: [IMG.cts, IMG.sapporo_stn], coords: [43.0687, 141.3508], text: "37-min warm train straight into central Sapporo. Drop bags at your hotel near the station." },
-          { time: "12:30", fame: "Famous", fameClass: "f-fam", title: "Odori Park Snow Festival (Daylight)", video: VID.snowfest, imgs: [IMG.yt_snowfest, IMG.odori], coords: [43.0606, 141.3545], text: "Walk the 1.5 km park of towering 15m snow castles while crisp daylight shows every carved detail.",
+          { time: "12:30", fame: "Famous", fameClass: "f-fam", title: "Odori Park Snow Festival (Daylight)", imgs: [IMG.sapporo, IMG.odori], coords: [43.0606, 141.3545], text: "Walk the 1.5 km park of towering 15m snow castles while crisp daylight shows every carved detail.",
             clips: [
               { label: "Odori Park Vlog — Mona (24:20)", vid: "Ey356ksgrP8", start: 1460 }
             ],
@@ -580,7 +575,7 @@ const ROUTES = [
               { label: "🛷 200m Snow Tubing", title: "200m Snow Tubing at Takino Snow World", imgs: [IMG.shikotsu2], coords: [42.9180, 141.3830], text: "Japan's longest 200m snow-tubing hill with a magic-carpet lift — zero ski skill needed, pure fun together!" }
             ]
           },
-          { time: "13:00", fame: "Local Favorite", fameClass: "f-gem", title: "Lake Shikotsu Shoreline Walk & Salmon Lunch", imgs: [IMG.shikotsu, IMG.yt_salmon], coords: [42.7705, 141.4048], text: "Walk the flat 2 km shoreline & red Yamasen Bridge right from Shikotsu Kohan, then grab local Kokanee salmon at Kotobuki.",
+          { time: "13:00", fame: "Local Favorite", fameClass: "f-gem", title: "Lake Shikotsu Shoreline Walk & Salmon Lunch", imgs: [IMG.shikotsu, IMG.shikotsu2], coords: [42.7705, 141.4048], text: "Walk the flat 2 km shoreline & red Yamasen Bridge right from Shikotsu Kohan, then grab local Kokanee salmon at Kotobuki.",
             alts: [
               { label: "🥾 Shore Walk & Salmon", title: "Lake Shikotsu Shoreline Walk & Salmon Lunch", imgs: [IMG.shikotsu, IMG.shikotsu2], coords: [42.7705, 141.4048], text: "Walk the flat 2 km shoreline & red Yamasen Bridge right from Shikotsu Kohan, then grab local Kokanee salmon at Kotobuki." },
               { label: "🛶 Winter Clear-Kayak", title: "Clear-Bottom Winter Kayaking on Lake Shikotsu", imgs: [IMG.shikotsu, IMG.marukoma], coords: [42.7705, 141.4048], text: "Lake Shikotsu never freezes — paddle a clear-bottom kayak over crystal-blue water ringed by snowy volcanoes." }
@@ -898,10 +893,10 @@ const ROUTES = [
         coords: [43.2723, 143.1182], zoom: 9, img: IMG.hyoubaku,
         body: "Two of Currently Hannah's top Hokkaidō winter hidden gems in one unforgettable day: Tadao Ando's snow-framed Chapel on the Water in Tomamu, then a real frozen-lake Igloo Village (ice bar, ice chapel, and an open-air onsen built right on the frozen lake!).",
         timeline: [
-          { time: "10:30", fame: "Hidden Gem", fameClass: "f-gem", title: "Chapel on the Water (Tadao Ando · Tomamu)", video: VID.chapel, imgs: [IMG.yt_chapel], coords: [43.0637, 142.6263], text: "Iconic glass-and-concrete chapel opening onto a snow-blanketed frozen pond & cross (check viewing hours at Hoshino Tomamu).",
+          { time: "10:30", fame: "Hidden Gem", fameClass: "f-gem", title: "Chapel on the Water (Tadao Ando · Tomamu)", imgs: [IMG.chapel_real], coords: [43.0637, 142.6263], text: "Iconic glass-and-concrete chapel opening onto a snow-blanketed frozen pond & cross (check viewing hours at Hoshino Tomamu).",
             clips: [{ label: "Currently Hannah: Hokkaido Gems (8:27)", vid: "MkibTJmaXj0", start: 507 }]
           },
-          { time: "14:30", fame: "Bucket-List Gem", fameClass: "f-gem", title: "Lake Shikaribetsu Kotan (Frozen-Lake Igloo Village)", video: VID.igloo, imgs: [IMG.yt_igloo, IMG.hyoubaku], coords: [43.2723, 143.1182], text: "A village built entirely of ice & snow on a frozen mountain lake — ice bar, ice chapel, and a steaming rotenburo right on the ice!",
+          { time: "14:30", fame: "Bucket-List Gem", fameClass: "f-gem", title: "Lake Shikaribetsu Kotan (Frozen-Lake Igloo Village)", imgs: [IMG.shikaribetsu, IMG.hyoubaku], coords: [43.2723, 143.1182], text: "A village built entirely of ice & snow on a frozen mountain lake — ice bar, ice chapel, and a steaming rotenburo right on the ice!",
             clips: [{ label: "Currently Hannah: Igloo Village (8:27)", vid: "MkibTJmaXj0", start: 507 }]
           }
         ],
@@ -917,7 +912,7 @@ const ROUTES = [
         coords: [43.4934, 142.6140], zoom: 11, img: IMG.biei,
         body: "Head northwest through Biei's vast white hills to Currently Hannah's 3rd Hokkaidō gem — the frozen Shirogane Blue Pond & steaming cobalt Shirahige Waterfall — plus twilight Ningle Terrace cabins in Furano.",
         timeline: [
-          { time: "11:00", fame: "Well-Known (Magical Winter)", fameClass: "f-mod", title: "Shirogane Blue Pond & Shirahige Waterfall (Biei)", imgs: [IMG.yt_shirogane, IMG.furano], coords: [43.4934, 142.6140], text: "Steaming mineral-blue river cascading into deep snow; Blue Pond is illuminated after dusk.",
+          { time: "11:00", fame: "Well-Known (Magical Winter)", fameClass: "f-mod", title: "Shirogane Blue Pond & Shirahige Waterfall (Biei)", imgs: [IMG.blue_pond, IMG.furano], coords: [43.4934, 142.6140], text: "Steaming mineral-blue river cascading into deep snow; Blue Pond is illuminated after dusk.",
             clips: [
               { label: "Currently Hannah: Shirogane (8:27)", vid: "MkibTJmaXj0", start: 507 },
               { label: "Andy Escapes: Furano & Asahikawa (0:00)", vid: "dCon0A8ffQ0", start: 0 }
@@ -1124,7 +1119,14 @@ const PLACE_COORDS = {
   "Hotel Taisetsu Sounkyo": [43.7267, 142.9480],
   "JR Inn Asahikawa": [43.7627, 142.3586],
   "Shikaribetsu Kohan Onsen Hotel Fusui": [43.2723, 143.1182],
-  "Hoshino Resorts Tomamu The Tower": [43.0637, 142.6263]
+  "Hoshino Resorts Tomamu The Tower": [43.0637, 142.6263],
+  "Zao Onsen Ryokan": [38.1686, 140.3972],
+  "Ginzan Onsen Ryokan": [38.5703, 140.5305],
+  "Higashiyama Onsen Aizu": [37.4750, 139.9610],
+  "Hoshino Resorts KAI Tsugaru": [40.5170, 140.5560],
+  "Tsurunoyu Onsen Nyuto": [39.7985, 140.7852],
+  "Kyukamura Nyuto Onsenkyo": [39.8058, 140.7997],
+  "Musashibo Hiraizumi": [38.9942, 141.1060]
 };
 
 const POIS = {
