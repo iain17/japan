@@ -1018,8 +1018,9 @@ const ROUTES = [
         coords: [38.3125, 140.4375], zoom: 11, img: IMG.yamadera,
         body: "Skip domestic flights completely: ride the Shinkansen straight from Tokyo to Yamagata, climb 1,000 snowy stone steps to cliffside Yamadera temple, and spend the night in Zao or gas-lit Ginzan Onsen.",
         timeline: [
+          { time: "08:00", title: "Yamagata Shinkansen (Tsubasa) · Tokyo → Yamagata (2h45)", imgs: [IMG.yamadera], coords: [38.2486, 140.3275], text: "Direct from Tokyo Station (~¥11,500/person, reserved). Store bags at Yamagata Stn, then 20m JR Senzan Line to Yamadera." },
           { time: "11:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Yamadera (Risshaku-ji) Cliff Temple Walk", imgs: [IMG.yamadera], coords: [38.3125, 140.4375], text: "1,000 snowy stone steps up a cedar cliff to wooden temple halls overlooking a white mountain valley." },
-          { time: "16:30", fame: "Iconic Twilight", fameClass: "f-mod", title: "Ginzan Onsen or Zao Onsen", imgs: [IMG.ginzan], coords: [38.5703, 140.5305], text: "Fairy-tale gas-lit wooden snow village (book early) or sulfur snow baths in Zao." }
+          { time: "16:30", fame: "Iconic Twilight", fameClass: "f-mod", title: "Ginzan Onsen or Zao Onsen", imgs: [IMG.ginzan], coords: [38.5703, 140.5305], text: "40m bus from Yamagata to Zao Onsen (or train+bus to gas-lit Ginzan Onsen — book early)." }
         ],
         stay: "Sat night in Zao Onsen or Ginzan Onsen",
         stays: [
@@ -1033,7 +1034,8 @@ const ROUTES = [
         coords: [38.1517, 140.4005], zoom: 11, img: IMG.zao,
         body: "Ride the Mt. Zao Ropeway up into surreal giant ice-sculpted fir trees ('Snow Monsters', peaking in early Feb — no skiing needed!), then pick up a 4WD car and drive south to Aizu-Wakamatsu.",
         timeline: [
-          { time: "09:30", fame: "Seasonal Wonder", fameClass: "f-mod", title: "Mt. Zao Ropeway Snow Monsters (Juhyō)", imgs: [IMG.zao], coords: [38.1517, 140.4005], text: "Cable car to a panoramic alpine ridge of giant snow-encrusted trees." }
+          { time: "09:30", fame: "Seasonal Wonder", fameClass: "f-mod", title: "Mt. Zao Ropeway Snow Monsters (Juhyō)", imgs: [IMG.zao], coords: [38.1517, 140.4005], text: "Cable car to a panoramic alpine ridge of giant snow-encrusted trees (no skiing needed)." },
+          { time: "12:30", title: "Pick up 4WD Car at Yamagata Stn → Drive South (2h)", imgs: [IMG.ouchi], coords: [38.2486, 140.3275], text: "Toyota / Nippon / Times right outside Yamagata Stn (request 4WD + ETC). Individual tickets beat a rail pass on T1." }
         ],
         stay: "Sun night in Aizu-Wakamatsu / Higashiyama Onsen",
         stays: [{ name: "Higashiyama Onsen Aizu", note: "Quiet historic canyon onsen" }],
@@ -1055,7 +1057,7 @@ const ROUTES = [
       {
         day: "Tue Feb 9", title: "Drop Car at Kōriyama Stn → Shinkansen South", drive: "1h · Plowed", busy: "Quiet", busyClass: "b-low",
         coords: [37.3982, 140.3886], zoom: 11, img: IMG.yamadera,
-        body: "Drop your 4WD right at Kōriyama Station and ride the Shinkansen straight south to Tokyo/Kyoto — zero flights, zero weather cancellations.",
+        body: "Drop your 4WD right at Kōriyama Station (~¥3k–¥6k one-way fee) and ride the Tōhoku Shinkansen (Yamabiko, 1h20) to Tokyo → connect straight onto the Tōkaidō Shinkansen south to Kyoto/Hiroshima.",
         stay: "Shinkansen straight south to Kyoto / Tokyo",
         stays: [],
         places: ["Koriyama Station Fukushima"]
@@ -1071,7 +1073,8 @@ const ROUTES = [
         coords: [40.6075, 140.4640], zoom: 11, img: IMG.hirosaki,
         body: "Inspired by Bruno Maltor's 'J'explore le Japon Caché': ride the Shinkansen to Aomori, explore snow-draped Hirosaki Castle, and unwind at Hoshino Resorts KAI Tsugaru (apple cypress baths & live shamisen).",
         timeline: [
-          { time: "13:00", fame: "Quiet Gem", fameClass: "f-gem", title: "Hirosaki Castle Park & KAI Tsugaru", imgs: [IMG.hirosaki], coords: [40.6075, 140.4640], text: "Snowy castle grounds far calmer than Sapporo, then Bruno Maltor's favorite Tōhoku ryokan.",
+          { time: "08:20", title: "Tōhoku Shinkansen (Hayabusa) · Tokyo → Shin-Aomori (3h10)", imgs: [IMG.hirosaki], coords: [40.8275, 140.6935], text: "All-reserved (~¥17,500/person; JR East Tōhoku Area Pass ¥30k pays for itself on T2!). Then 35m JR Ōu Line to Hirosaki / Ōwani-Onsen." },
+          { time: "13:00", fame: "Quiet Gem", fameClass: "f-gem", title: "Hirosaki Castle Park & KAI Tsugaru", imgs: [IMG.hirosaki], coords: [40.6075, 140.4640], text: "Snowy castle grounds far calmer than Sapporo, then free shuttle to Bruno Maltor's favorite Tōhoku ryokan.",
             clips: [{ label: "Bruno Maltor: Japon Caché (0:00)", vid: "V055peD0mDI", start: 0 }]
           }
         ],
@@ -1084,7 +1087,8 @@ const ROUTES = [
         coords: [39.8058, 140.7997], zoom: 11, img: IMG.nyuto,
         body: "Walk Kakunodate's preserved snowy samurai district, stop at Japan's deepest unfrozen cobalt lake (Lake Tazawa), and sleep in Nyūtō Onsen — 7 tiny rustic wooden ryokans buried in 2 meters of forest snow.",
         timeline: [
-          { time: "11:00", fame: "Quiet Gem", fameClass: "f-gem", title: "Kakunodate Samurai District & Lake Tazawa", imgs: [IMG.kakunodate, IMG.tazawa], coords: [39.6003, 140.5614], text: "Black-walled samurai residences in snow + deep cobalt caldera shoreline." },
+          { time: "09:30", title: "Pick up 4WD Car at Hirosaki Stn → Drive South", imgs: [IMG.kakunodate], coords: [40.5990, 140.4855], text: "Toyota / Nippon / Times at Hirosaki Stn (request 4WD + ETC; one-way drop at Ichinoseki ~¥5k–¥8k)." },
+          { time: "11:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Kakunodate Samurai District & Lake Tazawa", imgs: [IMG.kakunodate, IMG.tazawa], coords: [39.6003, 140.5614], text: "Black-walled samurai residences in snow + deep cobalt caldera shoreline." },
           { time: "15:30", fame: "Bucket-List Onsen", fameClass: "f-gem", title: "Nyūtō Onsen Forest Ryokans", imgs: [IMG.nyuto], coords: [39.8058, 140.7997], text: "Milky open-air baths surrounded by silent beech forest snow." }
         ],
         stay: "Sun night in Nyūtō Onsen (Tsurunoyu or Kyukamura Nyuto)",
@@ -1108,7 +1112,7 @@ const ROUTES = [
       {
         day: "Tue Feb 9", title: "Drop Car at Ichinoseki Stn → Shinkansen South", drive: "15m", busy: "Quiet", busyClass: "b-low",
         coords: [38.9265, 141.1384], zoom: 11, img: IMG.chusonji,
-        body: "Drop your car right at Ichinoseki Station (15 min from Hiraizumi) and board the Tōhoku Shinkansen straight south to Kyoto/Tokyo — zero flights!",
+        body: "Drop your 4WD right at Ichinoseki Station (15m from Hiraizumi) and board the Tōhoku Shinkansen (Yamabiko, 2h15 to Tokyo) → connect straight onto the Tōkaidō Shinkansen south to Kyoto/Hiroshima!",
         stay: "Shinkansen straight south to Kyoto / Tokyo",
         stays: [],
         places: ["Ichinoseki Station Iwate"]
