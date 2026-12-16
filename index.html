@@ -1065,57 +1065,65 @@ const ROUTES = [
     ]
   },
   {
-    id: "t2", name: "Main Island: KAI Tsugaru, Nyūtō & Hiraizumi", badge: "Bruno Maltor · Tōhoku", badgeClass: "b-low",
-    driveTotal: "~4h · Shinkansen + Car", snowRisk: "Moderate", crowds: "Very Quiet", drop: "Ichinoseki Stn", color: "#9333ea",
+    id: "t2", name: "Main Island: KAI Tsugaru, Nyūtō & Hiraizumi", badge: "No Flight · Tōhoku", badgeClass: "b-low",
+    driveTotal: "~4.5h · Shinkansen + 4WD", snowRisk: "Moderate", crowds: "Very Quiet", drop: "Ichinoseki Stn", color: "#9333ea",
     steps: [
       {
-        day: "Sat Feb 6", title: "Shinkansen → Hirosaki & KAI Tsugaru (Aomori)", drive: "Shinkansen 3h15", busy: "Quiet", busyClass: "b-low",
+        day: "Sat Feb 6", title: "Tokyo → Hirosaki Castle & KAI Tsugaru (All Train)", drive: "Shinkansen 3h10 + JR 35m", busy: "Quiet", busyClass: "b-low",
         coords: [40.6075, 140.4640], zoom: 11, img: IMG.hirosaki,
-        body: "Inspired by Bruno Maltor's 'J'explore le Japon Caché': ride the Shinkansen to Aomori, explore snow-draped Hirosaki Castle, and unwind at Hoshino Resorts KAI Tsugaru (apple cypress baths & live shamisen).",
+        body: "Zero car needed on Day 1: ride the Hayabusa Shinkansen to Aomori, explore snow-draped Hirosaki Castle, then hop 12 min down the line to Hoshino Resorts KAI Tsugaru.",
         timeline: [
-          { time: "08:20", title: "Tōhoku Shinkansen (Hayabusa) · Tokyo → Shin-Aomori (3h10)", imgs: [IMG.hirosaki], coords: [40.8275, 140.6935], text: "All-reserved (~¥17,500/person; JR East Tōhoku Area Pass ¥30k pays for itself on T2!). Then 35m JR Ōu Line to Hirosaki / Ōwani-Onsen." },
-          { time: "13:00", fame: "Quiet Gem", fameClass: "f-gem", title: "Hirosaki Castle Park & KAI Tsugaru", imgs: [IMG.hirosaki], coords: [40.6075, 140.4640], text: "Snowy castle grounds far calmer than Sapporo, then free shuttle to Bruno Maltor's favorite Tōhoku ryokan.",
-            clips: [{ label: "Bruno Maltor: Japon Caché (0:00)", vid: "V055peD0mDI", start: 0 }]
+          { time: "08:20", title: "Hayabusa Shinkansen · Tokyo → Shin-Aomori (3h10)", imgs: [IMG.hirosaki], coords: [40.8275, 140.6935], text: "All-reserved (~¥17,500; JR East Tōhoku Area Pass ¥30k pays for itself on T2). Transfer at Shin-Aomori to JR Ōu Line → Hirosaki (35m); drop bags in station lockers." },
+          { time: "12:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Hirosaki Castle Park & Tsugaru Lunch", imgs: [IMG.hirosaki], coords: [40.6075, 140.4640], text: "15m from station: snow-draped wooden castle keep, frozen moats & quiet cedar grounds far calmer than Sapporo." },
+          { time: "15:30", fame: "Design Ryokan", fameClass: "f-gem", title: "JR 12m → Ōwani-Onsen → KAI Tsugaru Shuttle", imgs: [IMG.hirosaki], coords: [40.5170, 140.5560], text: "12-min JR Ōu Line to Ōwani-Onsen + free 5-min shuttle to KAI Tsugaru (apple cypress onsen & live Tsugaru-shamisen).",
+            clips: [{ label: "Bruno Maltor: Japon Caché (Tōhoku)", vid: "V055peD0mDI", start: 0 }]
           }
         ],
-        stay: "Sat night at Hoshino Resorts KAI Tsugaru",
-        stays: [{ name: "Hoshino Resorts KAI Tsugaru", note: "Bruno Maltor pick · Apple cypress onsen" }],
+        stay: "Sat night at Hoshino Resorts KAI Tsugaru (Ōwani-Onsen)",
+        stays: [{ name: "Hoshino Resorts KAI Tsugaru", note: "Free shuttle from Ōwani-Onsen Stn · Apple cypress onsen" }],
         places: ["Hirosaki Castle", "Hoshino Resorts KAI Tsugaru"]
       },
       {
-        day: "Sun Feb 7", title: "Kakunodate Samurai Street, Lake Tazawa & Nyūtō Onsen", drive: "2h30 · Daylight", busy: "Very Quiet", busyClass: "b-low",
-        coords: [39.8058, 140.7997], zoom: 11, img: IMG.nyuto,
-        body: "Walk Kakunodate's preserved snowy samurai district, stop at Japan's deepest unfrozen cobalt lake (Lake Tazawa), and sleep in Nyūtō Onsen — 7 tiny rustic wooden ryokans buried in 2 meters of forest snow.",
+        day: "Sun Feb 7", title: "Hirosaki 4WD Pickup → Kakunodate → Lake Tazawa → Nyūtō", drive: "2h50 · Plowed Hwy", busy: "Very Quiet", busyClass: "b-low",
+        coords: [39.8058, 140.7997], zoom: 10, img: IMG.nyuto,
+        body: "Clean daylight drive south (stick to Tōhoku Expwy + Rt 341 — Hachimantai Aspite Line is closed in winter): Edo samurai street, cobalt caldera lake shrine, and 2m forest snow at Nyūtō Onsen before sunset.",
         timeline: [
-          { time: "09:30", title: "Pick up 4WD Car at Hirosaki Stn → Drive South", imgs: [IMG.kakunodate], coords: [40.5990, 140.4855], text: "Toyota / Nippon / Times at Hirosaki Stn (request 4WD + ETC; one-way drop at Ichinoseki ~¥5k–¥8k)." },
-          { time: "11:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Kakunodate Samurai District & Lake Tazawa", imgs: [IMG.kakunodate, IMG.tazawa], coords: [39.6003, 140.5614], text: "Black-walled samurai residences in snow + deep cobalt caldera shoreline." },
-          { time: "15:30", fame: "Bucket-List Onsen", fameClass: "f-gem", title: "Nyūtō Onsen Forest Ryokans", imgs: [IMG.nyuto], coords: [39.8058, 140.7997], text: "Milky open-air baths surrounded by silent beech forest snow." }
+          { time: "08:45", title: "Shuttle + JR 12m → Pick up 4WD at Hirosaki Stn (09:30)", imgs: [IMG.kakunodate], coords: [40.5990, 140.4855], text: "Pick up 4WD + ETC at Toyota/Nippon/Times outside Hirosaki Stn (one-way drop at Ichinoseki ~¥5k–¥8k). Drive south via Tōhoku Expwy + Rt 341 (2h)." },
+          { time: "12:00", fame: "Quiet Gem", fameClass: "f-gem", title: "Kakunodate Samurai Street & Inaniwa Udon Lunch", imgs: [IMG.kakunodate], coords: [39.6003, 140.5614], text: "Walk black-walled Edo samurai residences under snow + famous silky Akita Inaniwa udon." },
+          { time: "14:00", fame: "Hidden Gem", fameClass: "f-gem", title: "Lake Tazawa & Goza-no-ishi Red Torii Shrine", imgs: [IMG.tazawa], coords: [39.7236, 140.6611], text: "25m drive: Japan's deepest unfrozen cobalt lake with a vermilion shrine gate right on the icy shore." },
+          { time: "15:15", fame: "Bucket-List Onsen", fameClass: "f-gem", title: "Arrive Nyūtō Onsen Before Sunset (25m drive)", imgs: [IMG.nyuto], coords: [39.8058, 140.7997], text: "Check in before 16:45 dark; soak in milky open-air forest baths surrounded by silent beech snow." }
         ],
         stay: "Sun night in Nyūtō Onsen (Tsurunoyu or Kyukamura Nyuto)",
         stays: [
-          { name: "Tsurunoyu Onsen Nyuto", note: "1600s thatched-roof snow onsen" },
-          { name: "Kyukamura Nyuto Onsenkyo", note: "Easier to book · Forest baths" }
+          { name: "Tsurunoyu Onsen Nyuto", note: "1600s thatched-roof snow onsen (book early)" },
+          { name: "Kyukamura Nyuto Onsenkyo", note: "Easier to book · Modern forest baths" }
         ],
         places: ["Kakunodate Samurai District", "Lake Tazawa", "Nyuto Onsen"]
       },
       {
-        day: "Mon Feb 8", title: "Hiraizumi UNESCO Cedar-Forest Temples (Chūson-ji)", drive: "1h45 · South", busy: "Quiet", busyClass: "b-low",
-        coords: [39.0014, 141.1003], zoom: 12, img: IMG.chusonji,
-        body: "Walk up the towering snow-dusted cedar avenue of Chūson-ji in Hiraizumi to the 12th-century gold-leaf Konjikidō hall — serene, spiritual, and virtually empty in February.",
+        day: "Mon Feb 8", title: "Nyūtō → Morioka → Hiraizumi UNESCO Cedar Temples", drive: "2h10 · Rt 46 + Expwy", busy: "Quiet", busyClass: "b-low",
+        coords: [39.0014, 141.1003], zoom: 11, img: IMG.chusonji,
+        body: "Easy daylight run east over plowed Rt 46 to Morioka, then flat Tōhoku Expressway south to Hiraizumi's 12th-century UNESCO cedar-forest temples.",
         timeline: [
-          { time: "13:00", fame: "UNESCO Quiet Gem", fameClass: "f-gem", title: "Chūson-ji & Mōtsū-ji Cedar Temples", imgs: [IMG.chusonji], coords: [39.0014, 141.1003], text: "Ancient cedar forest walk to the Golden Hall + snowy Pure Land temple garden." }
+          { time: "10:30", title: "Drive Nyūtō → Morioka (Rt 46) → Hiraizumi (Expwy · 2h10)", imgs: [IMG.nyuto], coords: [39.7020, 141.1545], text: "All major plowed roads in full daylight; optional Morioka wanko-soba or jajamen lunch stop." },
+          { time: "13:00", fame: "UNESCO Quiet Gem", fameClass: "f-gem", title: "Chūson-ji Cedar Avenue & Golden Hall (Konjikidō)", imgs: [IMG.chusonji], coords: [39.0014, 141.1003], text: "Walk up snow-dusted ancient cedars to the 12th-century gold-leaf temple hall — serene and uncrowded in Feb." },
+          { time: "15:00", fame: "Quiet Gem", fameClass: "f-gem", title: "Mōtsū-ji Snow Garden & Check-in (5m drive)", imgs: [IMG.chusonji], coords: [38.9889, 141.1078], text: "UNESCO Pure Land temple garden blanketed in snow; check in 5 min away before sunset." }
         ],
-        stay: "Mon night in Hiraizumi or Ichinoseki",
-        stays: [{ name: "Musashibo Hiraizumi", note: "Quiet ryokan right by the temples" }],
-        places: ["Chuson-ji Temple Hiraizumi"]
+        stay: "Mon night in Hiraizumi (Musashibo) or Ichinoseki Station",
+        stays: [{ name: "Musashibo Hiraizumi", note: "Quiet ryokan 5m from Chūson-ji" }],
+        places: ["Chuson-ji Temple Hiraizumi", "Motsu-ji Temple Hiraizumi"]
       },
       {
-        day: "Tue Feb 9", title: "Drop Car at Ichinoseki Stn → Shinkansen South", drive: "15m", busy: "Quiet", busyClass: "b-low",
+        day: "Tue Feb 9", title: "Geibikei Kotatsu Snow Boat → Ichinoseki Drop → Shinkansen South", drive: "50m total", busy: "Quiet", busyClass: "b-low",
         coords: [38.9265, 141.1384], zoom: 11, img: IMG.chusonji,
-        body: "Drop your 4WD right at Ichinoseki Station (15m from Hiraizumi) and board the Tōhoku Shinkansen (Yamabiko, 2h15 to Tokyo) → connect straight onto the Tōkaidō Shinkansen south to Kyoto/Hiroshima!",
-        stay: "Shinkansen straight south to Kyoto / Tokyo",
+        body: "Optional heated-kotatsu wooden boat through 100m snow cliffs at Geibikei Gorge, drop your 4WD at Ichinoseki Station, and ride the Shinkansen straight south to Kyoto/Tokyo.",
+        timeline: [
+          { time: "09:30", fame: "Hidden Gem", fameClass: "f-gem", title: "Geibikei Gorge Winter Kotatsu Boat (25m drive)", imgs: [IMG.chusonji], coords: [38.9850, 141.2580], text: "90-min hand-poled wooden boat with heated kotatsu blankets gliding between 100m snow-covered limestone cliffs." },
+          { time: "11:30", title: "Drop 4WD at Ichinoseki Stn → Yamabiko Shinkansen (12:15)", imgs: [IMG.chusonji], coords: [38.9265, 141.1384], text: "Drop car right outside Ichinoseki Stn; 2h15 Shinkansen to Tokyo (covered by Tōhoku Pass) → Tōkaidō Shinkansen south." }
+        ],
+        stay: "Shinkansen straight south to Kyoto / Hiroshima / Tokyo",
         stays: [],
-        places: ["Ichinoseki Station Iwate"]
+        places: ["Geibikei Gorge Iwate", "Ichinoseki Station Iwate"]
       }
     ]
   }
