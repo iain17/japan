@@ -66,16 +66,17 @@
   .search-row span { color: var(--muted); font-size: 11px; }
 
   /* Itinerary switcher */
-  .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-bottom: 20px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
   .tab {
-    text-align: left; background: var(--card); border: 2px solid var(--line); border-radius: 14px;
-    padding: 13px 15px; cursor: pointer; transition: all .15s ease; box-shadow: var(--shadow);
+    flex: 1 1 200px; max-width: 295px;
+    text-align: left; background: var(--card); border: 1.5px solid var(--line); border-radius: 12px;
+    padding: 10px 13px; cursor: pointer; transition: all .15s ease; box-shadow: var(--shadow);
   }
   .tab:hover { border-color: #94a3b8; transform: translateY(-1px); }
-  .tab.active { border-color: var(--blue); background: var(--blue-soft); }
-  .tab-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
-  .tab-title { font-weight: 700; font-size: 14.5px; color: var(--ink); }
-  .tab-meta { font-size: 12px; color: var(--muted); }
+  .tab.active { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 2px rgba(0,102,204,0.12); }
+  .tab-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
+  .tab-title { font-weight: 700; font-size: 13.5px; color: var(--ink); line-height: 1.25; }
+  .tab-meta { font-size: 11.5px; color: var(--muted); }
 
   .badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; display: inline-block; }
   .b-low { background: var(--teal-soft); color: var(--teal); }
@@ -296,6 +297,17 @@
   .checklist input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--blue); cursor: pointer; }
   .checklist label { cursor: pointer; }
   .checklist input:checked + label { text-decoration: line-through; color: var(--muted); }
+  details.drawer {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px 20px; box-shadow: var(--shadow); margin-top: 12px;
+  }
+  details.drawer summary {
+    cursor: pointer; font-weight: 700; font-size: 15.5px; color: var(--ink);
+    list-style: none; display: flex; justify-content: space-between; align-items: center;
+  }
+  details.drawer summary::-webkit-details-marker { display: none; }
+  details.drawer summary::after { content: "▾"; color: var(--muted); font-size: 14px; }
+  details.drawer[open] summary::after { content: "▴"; }
 </style>
 </head>
 <body>
@@ -303,8 +315,8 @@
   <header>
     <div>
       <div class="kicker">Japan Trip · Feb 6–9, 2027 · Step-by-Step Walkthrough</div>
-      <h1>Hokkaidō Winter Explorer</h1>
-      <div class="sub">Sapporo Snow Festival + quiet snow onsen, low winter-driving stress</div>
+      <h1>Japan Winter Explorer</h1>
+      <div class="sub">Hokkaidō Snow Festival vs. Main-Island Tōhoku · Quiet nature, shrines &amp; snow onsen</div>
     </div>
     <div class="search-wrap">
       <input id="search-input" class="search-input" type="search" placeholder="🔍 Jump to place (e.g. Mont Haguro, Upopoy…)" oninput="onSearch(this.value)" onfocus="onSearch(this.value)" />
@@ -328,262 +340,59 @@
       </div>
       <div class="map-wrap"><div id="map"></div></div>
       <div class="map-actions">
-        <button class="nav-btn" style="padding:6px 11px;font-size:12px" onclick="fitFullRoute()">🗺️ Show Full Route</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="nav-btn" style="padding:6px 11px;font-size:12px" onclick="fitFullRoute()">🗺️ Full Route</button>
+          <button id="btn-flights" class="nav-btn" style="padding:6px 11px;font-size:12px;display:none" onclick="fitFlights()">✈️ Show Flights</button>
+        </div>
         <span id="leg-summary" style="font-size:12px;font-weight:600;color:var(--muted)"></span>
         <a id="gmaps-link" class="gmaps-btn" href="#" target="_blank" rel="noopener">Open route in Google Maps ↗</a>
       </div>
     </div>
   </div>
 
-  <div class="card" style="margin-top:22px">
-    <h2>♨️ Best Quiet Winter Onsen (Snow Rotenburo)</h2>
-    <div class="sub">Real photos · Snow Festival week crowd ratings · All within 45–75 min of CTS or Sapporo</div>
-    <div class="onsen-grid" id="onsen-grid"></div>
-  </div>
-
-  <div class="card" style="margin-top:22px">
-    <h2>🥾 Best Winter Nature Walks &amp; Quiet Shrines (Click to Highlight on Map)</h2>
-    <div class="sub">Real winter-accessible trails &amp; serene shrines along your routes — bring slip-on ice cleats (¥1,000–¥1,500 at any konbini)</div>
+  <details class="drawer" style="margin-top:20px">
+    <summary>🛟 Bad-Weather &amp; Stranding Backup Plans (Per Option)</summary>
     <div class="stay-grid" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-      <button type="button" class="stay-opt" onclick="focusPlace('Takino Snow World 200m Snow Tubing', [42.9180, 141.3830], '200m snow-tubing hill with magic carpet lift — zero ski skill needed, pure fun together (next to Hill of Buddha)', this)">
-        <strong>🛷 200m Snow Tubing (Takino Snow World)</strong>
-        <span>Japan's longest 200m tubing run + magic carpet lift · no skiing needed, right by Hill of Buddha</span>
-      </button>
-      <button type="button" class="stay-opt" onclick="focusPlace('Lake Shikotsu Clear-Bottom Winter Kayaking', [42.7705, 141.4048], 'Guided winter clear-kayak on crystal-blue unfrozen caldera water surrounded by snow peaks', this)">
-        <strong>🛶 Clear-Bottom Winter Kayak (Shikotsu)</strong>
-        <span>Paddle crystal-clear unfrozen caldera water surrounded by snowy volcanoes (guided, beginner-friendly)</span>
-      </button>
-      <button type="button" class="stay-opt" onclick="focusPlace('Hokkaido Shrine & Maruyama Primeval Forest', [43.0540, 141.3078], '2.5 km · 50m · Quiet snowy cedar forest & wooden shrine right in Sapporo', this)">
-        <strong>⛩️ Hokkaido Shrine &amp; Maruyama Forest</strong>
-        <span>2.5 km · 50 min · Serene snowy cedar woods &amp; historic shrine · 15m from Odori</span>
-      </button>
-      <button type="button" class="stay-opt" onclick="focusPlace('Ashiribetsu Frozen Waterfall (Takino Park)', [42.9180, 141.3830], '2.5 km · 1h · Groomed forest trail to a 26m frozen waterfall (snowshoes rentable)', this)">
-        <strong>❄️ Ashiribetsu Frozen Waterfall (Takino)</strong>
-        <span>2.5 km · 1h · Groomed forest walk to a 26m frozen waterfall · beside Hill of Buddha</span>
-      </button>
-      <button type="button" class="stay-opt" onclick="focusPlace('Lake Shikotsu Yamasen Bridge & Shore Trail', [42.7715, 141.4060], '2 km · 40m · Flat caldera shoreline & historic red railway bridge from Shikotsu Kohan', this)">
-        <strong>🏔️ Shikotsu Shore &amp; Yamasen Bridge</strong>
-        <span>2 km · 40 min · Flat crystal-clear caldera shoreline &amp; red bridge · walkable from hotel</span>
-      </button>
-      <button type="button" class="stay-opt" onclick="focusPlace('Oyunuma Forest Trail & River Footbath', [42.5015, 141.1585], '2.2 km · 45m · Snowy birch woods from Hell Valley to steaming sulfur pond & hot river', this)">
-        <strong>🌲 Oyunuma Birch Forest Loop (Noboribetsu)</strong>
-        <span>2.2 km · 45 min · Snowy birch trail from Hell Valley to steaming pond &amp; natural footbath</span>
-      </button>
-      <button type="button" class="stay-opt" onclick="focusPlace('Cape Chikyu Cliffside Walk (Muroran)', [42.3025, 141.0014], '1.5 km · 30m · Dramatic 100m Pacific sea cliffs & lighthouse (very low snow)', this)">
-        <strong>🌊 Cape Chikyū Sea-Cliff Walk</strong>
-        <span>1.5 km · 30 min · 100m Pacific cliffs &amp; lighthouse · low snow, bring windproof layer</span>
-      </button>
-      <button type="button" class="stay-opt" onclick="focusPlace('Futami Bridge & Kappabuchi Gorge (Jozankei)', [42.9635, 141.1605], '2 km · 45m · Red suspension bridge, Jozankei Shrine & snowy river gorge trail', this)">
-        <strong>🌉 Futami Bridge &amp; Jozankei Shrine</strong>
-        <span>2 km · 45 min · Red suspension bridge, snowy river gorge &amp; candlelit shrine (Option B)</span>
-      </button>
-      <button type="button" class="stay-opt" onclick="focusPlace('Usuzan Crater Rim Boardwalk (Lake Toya)', [42.5405, 140.8617], '1.5 km · 30m · Active volcanic crater rim overlooking Lake Toya from ropeway top', this)">
-        <strong>🌋 Usuzan Crater Rim Boardwalk (Lake Tōya)</strong>
-        <span>1.5 km · 30 min · Panoramic active crater walk above Lake Tōya (Option B)</span>
-      </button>
-    </div>
-  </div>
-
-  <div class="card" style="margin-top:22px">
-    <h2>✨ Fresh Ideas Beyond Your Draft (From 2027 Guides &amp; YouTube Vlogs)</h2>
-    <div class="sub">Click any idea to highlight it on the map · Watch the winter vlogs directly below</div>
-    <div class="stay-grid" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
-      <button type="button" class="stay-opt" onclick="focusPlace('Hill of the Buddha (Atama Daibutsu)', [42.9203, 141.3636], 'Tadao Ando concrete dome burying a giant stone Buddha in snow · 30m south of Sapporo', this)">
-        <strong>🏛️ Hill of the Buddha (Tadao Ando)</strong>
-        <span>Giant stone Buddha framed by a snow-covered concrete dome · 30m south of Sapporo</span>
-      </button>
-      <button type="button" class="stay-opt" onclick="focusPlace('Oyunuma Natural River Footbath', [42.5015, 141.1585], '20m snowy forest walk from Noboribetsu Hell Valley to a steaming hot-spring river', this)">
-        <strong>🦶 Oyunuma Forest River Footbath</strong>
-        <span>20-min snowy woods walk from Hell Valley to soak your feet in a steaming natural river</span>
-      </button>
-      <button type="button" class="stay-opt" onclick="focusPlace('Otaru Snow Light Path (Feb 6–13, 2027)', [43.1992, 141.0017], 'Starts Sat Feb 6! Candlelit canal + Kitaichi Glass oil-lamp cafe + Shukutsu Observatory', this)">
-        <strong>🕯️ Otaru Snow Light Path (Feb 6–13)</strong>
-        <span>Starts the exact day you arrive · Canal snow lanterns + Kitaichi oil-lamp cafe (35m JR)</span>
-      </button>
-      <button type="button" class="stay-opt" onclick="focusPlace('Mt. Moiwa Ropeway', [43.0225, 141.3228], 'One of Japan’s New Three Major Night Views over snowy Sapporo', this)">
-        <strong>🚠 Mt. Moiwa Night View</strong>
-        <span>Panoramic snowy Sapporo night skyline · 20 min from Odori Park</span>
-      </button>
-      <button type="button" class="stay-opt" onclick="focusPlace('Kotobuki · Lake Shikotsu', [42.7705, 141.4048], 'Famous local Lake Shikotsu Kokanee salmon (himemasu) lunch', this)">
-        <strong>🐟 Kokanee Salmon at Lake Shikotsu</strong>
-        <span>Local himemasu salmon specialty at Kotobuki right beside the Ice Festival</span>
-      </button>
-      <button type="button" class="stay-opt" onclick="focusPlace('Ningle Terrace · Furano', [43.3215, 142.3582], 'Fairy-tale wooden craft cabins lit up in deep forest snow (Option D)', this)">
-        <strong>🌲 Ningle Terrace (Furano)</strong>
-        <span>Fairy-tale wooden craft cabins lit up in deep forest snow (if doing Option D)</span>
-      </button>
-    </div>
-    <h3>📺 Real Human-Filmed Winter Vlogs</h3>
-    <div class="day-links">
-      <a class="plink" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Ey356ksgrP8">▶ Winter Train Trip: Otaru, Sapporo &amp; Lake Shikotsu Ice Fest — Mona (27m)</a>
-      <a class="plink" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=PSkyBDmCeCA">▶ Kyukamura Shikotsuko &amp; Lake Shikotsu Ice Festival Day/Night (24m)</a>
-      <a class="plink" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IweUbKSWnf0">▶ Sapporo Local's 3-Day Winter Road Trip: Lake Toya &amp; Jozankei (17m)</a>
-      <a class="plink" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=-Q2gDIRFia4">▶ 13-Day Solo Winter Hokkaido: Sapporo, Toya, Noboribetsu (1h51m)</a>
-      <a class="plink" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=dCon0A8ffQ0">▶ 5 Days in Hokkaido Winter Wonderland — Andy Escapes</a>
-    </div>
-  </div>
-
-  <div class="lower">
-    <div class="card">
-      <h2>From Your Draft · Sapporo Food &amp; Stays</h2>
-      <div class="sub">Click any card for Google Maps, reviews &amp; photos (skip Susukino for sleeping)</div>
-      <h3>Food</h3>
-      <div class="tag-list">
-        <a class="spot" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Menya+Saimi+Sapporo"><strong>Menya Saimi ↗</strong><span>Top-rated miso ramen</span></a>
-        <a class="spot" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Soup+Curry+Sapporo"><strong>Soup Curry ↗</strong><span>Hokkaidō specialty</span></a>
-        <a class="spot" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Saera+Coffee+and+Sandwiches+Sapporo"><strong>Saera ↗</strong><span>King crab &amp; fruit sandos</span></a>
-        <a class="spot" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ganso+Ramen+Yokocho+Sapporo"><strong>Ganso Ramen Yokocho ↗</strong><span>1950s ramen alley</span></a>
-        <a class="spot" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jingisukan+Daruma+Main+Shop+Sapporo"><strong>Jingisukan Daruma ↗</strong><span>Charcoal grilled lamb</span></a>
-        <a class="spot" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kani+Honke+Sapporo+Station+Main+Branch"><strong>Kani Honke ↗</strong><span>Crab — book ahead</span></a>
-      </div>
-      <h3>Sapporo Lodging (Book ASAP)</h3>
-      <div class="tag-list">
-        <a class="spot" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=SappoLodge+Guesthouse+Sapporo"><strong>SappoLodge ↗</strong><span>Laid-back guesthouse + bar</span></a>
-        <a class="spot" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Nakamuraya+Ryokan+Sapporo"><strong>Nakamuraya Ryokan ↗</strong><span>Low-key ryokan, near station</span></a>
-        <a class="spot" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Toyoko+Inn+Sapporo+Station"><strong>Toyoko Inn ↗</strong><span>Reliable budget ("Tokyo-in")</span></a>
-        <a class="spot" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=JR+Tower+Hotel+Nikko+Sapporo"><strong>JR Tower Hotel Nikko ↗</strong><span>Station-direct + sky onsen</span></a>
-        <a class="spot" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sapporo+Grand+Hotel"><strong>Sapporo Grand Hotel ↗</strong><span>Classic upscale near Odori</span></a>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Winter Driving &amp; Booking Checklist</h2>
-      <div class="sub">Saved automatically in your browser</div>
-      <ul class="checklist" id="checklist"></ul>
-    </div>
-  </div>
-
-  <div class="card" style="margin-top:22px">
-    <h2>💴 Rough Cost &amp; Trade-Offs (2 People · Sat Feb 6 – Tue Feb 9)</h2>
-    <div class="sub">Grounded ballpark in JPY/EUR so you can weigh car vs. train and Pacific vs. Snowbelt</div>
-    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:10px">
-      <thead>
-        <tr style="background:var(--bg);text-align:left">
-          <th style="padding:9px 10px;border-bottom:1px solid var(--line)">Itinerary</th>
-          <th style="padding:9px 10px;border-bottom:1px solid var(--line)">Transport (2 ppl)</th>
-          <th style="padding:9px 10px;border-bottom:1px solid var(--line)">Snow Driving</th>
-          <th style="padding:9px 10px;border-bottom:1px solid var(--line)">Onsen + Walks Balance</th>
-          <th style="padding:9px 10px;border-bottom:1px solid var(--line)">Best If…</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr style="cursor:pointer" onclick="selectRoute('a');window.scrollTo({top:0,behavior:'smooth'})">
-          <td style="padding:9px 10px;border-bottom:1px solid var(--line)"><strong>Pacific &amp; Caldera</strong> <span class="badge b-rec">Rec</span></td>
-          <td style="padding:9px 10px;border-bottom:1px solid var(--line)">~¥28k–¥36k (~€170–€220)<br><span style="color:var(--muted);font-size:11.5px">3-day 4WD + fuel + ETC + CTS drop</span></td>
-          <td style="padding:9px 10px;border-bottom:1px solid var(--line)"><span class="badge b-low">Low</span></td>
-          <td style="padding:9px 10px;border-bottom:1px solid var(--line)">Best pure onsen + Hill of Buddha + Oyunuma river walk</td>
-          <td style="padding:9px 10px;border-bottom:1px solid var(--line)">You want quiet snow onsen with easiest winter roads</td>
-        </tr>
-        <tr style="cursor:pointer" onclick="selectRoute('b');window.scrollTo({top:0,behavior:'smooth'})">
-          <td style="padding:9px 10px;border-bottom:1px solid var(--line)"><strong>Jozankei &amp; Lake Tōya</strong></td>
-          <td style="padding:9px 10px;border-bottom:1px solid var(--line)">~¥30k–¥38k (~€185–€235)<br><span style="color:var(--muted);font-size:11.5px">3-day 4WD + fuel + ETC + CTS drop</span></td>
-          <td style="padding:9px 10px;border-bottom:1px solid var(--line)"><span class="badge b-med">Moderate</span></td>
-          <td style="padding:9px 10px;border-bottom:1px solid var(--line)">Most walks &amp; sights (Futami, Usuzan, Cape Chikyū, Upopoy)</td>
-          <td style="padding:9px 10px;border-bottom:1px solid var(--line)">You want active stops &amp; viewpoints every day</td>
-        </tr>
-        <tr style="cursor:pointer" onclick="selectRoute('c');window.scrollTo({top:0,behavior:'smooth'})">
-          <td style="padding:9px 10px;border-bottom:1px solid var(--line)"><strong>Zero-Driving Train</strong></td>
-          <td style="padding:9px 10px;border-bottom:1px solid var(--line)">~¥14k–¥18k (~€85–€110)<br><span style="color:var(--muted);font-size:11.5px">JR Express + resort shuttles + CTS bus</span></td>
-          <td style="padding:9px 10px;border-bottom:1px solid var(--line)"><span class="badge b-low">None</span></td>
-          <td style="padding:9px 10px;border-bottom:1px solid var(--line)">Same great onsen (Shiraoi + Lake Shikotsu), less detouring</td>
-          <td style="padding:9px 10px;border-bottom:1px solid var(--line)">You'd rather relax on trains than drive on snow</td>
-        </tr>
-        <tr style="cursor:pointer" onclick="selectRoute('d');window.scrollTo({top:0,behavior:'smooth'})">
-          <td style="padding:9px 10px;border-bottom:1px solid var(--line)"><strong>Snowbelt → Asahikawa</strong></td>
-          <td style="padding:9px 10px;border-bottom:1px solid var(--line)">~¥36k–¥46k (~€220–€280)<br><span style="color:var(--muted);font-size:11.5px">3-day 4WD + fuel + AKJ one-way fee</span></td>
-          <td style="padding:9px 10px;border-bottom:1px solid var(--line)"><span class="badge b-high">High</span></td>
-          <td style="padding:9px 10px;border-bottom:1px solid var(--line)">Deepest powder, Biei hills, Sounkyo gorge &amp; ice falls</td>
-          <td style="padding:9px 10px;border-bottom:1px solid var(--line)">You want true deep-winter drama &amp; AKJ flight out</td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="sub" style="margin-top:8px">Lodging ballpark (2 ppl): Sapporo Snow Festival night ~¥20k–¥45k (book early); quiet onsen ryokan with kaiseki dinner &amp; breakfast ~¥25k–¥55k/night.</div>
-  </div>
-
-  <div class="card" style="margin-top:22px">
-    <h2>📏 Measured Driving Distances (OSRM Road Routing · +20% Winter Buffer)</h2>
-    <div class="sub">Exact road km &amp; drive times between every consecutive stop — Option A is nearly half the driving of T2</div>
-    <div class="stay-grid" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">
-      <div class="stay-opt" style="cursor:default">
-        <strong>Option A · Hokkaidō Pacific &amp; Caldera <span class="badge b-low" style="float:right">272 km · ~5h winter</span></strong>
-        <span style="display:block;margin-top:6px;line-height:1.5">
-          • Sapporo Stn → Hill of the Buddha: <strong>19 km</strong> (20m)<br>
-          • Hill of the Buddha → Lake Shikotsu: <strong>62 km</strong> (63m)<br>
-          • Lake Shikotsu → Noboribetsu Hell Valley: <strong>63 km</strong> (58m)<br>
-          • Hell Valley → Cape Chikyū: <strong>33 km</strong> (30m)<br>
-          • Cape Chikyū → Kojohama Onsen: <strong>30 km</strong> (25m)<br>
-          • Kojohama → Upopoy (Shiraoi): <strong>17 km</strong> (14m)<br>
-          • Upopoy → CTS Airport: <strong>47 km</strong> (44m)
-        </span>
-      </div>
-      <div class="stay-opt" style="cursor:default">
-        <strong>Option T1 · Yamagata &amp; Fukushima <span class="badge b-med" style="float:right">267 km · ~5.5h winter</span></strong>
-        <span style="display:block;margin-top:6px;line-height:1.5">
-          • Yamagata Stn → Yamadera: <strong>19 km</strong> (19m; or 20m JR)<br>
-          • <em>(Alt) Yamagata Stn → Mont Haguro: <strong>101 km</strong> (82m)</em><br>
-          • Yamagata Stn → Zao Onsen: <strong>23 km</strong> (27m)<br>
-          • Zao Onsen → Higashiyama Onsen (Aizu): <strong>124 km</strong> (1h46)<br>
-          • Higashiyama → Ōuchi-juku: <strong>33 km</strong> (32m)<br>
-          • Ōuchi-juku → Kōriyama Stn: <strong>69 km</strong> (63m)
-        </span>
-      </div>
-      <div class="stay-opt" style="cursor:default">
-        <strong>Option T2 · Aomori, Akita &amp; Hiraizumi <span class="badge b-high" style="float:right">479 km · ~8.5h winter</span></strong>
-        <span style="display:block;margin-top:6px;line-height:1.5">
-          • Shin-Aomori → Takayama Inari Shrine: <strong>46 km</strong> (43m)<br>
-          • Takayama Inari → Hirosaki Castle: <strong>46 km</strong> (47m)<br>
-          • Hirosaki Castle → KAI Tsugaru: <strong>17 km</strong> (19m)<br>
-          • KAI Tsugaru → Kakunodate: <strong>147 km</strong> (1h57)<br>
-          • Kakunodate → Lake Tazawa: <strong>20 km</strong> (16m)<br>
-          • Lake Tazawa → Nyūtō Onsen: <strong>25 km</strong> (25m)<br>
-          • Nyūtō → Hiraizumi (Chūson-ji): <strong>143 km</strong> (1h51)<br>
-          • Hiraizumi → Geibikei → Ichinoseki: <strong>35 km</strong> (45m)
-        </span>
-      </div>
-    </div>
-  </div>
-
-  <div class="card" style="margin-top:22px">
-    <h2>🛟 Stranded / Bad-Weather Backup Plans</h2>
-    <div class="sub">Snow is guaranteed everywhere — here is the real stranding risk and exact Plan B if a storm hits</div>
-    <div class="stay-grid" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
       <div class="stay-opt" style="cursor:default">
         <strong>Option A · Pacific &amp; Caldera <span class="badge b-low" style="float:right">Lowest Risk</span></strong>
         <span style="display:block;margin-top:4px;line-height:1.45">
-          • <strong>Avoid icy Rt 453 mountain road:</strong> Take Do-O Expressway via Chitose IC → Rt 16 to Shikotsu Kohan (+20m, flat &amp; plowed).<br>
-          • <strong>If Do-O Expressway closes:</strong> Parallel flat <strong>Route 36</strong> runs right along the coast to CTS.<br>
-          • <strong>Flight safety net:</strong> CTS has 50+ daily flights to HND/ITM/FUK for easy rebooking.
+          • <strong>Avoid icy Rt 453:</strong> Take Do-O Expwy via Chitose IC → Rt 16 (+20m, flat &amp; plowed).<br>
+          • <strong>Expwy closed:</strong> Parallel coastal <strong>Route 36</strong> runs flat to CTS (50+ daily flights).
         </span>
       </div>
       <div class="stay-opt" style="cursor:default">
         <strong>Option B · Jozankei &amp; Lake Tōya <span class="badge b-med" style="float:right">Moderate</span></strong>
         <span style="display:block;margin-top:4px;line-height:1.45">
-          • <strong>If Nakayama Pass (Rt 230) closes:</strong> Loop via the flat <strong>Do-O Expressway</strong> around Tomakomai/Date (+30m, zero mountain pass).<br>
-          • <strong>If Usuzan Ropeway closes for wind:</strong> Swap to Showa Shinzan base, lakeside walk, or head early to Upopoy.
+          • <strong>Nakayama Pass (Rt 230) closed:</strong> Detour via flat Do-O Expwy (+30m).<br>
+          • <strong>Ropeway closed for wind:</strong> Swap to Showa Shinzan base or Upopoy.
         </span>
       </div>
       <div class="stay-opt" style="cursor:default">
-        <strong>Option C · Train &amp; Shuttle <span class="badge b-low" style="float:right">Low–Mod</span></strong>
+        <strong>Tōhoku (T1 / T2) · Main Island <span class="badge b-low" style="float:right">No Flights</span></strong>
         <span style="display:block;margin-top:4px;line-height:1.45">
-          • <strong>If JR pauses in a blizzard:</strong> Usually 2–4h plow delays; wait comfortably inside Sapporo/Chitose station malls or switch to highway buses.<br>
-          • <strong>Buffer rule:</strong> Leave 3h margin before Tuesday's CTS flight.
+          • <strong>Zero flight risk:</strong> Shinkansen runs back to Tokyo/Kyoto every hour.<br>
+          • <strong>Aomori squall (T2):</strong> Skip coastal Takayama Inari; stay on Tōhoku Expwy to Hirosaki.
         </span>
       </div>
       <div class="stay-opt" style="cursor:default">
-        <strong>Option D · Snowbelt → AKJ <span class="badge b-high" style="float:right">Highest Risk</span></strong>
+        <strong>Option D · Igloo Village → AKJ <span class="badge b-high" style="float:right">Highest Risk</span></strong>
         <span style="display:block;margin-top:4px;line-height:1.45">
-          • <strong>Why:</strong> Sounkyo Gorge has one road in/out, Biei gets whiteouts, and <strong>AKJ</strong> has far fewer daily flights than CTS.<br>
-          • <strong>Plan B:</strong> Sleep Mon night at <strong>Asahikawa Station</strong> (25m from AKJ); if AKJ cancels, take JR Express (1h25) to Sapporo → CTS.
+          • Sleep Mon in <strong>Asahikawa Stn</strong> (25m to AKJ); if AKJ cancels, JR Express (1h25) → Sapporo/CTS.
         </span>
       </div>
     </div>
     <div class="sub" style="margin-top:10px">
-      <strong>Universal winter rules:</strong> Book Tuesday's flight for <strong>14:00 or later</strong> (absorbs any morning plow delay), keep your fuel tank <strong>above ½ full</strong>, and check live road closures on <a href="https://www.jartic.or.jp/" target="_blank" rel="noopener">JARTIC</a> / Google Maps before setting off.
+      <strong>Universal rules:</strong> Book Tuesday flights <strong>14:00+</strong>, keep fuel <strong>above ½ full</strong>, and check live road closures on <a href="https://www.jartic.or.jp/" target="_blank" rel="noopener">JARTIC</a>.
     </div>
-  </div>
+  </details>
 
-  <div class="card" style="margin-top:22px">
-    <h2>📚 Grounded Sources &amp; References</h2>
+  <details class="drawer">
+    <summary>✅ Winter Driving &amp; Booking Checklist (Saved Locally)</summary>
+    <ul class="checklist" id="checklist" style="margin-top:10px"></ul>
+  </details>
+
+  <details class="drawer">
+    <summary>📚 Grounded Sources, Official Links &amp; YouTube Vlogs</summary>
     <div class="sub">Every link below is live-verified — use these to double-check 2027 festival dates, winter road rules, and ryokan bookings</div>
     <h3>Official Tourism, Festivals &amp; Driving</h3>
     <div class="day-links">
@@ -616,7 +425,7 @@
       Photography: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> &amp; Japanese Wikipedia ·
       Base draft: Your Wanderlog PDF (<code>Trip to Japan – Wanderlog.pdf</code>).
     </div>
-  </div>
+  </details>
 </div>
 
 <div class="vid-modal" id="vid-modal" onclick="closeClip()">
@@ -684,7 +493,12 @@ const IMG = {
   yt_otaru: "frames/otaru_snowlight.jpg",
   yt_salmon: "frames/kotobuki_salmon.jpg",
   yt_snowfest: "frames/sapporo_snowfest.jpg",
-  yt_toya: "frames/toya_winter.jpg"
+  yt_toya: "frames/toya_winter.jpg",
+  takayama_inari: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Takayama_Inari_Shrine.JPG/960px-Takayama_Inari_Shrine.JPG",
+  yamagata_stn: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/JR_East_Yamagata_Station_East_Exit%2C_Yamagata_Pref.jpg/960px-JR_East_Yamagata_Station_East_Exit%2C_Yamagata_Pref.jpg",
+  koriyama_stn: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/260801_Koriyama_Station_Koriyama_Fukushima_pref_Japan02s3.jpg/960px-260801_Koriyama_Station_Koriyama_Fukushima_pref_Japan02s3.jpg",
+  tokyo_stn: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Tokyo-STA_Marunouchi-Entrance_2023.jpg/960px-Tokyo-STA_Marunouchi-Entrance_2023.jpg",
+  haguro: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Five_tier_pagoda_at_Mt._Haguro_2006-10-29.jpg/960px-Five_tier_pagoda_at_Mt._Haguro_2006-10-29.jpg"
 };
 const VID = {
   chapel: "clips/chapel_water.mp4",
@@ -696,13 +510,16 @@ const VID = {
 
 const ROUTES = [
   {
-    id: "a", name: "Pacific & Caldera Nature Loop", badge: "Low Snow", badgeClass: "b-low",
-    driveTotal: "272 km · ~5h winter", snowRisk: "Low", crowds: "Very quiet Sun–Tue", drop: "CTS Airport", color: "#0066cc",
+    id: "a", name: "Pacific & Caldera Nature Loop", badge: "Easy Roads", badgeClass: "b-low",
+    driveTotal: "272 km · ~5h winter", snowRisk: "Easy", crowds: "Very quiet Sun–Tue", drop: "CTS Airport", color: "#0066cc",
+    flightIn: { from: [35.5494, 139.7798], to: [42.7752, 141.6923], label: "✈️ HND → CTS (1h35 · ANA/JAL/Air Do · ~€70–€115 pp)" },
+    flightOut: { from: [42.7752, 141.6923], to: [33.5859, 130.4507], label: "✈️ CTS → Fukuoka FUK (~15:00 · 2h35 · ~€80–€130 pp; alt: CTS → HND 1h40)" },
     path: [[43.0687,141.3508],[42.985,141.525],[42.825,141.615],[42.636,141.603],[42.553,141.352],[42.4631,141.2275],[42.4979,141.1489],[42.553,141.352],[42.665,141.480],[42.7697,141.3282],[42.820,141.550],[42.7752,141.6923]],
     steps: [
       {
-        day: "Sat Feb 6", title: "Sapporo Snow Festival", drive: "JR Train 37m", busy: "Very Busy", busyClass: "b-high",
+        day: "Sat Feb 6", title: "Sapporo Snow Festival", drive: "✈️ 1h35 + 🚆 37m", busy: "Very Busy", busyClass: "b-high",
         coords: [43.0606, 141.3545], zoom: 13, img: IMG.sapporo,
+        transit: "✈️→🚆 FLIGHT + TRAIN: Tokyo Haneda (HND ~08:00) → New Chitose (CTS ~09:35 · 1h35 · ~€70–€115 pp) → JR Rapid Airport to Sapporo Stn (37m · €7)",
         body: "Start with pure winter spectacle — no car needed today. Hit the Snow Festival by day and night, thaw out over steaming ramen, and finish above the snowy city lights.",
         timeline: [
           { time: "10:30", title: "Land at CTS → JR Express to Sapporo", imgs: [IMG.cts, IMG.sapporo_stn], coords: [43.0687, 141.3508], text: "37-min warm train straight into central Sapporo. Drop bags at your hotel near the station." },
@@ -814,8 +631,9 @@ const ROUTES = [
         places: ["Noboribetsu Jigokudani Hell Valley", "Kojohama Onsen Shiraoi", "Karurusu Onsen"]
       },
       {
-        day: "Tue Feb 9", title: "Flat Pacific Expressway → New Chitose Airport (CTS)", drive: "55m · Plowed expressway", busy: "Quiet", busyClass: "b-low",
+        day: "Tue Feb 9", title: "Flat Pacific Expressway → New Chitose Airport (CTS)", drive: "🚗 55m + ✈️ 2h35", busy: "Quiet", busyClass: "b-low",
         coords: [42.7752, 141.6923], zoom: 11, img: IMG.cts,
+        transit: "🚗→✈️ CAR DROP + FLIGHT: Drop 4WD at CTS by 12:45 → Direct flight CTS → Fukuoka (FUK ~15:00–17:35 · 2h35 · ~€80–€130 pp; alt: CTS → Haneda HND 1h40)",
         body: "Anchored for a 15:00+ flight: stop at Upopoy (open Tuesdays!) right on the way, then glide 45 min up the flat Do-O Expressway to CTS.",
         timeline: [
           { time: "09:30", fame: "Uncrowded", fameClass: "f-gem", title: "Upopoy National Ainu Museum & Lake Poroto (Open Tue!)", imgs: [IMG.shiraoi], coords: [42.5597, 141.3636], text: "5–10 min from Kojohama/Shiraoi: flat lakeside walk through Hokkaidō's indigenous Ainu village & museum." },
@@ -830,6 +648,8 @@ const ROUTES = [
   {
     id: "ab", name: "Jozankei Candles + Pacific Coast", badge: "Snow Candles", badgeClass: "b-low",
     driveTotal: "~4h total", snowRisk: "Low–Mod", crowds: "Quiet Sun–Tue", drop: "CTS Airport", color: "#0284c7",
+    flightIn: { from: [35.5494, 139.7798], to: [42.7752, 141.6923], label: "✈️ HND → CTS (1h35 · ~€70–€115 pp)" },
+    flightOut: { from: [42.7752, 141.6923], to: [33.5859, 130.4507], label: "✈️ CTS → Fukuoka FUK (~15:00 · 2h35)" },
     steps: [
       {
         day: "Sat Feb 6", title: "Sapporo Snow Festival", drive: "JR Train 37m", busy: "Very Busy", busyClass: "b-high",
@@ -895,6 +715,8 @@ const ROUTES = [
   {
     id: "b", name: "Jozankei & Lake Tōya", badge: "Scenic Lakes", badgeClass: "b-med",
     driveTotal: "~4.5h total", snowRisk: "Moderate", crowds: "Quiet at Tōya", drop: "CTS Airport", color: "#0d9488",
+    flightIn: { from: [35.5494, 139.7798], to: [42.7752, 141.6923], label: "✈️ HND → CTS (1h35 · ~€70–€115 pp)" },
+    flightOut: { from: [42.7752, 141.6923], to: [33.5859, 130.4507], label: "✈️ CTS → Fukuoka FUK (~15:00 · 2h35)" },
     path: [[43.0687,141.3508],[42.9665,141.1642],[42.985,141.525],[42.636,141.603],[42.463,141.227],[42.470,140.865],[42.5646,140.8168],[42.470,140.865],[42.636,141.603],[42.7752,141.6923]],
     steps: [
       {
@@ -985,6 +807,8 @@ const ROUTES = [
   {
     id: "c", name: "Zero-Driving Train & Shuttle", badge: "0% Snow Stress", badgeClass: "b-low",
     driveTotal: "0 min driving", snowRisk: "None", crowds: "Quiet evenings", drop: "No car", color: "#7c3aed", dashed: true,
+    flightIn: { from: [35.5494, 139.7798], to: [42.7752, 141.6923], label: "✈️ HND → CTS (1h35 · ~€70–€115 pp)" },
+    flightOut: { from: [42.7752, 141.6923], to: [33.5859, 130.4507], label: "✈️ CTS → Fukuoka FUK (~15:00 · 2h35)" },
     path: [[43.0687,141.3508],[42.828,141.652],[42.639,141.603],[42.553,141.352],[42.456,141.181],[42.828,141.652],[42.7697,141.3282],[42.7752,141.6923]],
     steps: [
       {
@@ -1047,8 +871,10 @@ const ROUTES = [
     ]
   },
   {
-    id: "d", name: "Igloo Village, Chapel & Blue Pond", badge: "High Snow", badgeClass: "b-high",
-    driveTotal: "~5.5h total", snowRisk: "High", crowds: "Off-the-beaten-track", drop: "AKJ Airport", color: "#d97706",
+    id: "d", name: "Igloo Village, Chapel & Blue Pond", badge: "Harder Roads", badgeClass: "b-high",
+    driveTotal: "~5.5h total", snowRisk: "Challenging", crowds: "Off-the-beaten-track", drop: "AKJ Airport", color: "#d97706",
+    flightIn: { from: [35.5494, 139.7798], to: [42.7752, 141.6923], label: "✈️ HND → CTS (1h35 · ~€70–€115 pp)" },
+    flightOut: { from: [43.6708, 142.4475], to: [35.5494, 139.7798], label: "✈️ AKJ → Haneda HND (1h50 · ~€85–€140 pp)" },
     steps: [
       {
         day: "Sat Feb 6", title: "Sapporo Snow Festival", drive: "JR 37m", busy: "Very Busy", busyClass: "b-high",
@@ -1122,11 +948,11 @@ const ROUTES = [
         transit: "🚆 TRAIN: Tokyo Station → Yamagata Station (Yamagata Shinkansen Tsubasa · 2h45 · ~€70 / ¥11,500 pp) + JR 20m to Yamadera (€1.50)",
         body: "Skip domestic flights completely: ride the Shinkansen straight from Tokyo to Yamagata, climb 1,000 snowy stone steps to cliffside Yamadera temple, and spend the night in Zao or gas-lit Ginzan Onsen.",
         timeline: [
-          { time: "08:00", title: "Yamagata Shinkansen (Tsubasa) · Tokyo → Yamagata (2h45)", imgs: [IMG.yamadera], coords: [38.2486, 140.3275], text: "Direct from Tokyo Station (~¥11,500/person, reserved). Store bags at Yamagata Stn, then 20m JR Senzan Line to Yamadera." },
+          { time: "08:00", title: "Yamagata Shinkansen (Tsubasa) · Tokyo → Yamagata (2h45)", imgs: [IMG.tokyo_stn, IMG.yamagata_stn], coords: [38.2486, 140.3275], text: "Direct from Tokyo Station (~¥11,500/person, reserved). Store bags at Yamagata Stn, then 20m JR Senzan Line to Yamadera." },
           { time: "11:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Yamadera Cliff Temple (or Mont Haguro 5-Story Snow Pagoda)", imgs: [IMG.yamadera], coords: [38.3125, 140.4375], text: "1,000 snowy stone steps up a cedar cliff to wooden temple halls — or swap to Bruno Maltor's Mont Haguro (giant 1,000-yr cedar forest & 5-story pagoda in snow).",
             alts: [
               { label: "⛩️ Yamadera Cliff Temple", title: "Yamadera (Risshaku-ji) Cliff Temple Walk", imgs: [IMG.yamadera], coords: [38.3125, 140.4375], text: "1,000 snowy stone steps up a cedar cliff to wooden temple halls overlooking a white mountain valley." },
-              { label: "🌲 Mont Haguro (Bruno Map)", title: "Mont Haguro 5-Story Snow Pagoda (Dewa Sanzan)", imgs: [IMG.chusonji], coords: [38.7003, 140.0003], text: "From Bruno Maltor's map: 1,000-year-old giant cedar avenue & 5-story wooden pagoda buried in winter snow." }
+              { label: "🌲 Mont Haguro (Bruno Map)", title: "Mont Haguro 5-Story Snow Pagoda (Dewa Sanzan)", imgs: [IMG.haguro], coords: [38.7003, 140.0003], text: "From Bruno Maltor's map (101 km / 82m NW of Yamagata Stn): 1,000-year-old giant cedar avenue & 5-story wooden pagoda buried in winter snow." }
             ]
           },
           { time: "16:30", fame: "Iconic Twilight", fameClass: "f-mod", title: "Ginzan Onsen or Zao Onsen", imgs: [IMG.ginzan], coords: [38.5703, 140.5305], text: "40m bus from Yamagata to Zao Onsen (or train+bus to gas-lit Ginzan Onsen — book early)." }
@@ -1170,8 +996,8 @@ const ROUTES = [
         why: "Why Kōriyama drop: 1h20 direct Shinkansen straight into Tokyo Station (arriving 13:30 with the whole afternoon free — or connect immediately onto the Tōkaidō Shinkansen to Kyoto in 2h15).",
         body: "Drop your 4WD right at Kōriyama Station (~¥3k–¥6k one-way fee) and ride the Tōhoku Shinkansen (Yamabiko, 1h20) straight back to Tokyo Station — zero flights, zero weather cancellations.",
         timeline: [
-          { time: "10:15", title: "Drive Ōuchi-juku / Aizu → Kōriyama Station (69 km · 1h)", imgs: [IMG.ouchi], coords: [37.3982, 140.3886], text: "Drop your 4WD at Toyota/Nippon/Times right outside Kōriyama Station by 11:30." },
-          { time: "12:10", title: "Tōhoku Shinkansen (Yamabiko) → Tokyo Station (13:30)", imgs: [IMG.yamadera], coords: [35.6812, 139.7671], text: "1h20 direct to Tokyo Station (~€52 / ¥8,500 pp). Stay in Tokyo or transfer straight to Kyoto (2h15 Tōkaidō Shinkansen)." }
+          { time: "10:15", title: "Drive Ōuchi-juku / Aizu → Kōriyama Station (69 km · 1h)", imgs: [IMG.koriyama_stn], coords: [37.3982, 140.3886], text: "Drop your 4WD at Toyota/Nippon/Times right outside Kōriyama Station by 11:30." },
+          { time: "12:10", title: "Tōhoku Shinkansen (Yamabiko) → Tokyo Station (13:30)", imgs: [IMG.tokyo_stn], coords: [35.6812, 139.7671], text: "1h20 direct to Tokyo Station (~€52 / ¥8,500 pp). Stay in Tokyo or transfer straight to Kyoto (2h15 Tōkaidō Shinkansen)." }
         ],
         stay: "Arrive Tokyo Station ~13:30 (or continue to Kyoto by 16:00)",
         stays: [],
@@ -1190,8 +1016,8 @@ const ROUTES = [
         why: "Why pick up the car at Shin-Aomori on Sat: Takayama Inari Shrine is 50m west of Shin-Aomori and directly on the way south to Hirosaki & KAI Tsugaru — zero backtracking on Sunday morning! Obvious alt: skip the shrine if you want zero Day-1 driving and take the JR train to Hirosaki.",
         body: "Step off the Shinkansen at Shin-Aomori, grab your 4WD, and sweep straight through Bruno Maltor's 200+ red torii gates in snow at Takayama Inari Shrine, Hirosaki Castle, and into KAI Tsugaru before sunset.",
         timeline: [
-          { time: "08:20", title: "Hayabusa Shinkansen · Tokyo → Shin-Aomori (3h10)", imgs: [IMG.hirosaki_stn], coords: [40.8275, 140.6935], text: "All-reserved (~€105 pp; €180 JR East Tōhoku 5-day Pass covers Sat + Tue). Pick up 4WD + ETC right outside Shin-Aomori Stn at 11:45." },
-          { time: "12:45", fame: "Hidden Gem", fameClass: "f-gem", title: "Takayama Inari Shrine (200+ Red Torii in Snow)", imgs: [IMG.hirosaki], coords: [40.9373, 140.3130], text: "50m west of Shin-Aomori (Bruno Maltor's map): winding tunnel of 200+ vermilion torii gates in snow with zero Fushimi Inari crowds." },
+          { time: "08:20", title: "Hayabusa Shinkansen · Tokyo → Shin-Aomori (3h10)", imgs: [IMG.tokyo_stn, IMG.hirosaki_stn], coords: [40.8275, 140.6935], text: "All-reserved (~€105 pp; €180 JR East Tōhoku 5-day Pass covers Sat + Tue). Pick up 4WD + ETC right outside Shin-Aomori Stn at 11:45." },
+          { time: "12:45", fame: "Hidden Gem", fameClass: "f-gem", title: "Takayama Inari Shrine (200+ Red Torii in Snow)", imgs: [IMG.takayama_inari], coords: [40.9373, 140.3130], text: "50m west of Shin-Aomori (Bruno Maltor's map): winding tunnel of 200+ vermilion torii gates in snow with zero Fushimi Inari crowds." },
           { time: "14:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Hirosaki Castle Park (45m south)", imgs: [IMG.hirosaki], coords: [40.6075, 140.4640], text: "Snow-draped wooden castle keep, frozen moats & quiet cedar grounds." },
           { time: "16:15", fame: "Design Ryokan", fameClass: "f-gem", title: "Check in at KAI Tsugaru (20m south · before sunset)", imgs: [IMG.kaitsugaru], coords: [40.5170, 140.5560], text: "Apple-scented cypress onsen & live evening Tsugaru-shamisen.",
             clips: [{ label: "Bruno Maltor: Japon Caché (Tōhoku)", vid: "V055peD0mDI", start: 0 }]
@@ -1208,7 +1034,7 @@ const ROUTES = [
         why: "Why Nyūtō Onsen: 7 tiny wooden ryokans buried in 2m beech-forest snow — zero tour-bus crowds. Obvious alt: if Nyūtō is sold out, stay lakeside at Lake Tazawa (25m below) or in Kakunodate.",
         body: "Zero backtracking: pull straight out of KAI Tsugaru onto the Tōhoku Expressway south (skip winter-closed Hachimantai Aspite Line) for Edo samurai streets, Lake Tazawa's red shore torii, and 2m forest snow at Nyūtō before sunset.",
         timeline: [
-          { time: "09:30", title: "Drive South from KAI Tsugaru → Kakunodate (1h50)", imgs: [IMG.kakunodate], coords: [40.5170, 140.5560], text: "Hop straight onto Tōhoku Expwy at Ōwani-Hirosaki IC (5m from hotel) → Rt 341 south." },
+          { time: "09:30", title: "Drive South from KAI Tsugaru → Kakunodate (1h50)", imgs: [IMG.kaitsugaru], coords: [40.5170, 140.5560], text: "Hop straight onto Tōhoku Expwy at Ōwani-Hirosaki IC (5m from hotel) → Rt 341 south." },
           { time: "11:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Kakunodate Samurai Street & Inaniwa Udon Lunch", imgs: [IMG.kakunodate], coords: [39.6003, 140.5614], text: "Walk black-walled Edo samurai residences under snow + famous silky Akita Inaniwa udon." },
           { time: "14:00", fame: "Hidden Gem", fameClass: "f-gem", title: "Lake Tazawa & Goza-no-ishi Red Torii Shrine", imgs: [IMG.tazawa], coords: [39.7236, 140.6611], text: "25m drive: Japan's deepest unfrozen cobalt lake with a vermilion shrine gate right on the icy shore." },
           { time: "15:15", fame: "Bucket-List Onsen", fameClass: "f-gem", title: "Arrive Nyūtō Onsen Before Sunset (25m drive)", imgs: [IMG.nyuto], coords: [39.8058, 140.7997], text: "Check in before 16:45 dark; soak in milky open-air forest baths surrounded by silent beech snow." }
@@ -1243,7 +1069,7 @@ const ROUTES = [
         body: "Optional heated-kotatsu wooden boat through 100m snow cliffs at Geibikei Gorge, drop your 4WD at Ichinoseki Station, and ride the Shinkansen straight south to Kyoto/Tokyo.",
         timeline: [
           { time: "09:30", fame: "Hidden Gem", fameClass: "f-gem", title: "Geibikei Gorge Winter Kotatsu Boat (25m drive)", imgs: [IMG.geibikei], coords: [38.9850, 141.2580], text: "90-min hand-poled wooden boat with heated kotatsu blankets gliding between 100m snow-covered limestone cliffs." },
-          { time: "11:30", title: "Drop 4WD at Ichinoseki Stn → Yamabiko Shinkansen (12:15)", imgs: [IMG.ichinoseki_stn], coords: [38.9265, 141.1384], text: "Drop car right outside Ichinoseki Stn; 2h15 Shinkansen to Tokyo (covered by Tōhoku Pass) → Tōkaidō Shinkansen south." }
+          { time: "11:30", title: "Drop 4WD at Ichinoseki Stn → Yamabiko Shinkansen (12:15)", imgs: [IMG.ichinoseki_stn, IMG.tokyo_stn], coords: [38.9265, 141.1384], text: "Drop car right outside Ichinoseki Stn; 2h15 Shinkansen to Tokyo (covered by Tōhoku Pass) → Tōkaidō Shinkansen south." }
         ],
         stay: "Shinkansen straight south to Kyoto / Hiroshima / Tokyo",
         stays: [],
@@ -1356,24 +1182,32 @@ function saveState() {
   localStorage.setItem("hokkaido_step", String(activeStepIdx));
 }
 
-const map = L.map("map", { scrollWheelZoom: false }).setView([42.85, 141.4], 8);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  attribution: "&copy; OpenStreetMap contributors", maxZoom: 19
+const map = L.map("map", { scrollWheelZoom: false, zoomControl: false }).setView([42.85, 141.4], 8);
+L.control.zoom({ position: "bottomright" }).addTo(map);
+const baseVoyager = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+  attribution: "&copy; OpenStreetMap &copy; CARTO", maxZoom: 19
 }).addTo(map);
+const baseTopo = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
+  attribution: "&copy; OpenStreetMap &copy; OpenTopoMap", maxZoom: 17
+});
+const baseSat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+  attribution: "&copy; Esri World Imagery", maxZoom: 18
+});
+L.control.layers({ "🗺️ Clean Map": baseVoyager, "⛰️ Mountains / Topo": baseTopo, "🛰️ Satellite": baseSat }, null, { position: "topright" }).addTo(map);
 const routeLayer = L.layerGroup().addTo(map);
 const focusLayer = L.layerGroup().addTo(map);
 let stepMarkers = [];
 
-function focusPlace(name, coords, note, el) {
+function focusPlace(name, coords, note, el, zoomLevel = 10) {
   focusLayer.clearLayers();
   document.querySelectorAll(".stay-opt.selected, .onsen-card.selected").forEach(x => x.classList.remove("selected"));
   if (el) el.classList.add("selected");
   const icon = L.divIcon({ className: "", html: `<div class="focus-ring"></div>`, iconSize: [34, 34], iconAnchor: [17, 17] });
   L.marker(coords, { icon, zIndexOffset: 1000 })
-    .bindPopup(`<strong>📍 ${name}</strong><br>${note || ""}<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ' Hokkaido')}">Google Maps ↗</a> · <a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(name + ' winter Hokkaido')}">Photos ↗</a>`)
+    .bindPopup(`<strong>📍 ${name}</strong><br>${note || ""}<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ' Japan')}">Google Maps ↗</a> · <a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(name + ' winter Japan')}">Photos ↗</a>`, { maxWidth: 260, autoPanPadding: [40, 40] })
     .addTo(focusLayer)
     .openPopup();
-  map.flyTo(coords, 13, { duration: 0.7 });
+  if (zoomLevel) map.flyTo(coords, zoomLevel, { duration: 0.6 });
   document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
@@ -1409,7 +1243,7 @@ function renderTabs() {
         <span class="tab-title">${r.name}</span>
         <span class="badge ${r.badgeClass}">${r.badge}</span>
       </div>
-      <div class="tab-meta">${r.driveTotal} · Snow: ${r.snowRisk} · ${r.drop}</div>
+      <div class="tab-meta">${r.driveTotal} · Roads: ${r.snowRisk} · ${r.drop}</div>
     </button>
   `).join("");
 }
@@ -1422,20 +1256,18 @@ function pickAlt(slotKey, altIdx, e) {
   tlChoices[slotKey] = altIdx;
   localStorage.setItem("hokkaido_tl_choices", JSON.stringify(tlChoices));
   renderWalkthrough();
-  renderMap(false);
   const r = getRoute();
   const s = r.steps[activeStepIdx];
   const ti = parseInt(slotKey.split("-").pop(), 10);
   const cur = s.timeline[ti].alts[altIdx];
-  focusPlace(cur.title, cur.coords, s.timeline[ti].time + " · " + cur.text, null);
+  renderMap("day").then(() => focusPlace(cur.title, cur.coords, s.timeline[ti].time + " · " + cur.text, null, 0));
 }
 
 function pickStay(dayKey, stayIdx, name, coords, note, el) {
   stayChoices[dayKey] = stayIdx;
   localStorage.setItem("hokkaido_stay_choices", JSON.stringify(stayChoices));
   renderWalkthrough();
-  renderMap(false);
-  focusPlace(name, coords, note, el);
+  renderMap("day").then(() => focusPlace(name, coords, note, el, 0));
 }
 
 function openClip(title, vid, start, e) {
@@ -1451,16 +1283,31 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeClip();
 function renderWalkthrough() {
   const r = getRoute();
   const s = r.steps[activeStepIdx];
+  // If the user swapped a timeline option away from default, feature that chosen option in the Hero!
+  let heroImg = s.img;
+  let heroTitle = s.title;
+  if (s.timeline) {
+    s.timeline.forEach((t, ti) => {
+      if (t.alts && t.alts.length) {
+        const ai = tlChoices[`${r.id}-${activeStepIdx}-${ti}`] || 0;
+        if (ai > 0 && t.alts[ai]) {
+          const chosen = t.alts[ai];
+          if (chosen.imgs && chosen.imgs[0]) heroImg = chosen.imgs[0];
+          heroTitle = chosen.title;
+        }
+      }
+    });
+  }
   document.getElementById("walkthrough").innerHTML = `
     <div class="hero">
-      <img src="${s.img}" alt="${s.title}" />
+      <img src="${heroImg}" alt="${heroTitle}" />
       <div class="hero-top">
         <span class="badge b-glass">Step ${activeStepIdx + 1} of ${r.steps.length} · ${s.drive}</span>
         <span class="badge ${s.busyClass}">${s.busy}</span>
       </div>
       <div class="hero-bottom">
         <div class="hero-step">${s.day} · ${r.name}</div>
-        <div class="hero-title">${s.title}</div>
+        <div class="hero-title">${heroTitle}</div>
       </div>
     </div>
     <div class="walk-body">
@@ -1522,41 +1369,49 @@ function renderWalkthrough() {
       </div>
       <div class="day-links">
         ${s.places.map(p => `
-          <a class="plink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p + ' Hokkaido')}">📍 ${p}</a>
-          <a class="plink plink-img" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p + ' winter Hokkaido')}">📷 More Photos</a>
+          <a class="plink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p + ' Japan')}">📍 ${p} ↗</a>
         `).join("")}
       </div>
       <div class="stats">
         <div class="stat"><div class="stat-label">Total Drive</div><div class="stat-val">${r.driveTotal}</div></div>
-        <div class="stat"><div class="stat-label">Snow Risk</div><div class="stat-val">${r.snowRisk}</div></div>
+        <div class="stat"><div class="stat-label">Winter Roads</div><div class="stat-val">${r.snowRisk}</div></div>
         <div class="stat"><div class="stat-label">Crowds</div><div class="stat-val">${r.crowds}</div></div>
-        <div class="stat"><div class="stat-label">Car Drop</div><div class="stat-val">${r.drop}</div></div>
+        <div class="stat"><div class="stat-label">Drop-off</div><div class="stat-val">${r.drop}</div></div>
       </div>
     </div>
   `;
 }
 
 const osrmCache = {};
-async function getLegRoute(from, to, isTransit) {
-  if (isTransit) return { pts: [from, to], km: 0, mins: 0 };
-  const key = `${from[0].toFixed(4)},${from[1].toFixed(4)}->${to[0].toFixed(4)},${to[1].toFixed(4)}`;
+async function getChainLegs(chain, isTransit) {
+  const fallback = [];
+  for (let i = 1; i < chain.length; i++) {
+    fallback.push({ pts: [chain[i - 1].coords, chain[i].coords], km: 0, mins: 0 });
+  }
+  if (isTransit || chain.length < 2) return fallback;
+  const key = chain.map(p => `${p.coords[1].toFixed(4)},${p.coords[0].toFixed(4)}`).join(";");
   if (osrmCache[key]) return osrmCache[key];
   try {
-    const url = `https://router.project-osrm.org/route/v1/driving/${from[1]},${from[0]};${to[1]},${to[0]}?overview=simplified&geometries=geojson`;
+    const url = `https://router.project-osrm.org/route/v1/driving/${key}?overview=false&steps=true&geometries=geojson`;
     const res = await fetch(url);
     const data = await res.json();
-    if (data.code === "Ok" && data.routes && data.routes[0]) {
-      const rt = data.routes[0];
-      const out = {
-        pts: rt.geometry.coordinates.map(([lng, lat]) => [lat, lng]),
-        km: Math.round(rt.distance / 1000),
-        mins: Math.round(rt.duration / 60)
-      };
+    if (data.code === "Ok" && data.routes && data.routes[0] && data.routes[0].legs.length === chain.length - 1) {
+      const out = data.routes[0].legs.map(lg => {
+        const pts = [];
+        lg.steps.forEach(st => {
+          (st.geometry && st.geometry.coordinates || []).forEach(([lng, lat]) => pts.push([lat, lng]));
+        });
+        return {
+          pts: pts.length > 1 ? pts : [ [0,0] ],
+          km: Math.round(lg.distance / 1000),
+          mins: Math.round(lg.duration / 60)
+        };
+      });
       osrmCache[key] = out;
       return out;
     }
   } catch (e) {}
-  return { pts: [from, to], km: 0, mins: 0 };
+  return fallback;
 }
 
 function getRouteChain(r) {
@@ -1613,13 +1468,47 @@ async function renderMap(flyToStep = true) {
   const gmapsStops = chain.slice(0, 10).map(p => `${p.coords[0]},${p.coords[1]}`);
   document.getElementById("gmaps-link").href = "https://www.google.com/maps/dir/" + gmapsStops.join("/");
 
-  if (flyToStep) {
-    const cur = r.steps[activeStepIdx];
-    map.flyTo(cur.coords, cur.zoom || 11, { duration: 0.7 });
+  if (flyToStep === "day") {
+    const dayPts = chain.filter(p => p.dayIdx === activeStepIdx).map(p => p.coords);
+    if (dayPts.length > 1) map.fitBounds(L.latLngBounds(dayPts).pad(0.28), { maxZoom: 10 });
+    else if (dayPts.length === 1) map.flyTo(dayPts[0], 10, { duration: 0.6 });
+  } else if (flyToStep) {
+    const dayPts = chain.filter(p => p.dayIdx === activeStepIdx).map(p => p.coords);
+    if (dayPts.length > 1) map.fitBounds(L.latLngBounds(dayPts).pad(0.28), { maxZoom: 10 });
+    else {
+      const cur = r.steps[activeStepIdx];
+      map.flyTo(cur.coords, Math.min(cur.zoom || 10, 10), { duration: 0.6 });
+    }
     stepMarkers[activeStepIdx].openPopup();
   } else {
-    map.fitBounds(L.latLngBounds(chain.map(p => p.coords)).pad(0.2));
+    map.fitBounds(L.latLngBounds(chain.map(p => p.coords)).pad(0.22), { maxZoom: 10 });
   }
+
+  // Draw active day's sub-stop dots along the chain so every connected stop is visible
+  chain.filter(p => p.dayIdx === activeStepIdx).forEach((p, idx) => {
+    const subIcon = L.divIcon({
+      className: "",
+      html: `<div class="poi-pin" style="width:20px;height:20px;font-size:10px;font-weight:700;color:${r.color};border-color:${r.color}">${String.fromCharCode(65 + idx)}</div>`,
+      iconSize: [20, 20], iconAnchor: [10, 10]
+    });
+    L.marker(p.coords, { icon: subIcon, zIndexOffset: 400 })
+      .bindPopup(`<strong>${String.fromCharCode(65 + idx)}. ${p.label}</strong>`)
+      .addTo(routeLayer);
+  });
+
+  // Flight arcs on the map for Hokkaidō routes (HND → CTS inbound, CTS/AKJ → FUK/HND outbound)
+  const addFlightArc = (fl, active) => {
+    L.polyline([fl.from, fl.to], {
+      color: "#0284c7", weight: active ? 3.5 : 2.5, opacity: active ? 0.85 : 0.45, dashArray: "6 8"
+    }).bindTooltip(fl.label, { sticky: true }).addTo(routeLayer);
+    const fIcon = L.divIcon({ className: "", html: `<div class="poi-pin" style="border-color:#0284c7">✈️</div>`, iconSize: [24, 24], iconAnchor: [12, 12] });
+    L.marker(fl.from, { icon: fIcon }).bindPopup(`<strong>${fl.label}</strong>`).addTo(routeLayer);
+    L.marker(fl.to, { icon: fIcon }).bindPopup(`<strong>${fl.label}</strong>`).addTo(routeLayer);
+  };
+  const flBtn = document.getElementById("btn-flights");
+  if (r.flightIn) addFlightArc(r.flightIn, activeStepIdx === 0);
+  if (r.flightOut) addFlightArc(r.flightOut, activeStepIdx === r.steps.length - 1);
+  if (flBtn) flBtn.style.display = (r.flightIn || r.flightOut) ? "inline-block" : "none";
 
   // Shinkansen outbound & return lines
   if (r.steps[0].trainFrom) {
@@ -1637,12 +1526,8 @@ async function renderMap(flyToStep = true) {
     }).bindTooltip("🚆 Shinkansen back to Tokyo Station", { sticky: true }).addTo(routeLayer);
   }
 
-  // Fetch & draw every connected leg with live OSRM travel time + km
-  const legPromises = [];
-  for (let i = 1; i < chain.length; i++) {
-    legPromises.push(getLegRoute(chain[i - 1].coords, chain[i].coords, !!r.dashed));
-  }
-  const legs = await Promise.all(legPromises);
+  // Fetch ALL connected legs in ONE single OSRM request (zero rate-limit drops!)
+  const legs = await getChainLegs(chain, !!r.dashed);
   if (seq !== renderSeq) return;
 
   let dayKm = 0, dayMins = 0;
@@ -1651,15 +1536,13 @@ async function renderMap(flyToStep = true) {
     const fromPt = chain[idx];
     const isActive = (toPt.dayIdx === activeStepIdx);
     if (isActive) { dayKm += leg.km; dayMins += leg.mins; }
-    if (isActive) {
-      L.polyline(leg.pts, { color: "#ffffff", weight: 7, opacity: 0.85 }).addTo(routeLayer);
-    }
+    L.polyline(leg.pts, { color: "#ffffff", weight: isActive ? 7.5 : 5, opacity: isActive ? 0.9 : 0.65 }).addTo(routeLayer);
     const timeLabel = leg.mins ? `🚗 ${leg.mins} min (${leg.km} km)` : "🚆 Transit";
     L.polyline(leg.pts, {
       color: r.color,
-      weight: isActive ? 4.5 : 2.8,
-      opacity: isActive ? 0.95 : 0.3,
-      dashArray: r.dashed ? "8 6" : (isActive ? null : "5 5")
+      weight: isActive ? 4.8 : 3.2,
+      opacity: isActive ? 0.98 : 0.6,
+      dashArray: r.dashed ? "8 6" : null
     }).bindTooltip(`${fromPt.label} → ${toPt.label}<br><strong>${timeLabel}</strong>`, { sticky: true })
       .addTo(routeLayer);
   });
@@ -1672,7 +1555,16 @@ async function renderMap(flyToStep = true) {
 
 function fitFullRoute() {
   const r = getRoute();
-  map.fitBounds(L.latLngBounds(r.steps.map(s => s.coords)).pad(0.22));
+  const chain = getRouteChain(r);
+  map.fitBounds(L.latLngBounds(chain.map(p => p.coords)).pad(0.22), { maxZoom: 10 });
+}
+
+function fitFlights() {
+  const r = getRoute();
+  const pts = getRouteChain(r).map(p => p.coords);
+  if (r.flightIn) pts.push(r.flightIn.from, r.flightIn.to);
+  if (r.flightOut) pts.push(r.flightOut.from, r.flightOut.to);
+  map.fitBounds(L.latLngBounds(pts).pad(0.15));
 }
 
 function selectRoute(id) {
@@ -1741,11 +1633,14 @@ const SEARCH_INDEX = [];
 ROUTES.forEach(r => {
   r.steps.forEach((s, si) => {
     SEARCH_INDEX.push({ label: s.title, sub: `${r.name} · ${s.day}`, routeId: r.id, stepIdx: si, coords: s.coords });
-    (s.timeline || []).forEach(t => {
-      SEARCH_INDEX.push({ label: t.title, sub: `${r.name} · ${s.day} (${t.time})`, routeId: r.id, stepIdx: si, coords: t.coords });
-      (t.alts || []).forEach(a => {
-        SEARCH_INDEX.push({ label: a.title, sub: `${r.name} · ${s.day} (option)`, routeId: r.id, stepIdx: si, coords: a.coords });
-      });
+    (s.timeline || []).forEach((t, ti) => {
+      if (t.alts && t.alts.length) {
+        t.alts.forEach((a, ai) => {
+          SEARCH_INDEX.push({ label: a.title, sub: `${r.name} · ${s.day} (${t.time})`, routeId: r.id, stepIdx: si, coords: a.coords, slotKey: `${r.id}-${si}-${ti}`, altIdx: ai });
+        });
+      } else {
+        SEARCH_INDEX.push({ label: t.title, sub: `${r.name} · ${s.day} (${t.time})`, routeId: r.id, stepIdx: si, coords: t.coords });
+      }
     });
   });
 });
@@ -1758,8 +1653,8 @@ function onSearch(q) {
   if (!hits.length) {
     box.innerHTML = `<div class="search-row"><span>No matches for "${q}"</span></div>`;
   } else {
-    box.innerHTML = hits.map((h, i) => `
-      <button type="button" class="search-row" onclick="jumpToHit('${h.routeId}', ${h.stepIdx}, '${h.label.replace(/'/g, "\\'")}', [${h.coords[0]}, ${h.coords[1]}])">
+    box.innerHTML = hits.map((h) => `
+      <button type="button" class="search-row" onclick="jumpToHit('${h.routeId}', ${h.stepIdx}, '${h.label.replace(/'/g, "\\'")}', [${h.coords[0]}, ${h.coords[1]}], '${h.slotKey || ""}', ${h.altIdx ?? -1})">
         <strong>${h.label}</strong>
         <span>${h.sub}</span>
       </button>
@@ -1768,15 +1663,18 @@ function onSearch(q) {
   box.classList.add("open");
 }
 
-function jumpToHit(routeId, stepIdx, label, coords) {
+function jumpToHit(routeId, stepIdx, label, coords, slotKey, altIdx) {
   document.getElementById("search-results").classList.remove("open");
   activeRouteId = routeId;
   activeStepIdx = stepIdx;
+  if (slotKey && altIdx >= 0) {
+    tlChoices[slotKey] = altIdx;
+    localStorage.setItem("hokkaido_tl_choices", JSON.stringify(tlChoices));
+  }
   saveState();
   renderTabs();
   renderWalkthrough();
-  renderMap(false);
-  focusPlace(label, coords, "", null);
+  renderMap("day").then(() => focusPlace(label, coords, "", null, 0));
 }
 
 document.addEventListener("click", e => {
@@ -1786,7 +1684,6 @@ document.addEventListener("click", e => {
 renderTabs();
 renderWalkthrough();
 renderMap(false);
-renderOnsen();
 renderChecklist();
 </script>
 </body>
