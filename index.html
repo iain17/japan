@@ -120,6 +120,12 @@
   .step-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
   .walk-desc { font-size: 14.5px; color: #334155; margin: 0 0 14px; line-height: 1.55; }
+  .transit-bar {
+    background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px;
+    padding: 10px 13px; font-size: 13px; color: #1e3a8a; margin-bottom: 14px;
+    display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center;
+  }
+  .transit-bar strong { color: #1d4ed8; }
   .tl { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
   .tl-item {
     display: flex; flex-direction: column; gap: 8px;
@@ -1014,8 +1020,9 @@ const ROUTES = [
     driveTotal: "~3.5h · Shinkansen + Car", snowRisk: "Moderate", crowds: "Quiet", drop: "Kōriyama Stn", color: "#16a34a",
     steps: [
       {
-        day: "Sat Feb 6", title: "Shinkansen → Yamadera Cliff Temple & Ginzan/Zao", drive: "Shinkansen 2h45", busy: "Quiet", busyClass: "b-low",
-        coords: [38.3125, 140.4375], zoom: 11, img: IMG.yamadera,
+        day: "Sat Feb 6", title: "Shinkansen → Yamadera Cliff Temple & Ginzan/Zao", drive: "🚆 Shinkansen 2h45", busy: "Quiet", busyClass: "b-low",
+        coords: [38.3125, 140.4375], trainFrom: [35.6812, 139.7671], zoom: 9, img: IMG.yamadera,
+        transit: "🚆 TRAIN: Tokyo Station → Yamagata Station (Yamagata Shinkansen Tsubasa · 2h45 · ~€70 / ¥11,500 pp) + JR 20m to Yamadera (€1.50)",
         body: "Skip domestic flights completely: ride the Shinkansen straight from Tokyo to Yamagata, climb 1,000 snowy stone steps to cliffside Yamadera temple, and spend the night in Zao or gas-lit Ginzan Onsen.",
         timeline: [
           { time: "08:00", title: "Yamagata Shinkansen (Tsubasa) · Tokyo → Yamagata (2h45)", imgs: [IMG.yamadera], coords: [38.2486, 140.3275], text: "Direct from Tokyo Station (~¥11,500/person, reserved). Store bags at Yamagata Stn, then 20m JR Senzan Line to Yamadera." },
@@ -1069,8 +1076,9 @@ const ROUTES = [
     driveTotal: "~4.5h · Shinkansen + 4WD", snowRisk: "Moderate", crowds: "Very Quiet", drop: "Ichinoseki Stn", color: "#9333ea",
     steps: [
       {
-        day: "Sat Feb 6", title: "Tokyo → Hirosaki Castle & KAI Tsugaru (All Train)", drive: "Shinkansen 3h10 + JR 35m", busy: "Quiet", busyClass: "b-low",
-        coords: [40.6075, 140.4640], zoom: 11, img: IMG.hirosaki,
+        day: "Sat Feb 6", title: "Tokyo → Hirosaki Castle & KAI Tsugaru (All Train)", drive: "🚆 Shinkansen 3h10 + JR", busy: "Quiet", busyClass: "b-low",
+        coords: [40.6075, 140.4640], trainFrom: [35.6812, 139.7671], zoom: 8, img: IMG.hirosaki,
+        transit: "🚆 TRAIN: Tokyo Station → Shin-Aomori (Hayabusa · 3h10) → Hirosaki (JR 35m) → Ōwani-Onsen (JR 12m) · ~€108 / ¥17,800 pp (or €180 JR East Tōhoku 5-day Pass covers Sat + Tue!)",
         body: "Zero car needed on Day 1: ride the Hayabusa Shinkansen to Aomori, explore snow-draped Hirosaki Castle, then hop 12 min down the line to Hoshino Resorts KAI Tsugaru.",
         timeline: [
           { time: "08:20", title: "Hayabusa Shinkansen · Tokyo → Shin-Aomori (3h10)", imgs: [IMG.hirosaki], coords: [40.8275, 140.6935], text: "All-reserved (~¥17,500; JR East Tōhoku Area Pass ¥30k pays for itself on T2). Transfer at Shin-Aomori to JR Ōu Line → Hirosaki (35m); drop bags in station lockers." },
@@ -1084,8 +1092,9 @@ const ROUTES = [
         places: ["Hirosaki Castle", "Hoshino Resorts KAI Tsugaru"]
       },
       {
-        day: "Sun Feb 7", title: "Hirosaki 4WD Pickup → Kakunodate → Lake Tazawa → Nyūtō", drive: "2h50 · Plowed Hwy", busy: "Very Quiet", busyClass: "b-low",
+        day: "Sun Feb 7", title: "Hirosaki 4WD Pickup → Kakunodate → Lake Tazawa → Nyūtō", drive: "🚗 2h50 · Plowed Hwy", busy: "Very Quiet", busyClass: "b-low",
         coords: [39.8058, 140.7997], zoom: 10, img: IMG.nyuto,
+        transit: "🚗 4WD CAR: Pick up Hirosaki Station (09:30) → Tōhoku Expwy + Rt 341 → Nyūtō · 2h50 driving · ~€190–€240 total for 3-day 4WD + fuel + Ichinoseki drop",
         body: "Clean daylight drive south (stick to Tōhoku Expwy + Rt 341 — Hachimantai Aspite Line is closed in winter): Edo samurai street, cobalt caldera lake shrine, and 2m forest snow at Nyūtō Onsen before sunset.",
         timeline: [
           { time: "08:45", title: "Shuttle + JR 12m → Pick up 4WD at Hirosaki Stn (09:30)", imgs: [IMG.kakunodate], coords: [40.5990, 140.4855], text: "Pick up 4WD + ETC at Toyota/Nippon/Times outside Hirosaki Stn (one-way drop at Ichinoseki ~¥5k–¥8k). Drive south via Tōhoku Expwy + Rt 341 (2h)." },
@@ -1101,8 +1110,9 @@ const ROUTES = [
         places: ["Kakunodate Samurai District", "Lake Tazawa", "Nyuto Onsen"]
       },
       {
-        day: "Mon Feb 8", title: "Nyūtō → Morioka → Hiraizumi UNESCO Cedar Temples", drive: "2h10 · Rt 46 + Expwy", busy: "Quiet", busyClass: "b-low",
+        day: "Mon Feb 8", title: "Nyūtō → Morioka → Hiraizumi UNESCO Cedar Temples", drive: "🚗 2h10 · Rt 46 + Expwy", busy: "Quiet", busyClass: "b-low",
         coords: [39.0014, 141.1003], zoom: 11, img: IMG.chusonji,
+        transit: "🚗 4WD CAR: Nyūtō → Morioka (Rt 46 · 1h15) → Hiraizumi (Tōhoku Expwy · 55m · ~€12 toll) · 2h10 total, all daylight",
         body: "Easy daylight run east over plowed Rt 46 to Morioka, then flat Tōhoku Expressway south to Hiraizumi's 12th-century UNESCO cedar-forest temples.",
         timeline: [
           { time: "10:30", title: "Drive Nyūtō → Morioka (Rt 46) → Hiraizumi (Expwy · 2h10)", imgs: [IMG.nyuto], coords: [39.7020, 141.1545], text: "All major plowed roads in full daylight; optional Morioka wanko-soba or jajamen lunch stop." },
@@ -1114,8 +1124,9 @@ const ROUTES = [
         places: ["Chuson-ji Temple Hiraizumi", "Motsu-ji Temple Hiraizumi"]
       },
       {
-        day: "Tue Feb 9", title: "Geibikei Kotatsu Snow Boat → Ichinoseki Drop → Shinkansen South", drive: "50m total", busy: "Quiet", busyClass: "b-low",
+        day: "Tue Feb 9", title: "Geibikei Kotatsu Snow Boat → Ichinoseki Drop → Shinkansen South", drive: "🚗→🚆 Drop + 2h15 Train", busy: "Quiet", busyClass: "b-low",
         coords: [38.9265, 141.1384], zoom: 11, img: IMG.chusonji,
+        transit: "🚗→🚆 CAR DROP + TRAIN: Drop 4WD Ichinoseki Station (11:30) → Yamabiko Shinkansen to Tokyo (12:15 · 2h15 · ~€85 / ¥14,000 pp, or covered by Tōhoku Pass)",
         body: "Optional heated-kotatsu wooden boat through 100m snow cliffs at Geibikei Gorge, drop your 4WD at Ichinoseki Station, and ride the Shinkansen straight south to Kyoto/Tokyo.",
         timeline: [
           { time: "09:30", fame: "Hidden Gem", fameClass: "f-gem", title: "Geibikei Gorge Winter Kotatsu Boat (25m drive)", imgs: [IMG.chusonji], coords: [38.9850, 141.2580], text: "90-min hand-poled wooden boat with heated kotatsu blankets gliding between 100m snow-covered limestone cliffs." },
@@ -1339,6 +1350,7 @@ function renderWalkthrough() {
         </div>
         <button class="nav-btn primary" onclick="goStep(1)" ${activeStepIdx === r.steps.length - 1 ? "disabled" : ""}>Next Step →</button>
       </div>
+      ${s.transit ? `<div class="transit-bar"><strong>${s.transit}</strong></div>` : ""}
       <p class="walk-desc">${s.body}</p>
       ${(s.timeline && s.timeline.length) ? `<div class="tl">${s.timeline.map((t, ti) => {
         const slotKey = `${r.id}-${activeStepIdx}-${ti}`;
@@ -1445,6 +1457,16 @@ async function renderMap(flyToStep = true) {
     stepMarkers[activeStepIdx].openPopup();
   } else {
     map.fitBounds(L.latLngBounds(r.steps.map(s => s.coords)).pad(0.22));
+  }
+
+  // If Day 1 starts with a Shinkansen from Tokyo, draw a dashed rail line on the map
+  if (r.steps[0].trainFrom) {
+    const tf = r.steps[0].trainFrom;
+    L.polyline([tf, r.steps[0].coords], {
+      color: "#2563eb", weight: 4, opacity: activeStepIdx === 0 ? 0.9 : 0.35, dashArray: "8 6"
+    }).bindTooltip("🚆 Shinkansen from Tokyo Station", { sticky: true }).addTo(routeLayer);
+    const tIcon = L.divIcon({ className: "", html: `<div class="poi-pin" style="border-color:#2563eb">🚆</div>`, iconSize: [24, 24], iconAnchor: [12, 12] });
+    L.marker(tf, { icon: tIcon }).bindPopup("<strong>🚆 Tokyo Station</strong><br>Start of Shinkansen journey").addTo(routeLayer);
   }
 
   // Fetch & draw each day's leg separately along real roads
