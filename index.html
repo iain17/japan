@@ -220,6 +220,14 @@
   }
   .tl-item:hover { border-color: var(--blue); background: var(--blue-soft); }
   .tl-item.selected { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 2px rgba(0,102,204,0.16); }
+  .tl-micro {
+    display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+    background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px;
+    font-size: 12.5px; color: #334155; cursor: pointer;
+  }
+  .tl-micro:hover { border-color: var(--blue); background: var(--blue-soft); }
+  .tl-micro .tl-time { flex-shrink: 0; }
+  .tl-micro strong { color: var(--ink); }
   .tl-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
   .tl-photos.one { grid-template-columns: 1fr; }
   .tl-thumb { width: 100%; height: 144px; border-radius: 10px; object-fit: cover; display: block; background: #0f172a; transition: transform .3s ease; }
@@ -606,30 +614,28 @@ const ROUTES = [
         why: "Why Sapporo Day 1: Snow Festival buzz with zero car needed — staying near Sapporo Stn skips Susukino and makes Sunday's 4WD pickup a 3-min walk. Alt: swap Odori for quiet Hokkaido Shrine & Maruyama Forest.",
         body: "Start with pure winter spectacle — no car needed today. Hit the Snow Festival by day and night, thaw out over steaming ramen, and finish above the snowy city lights.",
         timeline: [
-          { time: "10:30", title: "Land at CTS → JR Express to Sapporo", imgs: [IMG.cts, IMG.sapporo_stn], coords: [43.0687, 141.3508], text: "37-min warm train straight into central Sapporo. Drop bags at your hotel near the station." },
-          { time: "12:30", fame: "Famous", fameClass: "f-fam", title: "Odori Park Snow Festival (Daylight)", imgs: [IMG.sapporo, IMG.odori], coords: [43.0606, 141.3545], text: "Walk the 1.5 km park of towering 15m snow castles while crisp daylight shows every carved detail.",
-            clips: [
-              { label: "Odori Park Vlog — Mona (24:20)", vid: "Ey356ksgrP8", start: 1460 }
-            ],
+          { time: "06:15", micro: true, title: "⏰ Wake up in Tokyo → Monorail / Keikyū to Haneda (HND)", coords: [35.5494, 139.7798], text: "15–20 min from Shinagawa/Hamamatsucho; drop big bags with Yamato Takkyubin & pack light." },
+          { time: "08:00 → 09:35", micro: true, title: "✈️ Fly Haneda (HND) → New Chitose Airport (CTS · 1h35)", coords: [42.7752, 141.6923], text: "ANA / JAL / Air Do (~€70–€115 pp); walk 5 min downstairs to CTS JR station." },
+          { time: "10:00 → 10:37", micro: true, title: "🚆 JR Rapid Airport → Sapporo Station (37 min · €7)", coords: [43.0687, 141.3508], text: "Drop backpacks at your hotel near Sapporo Stn (3–5 min walk; skip Susukino)." },
+          { time: "11:30", fame: "Famous (LNY Peak)", fameClass: "f-fam", title: "Odori Park Snow Festival (Daylight Walk)", imgs: [IMG.sapporo, IMG.odori], coords: [43.0606, 141.3545], text: "10-min walk south from Sapporo Stn; stroll 1.5 km of towering 15 m snow castles in crisp daylight.",
+            clips: [{ label: "Odori Park Vlog — Mona (24:20)", vid: "Ey356ksgrP8", start: 1460 }],
             alts: [
-              { label: "❄️ Odori Snow Festival", title: "Odori Park Snow Festival (Daylight)", imgs: [IMG.sapporo, IMG.odori], coords: [43.0606, 141.3545], text: "Walk the 1.5 km park of towering 15m snow castles while crisp daylight shows every carved detail." },
-              { label: "⛩️ Quiet Escape: Hokkaido Shrine", title: "Hokkaido Shrine & Maruyama Primeval Forest", imgs: [IMG.jozankei], coords: [43.0540, 141.3078], text: "15m from Odori: serene snowy cedar forest walk & historic wooden Shinto shrine far from the crowds." }
+              { label: "❄️ Odori Snow Festival", title: "Odori Park Snow Festival (Daylight Walk)", imgs: [IMG.sapporo, IMG.odori], coords: [43.0606, 141.3545], text: "10-min walk south from Sapporo Stn; stroll 1.5 km of towering 15 m snow castles in crisp daylight." },
+              { label: "⛩️ Quiet Escape: Hokkaido Shrine", title: "Hokkaido Shrine & Maruyama Primeval Forest", imgs: [IMG.haguro_cedars], coords: [43.0540, 141.3078], text: "15 min by subway from Odori; serene snowy cedar forest walk & wooden shrine far from festival crowds." }
             ]
           },
-          { time: "15:00", fame: "Local Favorite", fameClass: "f-mod", title: "Miso Ramen at Menya Saimi", imgs: [IMG.ramen], coords: [43.0355, 141.3747], text: "Duck out of the sub-zero air into a tiny counter for rich, gingery Sapporo miso ramen.",
+          { time: "14:00", fame: "Local Favorite", fameClass: "f-mod", title: "Late Lunch: Miso Ramen at Menya Saimi", imgs: [IMG.ramen], coords: [43.0355, 141.3747], text: "Beat the noon queue (note: afternoon break starts ~15:15); rich gingery Sapporo miso ramen.",
             alts: [
-              { label: "🍜 Menya Saimi", title: "Miso Ramen at Menya Saimi", imgs: [IMG.ramen], coords: [43.0355, 141.3747], text: "Duck out of the sub-zero air into a tiny counter for rich, gingery Sapporo miso ramen." },
-              { label: "🔥 Daruma Lamb", title: "Jingisukan Daruma (Charcoal Lamb)", imgs: [IMG.sapporo], coords: [43.0545, 141.3525], text: "Sizzling Hokkaidō grilled lamb over charcoal — iconic Sapporo winter comfort food." },
+              { label: "🍜 Menya Saimi", title: "Late Lunch: Miso Ramen at Menya Saimi", imgs: [IMG.ramen], coords: [43.0355, 141.3747], text: "Beat the noon queue (afternoon break ~15:15); rich gingery Sapporo miso ramen." },
+              { label: "🔥 Daruma Lamb", title: "Jingisukan Daruma (Charcoal Lamb)", imgs: [IMG.snowfest_night], coords: [43.0545, 141.3525], text: "Sizzling Hokkaidō lamb grilled over charcoal." },
               { label: "🥪 Saera Sandos", title: "Saera Coffee & King Crab Sandos", imgs: [IMG.odori], coords: [43.0615, 141.3555], text: "Beloved underground cafe right by Odori for king crab & fruit sandos." }
             ]
           },
-          { time: "17:30", fame: "Well-Known", fameClass: "f-mod", title: "Illuminated Sculptures & Mt. Moiwa Night View", imgs: [IMG.moiwa], coords: [43.0225, 141.3228], text: "Watch Odori Park glow after dark, then ride the ropeway up Mt. Moiwa for one of Japan's top 3 night views.",
-            clips: [
-              { label: "Otaru Snow Light Vlog (23:27)", vid: "PSkyBDmCeCA", start: 1407 }
-            ],
+          { time: "17:30", fame: "Well-Known", fameClass: "f-mod", title: "Odori Park Lights → Mt. Moiwa Ropeway Night View", imgs: [IMG.moiwa, IMG.snowfest_night], coords: [43.0225, 141.3228], text: "See Odori illuminated after sunset (~16:50), then tram 20 min to Mt. Moiwa ropeway for a panoramic snow skyline.",
+            clips: [{ label: "Otaru Snow Light Vlog (23:27)", vid: "PSkyBDmCeCA", start: 1407 }],
             alts: [
-              { label: "🚠 Mt. Moiwa", title: "Illuminated Sculptures & Mt. Moiwa Night View", imgs: [IMG.moiwa], coords: [43.0225, 141.3228], text: "Watch Odori Park glow after dark, then ride the ropeway up Mt. Moiwa for one of Japan's top 3 night views." },
-              { label: "🕯️ Otaru Snow Light", title: "Otaru Snow Light Path (35m JR)", imgs: [IMG.yt_otaru, IMG.otaru], coords: [43.1992, 141.0017], text: "Opens Sat Feb 6! Quick 35-min coastal train to Otaru's candlelit snowy canal + Kitaichi oil-lamp cafe." }
+              { label: "🚠 Mt. Moiwa Night", title: "Odori Park Lights → Mt. Moiwa Ropeway Night View", imgs: [IMG.moiwa, IMG.snowfest_night], coords: [43.0225, 141.3228], text: "See Odori illuminated after sunset (~16:50), then tram 20 min to Mt. Moiwa ropeway." },
+              { label: "🕯️ Otaru Snow Light (🟡 Verify 2027)", title: "Otaru Snow Light Path (35 min JR)", imgs: [IMG.otaru], coords: [43.1992, 141.0017], text: "35 min JR coastal train to Otaru's candlelit canal (🟡 verify exact 2027 opening date; busy on LNY weekend)." }
             ]
           }
         ],
@@ -652,29 +658,26 @@ const ROUTES = [
         why: "Why Shikotsu Kohan: Kyukamura & Mizu no Uta are walkable to the night Ice Festival (zero dark driving!). Alt: Marukoma Onsen is ultra-secluded if you skip the night festival.",
         body: "Leave the city crowds behind via Hill of the Buddha, then take the flat Do-O Expressway via Chitose IC → Rt 16 into Shikotsu Kohan (avoids the winding snowy Rt 453 mountain road).",
         timeline: [
-          { time: "10:00", title: "Pick up 4WD at Sapporo Station → Drive South", imgs: [IMG.sapporo_stn], coords: [43.0703, 141.3528], text: "Grab your 4WD + ETC card; after Hill of the Buddha, hop on Do-O Expressway via Chitose IC → Rt 16 (easier than Rt 453)." },
-          { time: "10:45", fame: "Quiet Gem", fameClass: "f-gem", title: "Hill of the Buddha (Tadao Ando)", imgs: [IMG.buddha, IMG.buddha_tunnel], coords: [42.9203, 141.3636], text: "30 min south of Sapporo: walk the snow-covered concrete tunnel to a giant 13.5m stone Buddha framed by winter sky.",
+          { time: "08:30", micro: true, title: "⏰ Wake up, breakfast & check out in Sapporo", coords: [43.0687, 141.3508], text: "Walk 3–5 min to Toyota / Nippon Rent-A-Car at Sapporo Station North Exit." },
+          { time: "09:30 → 10:00", micro: true, title: "🚗 Pick up 4WD + ETC Card at Sapporo Station (allow 30 min paperwork)", coords: [43.0703, 141.3528], text: "Show passport + 1949 IDP (or JAF translation for French license); set sat-nav to Hill of the Buddha." },
+          { time: "10:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Hill of the Buddha (Tadao Ando · 25 min drive)", imgs: [IMG.buddha, IMG.buddha_tunnel], coords: [42.9203, 141.3636], text: "Walk the snow-covered concrete tunnel to a giant 13.5 m stone Buddha framed by winter sky.",
             alts: [
-              { label: "🏛️ Hill of Buddha", title: "Hill of the Buddha (Tadao Ando)", imgs: [IMG.buddha, IMG.buddha_tunnel], coords: [42.9203, 141.3636], text: "30 min south of Sapporo: walk the snow-covered concrete tunnel to a giant 13.5m stone Buddha framed by winter sky." },
-              { label: "❄️ Ashiribetsu Falls Walk", title: "Takino Park → Frozen Ashiribetsu Waterfall", imgs: [IMG.shikotsu2], coords: [42.9180, 141.3830], text: "Right next door: 2.5 km groomed forest walk to a 26m frozen waterfall (snowshoes rentable)." },
-              { label: "🛷 200m Snow Tubing", title: "200m Snow Tubing at Takino Snow World", imgs: [IMG.shikotsu2], coords: [42.9180, 141.3830], text: "Japan's longest 200m snow-tubing hill with a magic-carpet lift — zero ski skill needed, pure fun together!" }
+              { label: "🏛️ Hill of Buddha", title: "Hill of the Buddha (Tadao Ando · 25 min drive)", imgs: [IMG.buddha, IMG.buddha_tunnel], coords: [42.9203, 141.3636], text: "Walk the snow-covered concrete tunnel to a giant 13.5 m stone Buddha framed by winter sky." },
+              { label: "❄️ Ashiribetsu Falls Walk", title: "Takino Park → Frozen Ashiribetsu Waterfall", imgs: [IMG.haguro_cedars], coords: [42.9180, 141.3830], text: "Right next door: 2.5 km groomed forest snowshoe walk to a 26 m frozen waterfall." },
+              { label: "🛷 200 m Snow Tubing", title: "200 m Snow Tubing at Takino Snow World", imgs: [IMG.furano], coords: [42.9180, 141.3830], text: "200 m snow-tubing hill with magic-carpet lift — zero ski skill needed, pure fun together!" }
             ]
           },
-          { time: "13:00", fame: "Local Favorite", fameClass: "f-gem", title: "Lake Shikotsu Shoreline Walk & Salmon Lunch", imgs: [IMG.shikotsu, IMG.shikotsu2], coords: [42.7705, 141.4048], text: "Walk the flat 2 km shoreline & red Yamasen Bridge right from Shikotsu Kohan, then grab local Kokanee salmon at Kotobuki.",
+          { time: "11:45 → 13:00", micro: true, title: "🚗 Drive via Do-O Expwy (Chitose IC → Rt 16) to Shikotsu Kohan (~1h15)", coords: [42.825, 141.615], text: "Flat, plowed highway route — skips the winding mountain stretch of Rt 453." },
+          { time: "13:15", fame: "Local Favorite", fameClass: "f-gem", title: "Lake Shikotsu Shoreline Walk & Kotobuki Salmon Lunch", imgs: [IMG.shikotsu, IMG.shikotsu2], coords: [42.7705, 141.4048], text: "Walk the flat 2 km shoreline & red Yamasen Bridge, then grab local Kokanee salmon at Kotobuki.",
             alts: [
-              { label: "🥾 Shore Walk & Salmon", title: "Lake Shikotsu Shoreline Walk & Salmon Lunch", imgs: [IMG.shikotsu, IMG.shikotsu2], coords: [42.7705, 141.4048], text: "Walk the flat 2 km shoreline & red Yamasen Bridge right from Shikotsu Kohan, then grab local Kokanee salmon at Kotobuki." },
-              { label: "🛶 Winter Clear-Kayak", title: "Clear-Bottom Winter Kayaking on Lake Shikotsu", imgs: [IMG.shikotsu, IMG.marukoma], coords: [42.7705, 141.4048], text: "Lake Shikotsu never freezes — paddle a clear-bottom kayak over crystal-blue water ringed by snowy volcanoes." }
+              { label: "🥾 Shore Walk & Salmon", title: "Lake Shikotsu Shoreline Walk & Kotobuki Salmon Lunch", imgs: [IMG.shikotsu, IMG.shikotsu2], coords: [42.7705, 141.4048], text: "Walk the flat 2 km shoreline & red Yamasen Bridge, then grab local Kokanee salmon at Kotobuki." },
+              { label: "🛶 Winter Clear-Kayak", title: "Clear-Bottom Winter Kayaking on Lake Shikotsu", imgs: [IMG.shikotsu, IMG.marukoma], coords: [42.7705, 141.4048], text: "Guided clear-bottom kayak over unfrozen caldera water ringed by snowy volcanoes." }
             ],
-            clips: [
-              { label: "Kotobuki Salmon (6:44)", vid: "Ey356ksgrP8", start: 404 },
-              { label: "Lake Shikotsu Day (8:50)", vid: "PSkyBDmCeCA", start: 530 }
-            ]
+            clips: [{ label: "Kotobuki Salmon (6:44)", vid: "Ey356ksgrP8", start: 404 }, { label: "Lake Shikotsu Day (8:50)", vid: "PSkyBDmCeCA", start: 530 }]
           },
-          { time: "16:30", fame: "Quiet After 16:00", fameClass: "f-gem", title: "Lake Shikotsu Ice Festival at Dusk (Walkable!)", video: VID.shikotsu_night, imgs: [IMG.yt_shikotsu_night, IMG.marukoma], coords: [42.7710, 141.4035], text: "Walk from Kyukamura/Mizu no Uta to the glowing blue ice sculptures — zero night driving!",
-            clips: [
-              { label: "Ice Festival Night (3:03)", vid: "PSkyBDmCeCA", start: 183 },
-              { label: "Ice Festival Walk (2:15)", vid: "Ey356ksgrP8", start: 135 }
-            ]
+          { time: "15:15", micro: true, title: "🏨 Park car & check in at Kyukamura Shikotsuko (car stays parked all night!)", coords: [42.7697, 141.4044], text: "Relax before dusk — walkable 5 min to the Ice Festival so you do zero night driving." },
+          { time: "16:45", fame: "Calm After 16:30", fameClass: "f-gem", title: "Lake Shikotsu Ice Festival at Dusk (5-min walk from hotel)", video: VID.shikotsu_night, imgs: [IMG.yt_shikotsu_night, IMG.marukoma], coords: [42.7710, 141.4035], text: "Stroll glowing blue ice sculptures after day-trippers leave (🟡 verify warm-weather status); dinner & optional soak back at hotel.",
+            clips: [{ label: "Ice Festival Night (3:03)", vid: "PSkyBDmCeCA", start: 183 }]
           }
         ],
         things: [
@@ -1229,9 +1232,13 @@ const ROUTES = [
         why: "Why ⭐ Aomori by Train: 0 km snow driving, Japan's deepest snow record (566 cm at Sukayu), wilder Snow Monsters than Zao with a fraction of LNY tour buses, and only 2 hotels across 3 nights.",
         body: "Step off the Shinkansen for build-your-own sashimi (nokke-don) in Aomori, ride the gondola up Hakkōda's frost-covered snow monsters, and spend the night 10 min down the road at Sukayu's 300-year cypress bathhouse.",
         timeline: [
-          { time: "07:30", title: "Hayabusa Shinkansen Tokyo → Aomori + Nokke-don Lunch", imgs: [IMG.tokyo_stn], coords: [40.8287, 140.7347], text: "3h10 to Shin-Aomori + 6m JR to Aomori Stn (allow 20 min wait); grab a custom sashimi bowl at Aomori Gyosai Center before the ~12:00 JR bus." },
-          { time: "13:15", fame: "Quieter than Zao", fameClass: "f-gem", title: "Hakkōda Ropeway Snow Monsters (1,324 m)", imgs: [IMG.zao], coords: [40.6540, 140.8810], text: "10-min gondola into vast frost-encrusted fir trees; stay inside marked trails (−15 °C wind) — if wind shuts the ropeway, try again Sunday morning!" },
-          { time: "15:30", fame: "300-Yr Cypress Hall", fameClass: "f-gem", title: "Bus 10m → Sukayu Onsen (Sennin-buro)", imgs: [IMG.sukayu], coords: [40.6489, 140.8506], text: "Historic wooden cypress bathhouse holding Japan's all-time snow-depth record (566 cm); mixed bath with women-only morning hour & bathing wraps allowed." }
+          { time: "06:30", micro: true, title: "⏰ Wake up in Tokyo → Grab coffee & ekiben at Tokyo Station", coords: [35.6812, 139.7671], text: "Forward big suitcases via Yamato Takkyubin; board with just a 3-night backpack." },
+          { time: "07:30 → 10:45", micro: true, title: "🚆 Hayabusa Shinkansen · Tokyo Stn → Shin-Aomori (3h10 · €108 pp or €185 Pass)", coords: [40.8275, 140.6935], text: "All-reserved seat; snow-proof rail straight to northern Honshū." },
+          { time: "10:55 → 11:01", micro: true, title: "🚆 JR Ōu Line · Shin-Aomori → Aomori Station (6 min) + Nokke-don Lunch", coords: [40.8287, 140.7347], text: "5-min walk to Aomori Gyosai Center to build your own fresh sashimi rice bowl (~€12)." },
+          { time: "12:00 → 13:00", micro: true, title: "🚌 JR Bus Mizuumi-gō · Aomori Stn East Exit → Hakkōda Ropeway (1h · €8)", coords: [40.6540, 140.8810], text: "Only ~4 winter buses/day (🟡 verify 2027 timetable); sit back while a local winter driver handles the mountain snow." },
+          { time: "13:15", fame: "Quieter than Zao", fameClass: "f-gem", title: "Hakkōda Ropeway Snow Monsters (1,324 m Summit)", imgs: [IMG.zao], coords: [40.6540, 140.8810], text: "10-min gondola into vast frost-encrusted fir trees; stay inside marked trails (−15 °C wind). Plan B if wind shuts ropeway: try again Sunday morning!" },
+          { time: "15:15 → 15:25", micro: true, title: "🚌 JR Bus · Hakkōda Ropeway → Sukayu Onsen (10 min · drops at front door)", coords: [40.6489, 140.8506], text: "Zero walking in snow with bags." },
+          { time: "15:30", fame: "300-Yr Cypress Hall", fameClass: "f-gem", title: "Check in at Sukayu Onsen & Sennin-buro Bath", imgs: [IMG.sukayu], coords: [40.6489, 140.8506], text: "Japan's all-time snow-depth record (566 cm); historic cypress bathhouse (mixed bath with women-only morning hour & bathing wraps allowed; dinner ~18:00)." }
         ],
         stay: "Sat night at Sukayu Onsen (right on the JR bus stop — zero dark walking)",
         stays: [{ name: "Sukayu Onsen Ryokan", note: "300-yr wooden bathhouse · Right on JR bus route" }],
@@ -1836,7 +1843,13 @@ function renderWalkthrough() {
         const pics = cur.imgs || (cur.img ? [cur.img] : []);
         const vid = cur.video || t.video;
         const bullets = cur.text.split(/(?<!\bMt|\bSt|\bDr|\bNo)[;.]\s+/).map(x => x.replace(/\.$/, "").trim()).filter(Boolean);
-        const conn = ti > 0 ? `<div class="tl-conn" id="conn-${ti}">Calculating travel time…</div>` : "";
+        const conn = (ti > 0 && !t.micro) ? `<div class="tl-conn" id="conn-${ti}">Calculating travel time…</div>` : "";
+        if (t.micro) {
+          return `<div class="tl-micro" onclick="focusPlace('${cur.title.replace(/'/g, "\\'")}', [${cur.coords[0]}, ${cur.coords[1]}], '${t.time} · ${cur.text.replace(/'/g, "\\'")}', this)">
+            <span class="tl-time">${t.time}</span>
+            <div><strong>${cur.title}</strong><div style="font-size:12px;color:var(--muted)">${cur.text}</div></div>
+          </div>`;
+        }
         return `${conn}<div class="tl-item" onclick="focusPlace('${cur.title.replace(/'/g, "\\'")}', [${cur.coords[0]}, ${cur.coords[1]}], '${t.time} · ${cur.text.replace(/'/g, "\\'")}', this)">
           ${vid ? `<div class="tl-photos ${pics.length > 1 ? "" : "one"}"><video class="tl-thumb" src="${vid}" poster="${pics[0] || ""}" autoplay loop muted playsinline></video>${pics.length > 1 ? `<img class="tl-thumb" src="${pics[1]}" alt="${cur.title}" loading="lazy" />` : ""}</div>`
                 : (pics.length ? `<div class="tl-photos ${pics.length === 1 ? "one" : ""}">${pics.map(u => `<img class="tl-thumb" src="${u}" alt="${cur.title}" loading="lazy" />`).join("")}</div>` : "")}
@@ -1929,6 +1942,7 @@ function getRouteChain(r) {
   r.steps.forEach((s, si) => {
     if (s.timeline && s.timeline.length) {
       s.timeline.forEach((t, ti) => {
+        if (t.micro && /^[⏰✈️🚆]/.test(t.title)) return;
         const slotKey = `${r.id}-${si}-${ti}`;
         const altIdx = (t.alts && t.alts.length) ? (tlChoices[slotKey] || 0) : -1;
         const cur = altIdx >= 0 ? t.alts[altIdx] : t;
