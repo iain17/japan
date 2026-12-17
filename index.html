@@ -565,7 +565,6 @@ const ROUTES = [
     driveTotal: "272 km · ~5h winter", snowRisk: "Easy", crowds: "Packed Sat · Busy midday · Calm eves", drop: "CTS Airport", color: "#0066cc",
     flightIn: { from: [35.5494, 139.7798], to: [42.7752, 141.6923], label: "✈️ HND → CTS (1h35 · ANA/JAL/Air Do · ~€70–€115 pp)" },
     flightOut: { from: [42.7752, 141.6923], to: [33.5859, 130.4507], label: "✈️ CTS → Fukuoka FUK (~15:00 · 2h35 · ~€80–€130 pp; alt: CTS → HND 1h40)" },
-    path: [[43.0687,141.3508],[42.985,141.525],[42.825,141.615],[42.636,141.603],[42.553,141.352],[42.4631,141.2275],[42.4979,141.1489],[42.553,141.352],[42.665,141.480],[42.7697,141.3282],[42.820,141.550],[42.7752,141.6923]],
     steps: [
       {
         day: "Sat Feb 6", title: "Sapporo Snow Festival", drive: "✈️ 1h35 + 🚆 37m", busy: "Very Busy", busyClass: "b-high",
@@ -576,11 +575,11 @@ const ROUTES = [
         timeline: [
           { time: "06:15", micro: true, title: "⏰ Wake up in Tokyo → Monorail / Keikyū to Haneda (HND)", coords: [35.5494, 139.7798], text: "15–20 min from Shinagawa/Hamamatsucho; drop big bags with Yamato Takkyubin & pack light." },
           { time: "08:00 → 09:35", micro: true, title: "✈️ Fly Haneda (HND) → New Chitose Airport (CTS · 1h35)", coords: [42.7752, 141.6923], text: "ANA / JAL / Air Do (~€70–€115 pp); walk 5 min downstairs to CTS JR station." },
-          { time: "10:00 → 10:37", micro: true, title: "🚆 JR Rapid Airport → Sapporo Station (37 min · €7)", coords: [43.0687, 141.3508], text: "Drop backpacks at your hotel near Sapporo Stn (3–5 min walk; skip Susukino)." },
-          { time: "11:30", fame: "Famous (LNY Peak)", fameClass: "f-fam", title: "Odori Park Snow Festival (Daylight Walk)", imgs: [IMG.sapporo, IMG.odori], coords: [43.0606, 141.3545], text: "10-min walk south from Sapporo Stn; stroll 1.5 km of towering 15 m snow castles in crisp daylight.",
+          { time: "10:00 → 10:37", micro: true, via: true, title: "🚆 JR Rapid Airport → Sapporo Station (37 min · €7)", coords: [43.0687, 141.3508], text: "Drop backpacks at your hotel near Sapporo Stn (3–5 min walk; skip Susukino)." },
+          { time: "11:30", fame: "Famous (LNY Peak)", fameClass: "f-fam", title: "Odori Park Snow Festival (Daylight Walk)", imgs: [IMG.sapporo, IMG.snowfest_night], coords: [43.0606, 141.3545], text: "10-min walk south from Sapporo Stn; stroll 1.5 km of towering 15 m snow castles in crisp daylight.",
             clips: [{ label: "Odori Park Vlog — Mona (24:20)", vid: "Ey356ksgrP8", start: 1460 }],
             alts: [
-              { label: "❄️ Odori Snow Festival", title: "Odori Park Snow Festival (Daylight Walk)", imgs: [IMG.sapporo, IMG.odori], coords: [43.0606, 141.3545], text: "10-min walk south from Sapporo Stn; stroll 1.5 km of towering 15 m snow castles in crisp daylight." },
+              { label: "❄️ Odori Snow Festival", title: "Odori Park Snow Festival (Daylight Walk)", imgs: [IMG.sapporo, IMG.snowfest_night], coords: [43.0606, 141.3545], text: "10-min walk south from Sapporo Stn; stroll 1.5 km of towering 15 m snow castles in crisp daylight." },
               { label: "⛩️ Quiet Escape: Hokkaido Shrine", title: "Hokkaido Shrine & Maruyama Primeval Forest", imgs: [IMG.haguro_cedars], coords: [43.0540, 141.3078], text: "15 min by subway from Odori; serene snowy cedar forest walk & wooden shrine far from festival crowds." }
             ]
           },
@@ -654,18 +653,18 @@ const ROUTES = [
         places: ["Marukoma Onsen Lake Shikotsu", "Lake Shikotsu Ice Festival", "Kyukamura Shikotsuko"]
       },
       {
-        day: "Mon Feb 8", title: "Volcanic Craters, Birch Forest & Pacific Cliffs (All Daylight)", drive: "🚗 1h55 total · Daylight", busy: "Very Quiet (coast)", busyClass: "b-low",
+        day: "Mon Feb 8", title: "Volcanic Craters & Pacific Sea Cliffs (All Daylight)", drive: "🚗 1h55 total · Daylight", busy: "Very Quiet (coast)", busyClass: "b-low",
         coords: [42.4979, 141.1489], zoom: 11, img: IMG.noboribetsu,
-        transit: "🚗 4WD CAR: Lake Shikotsu → Noboribetsu (58m) → Cape Chikyū (30m) → Kojohama Coast (25m) · All daylight, arrive 15:00 before 16:45 sunset",
-        why: "Why Pacific coast: lowest snowfall in southern Hokkaidō and zero tour buses after 16:00. Alt: Karurusu Valley (15m inland) if you want deep silent mountain snow.",
-        body: "Beat the tour buses at Hell Valley, walk the snowy birch forest to Oyunuma, take in 100m Pacific sea cliffs at midday, and check in well before 16:45 sunset (Upopoy is closed Mondays → saved for Tue morning!).",
+        transit: "🚗 4WD CAR: Lake Shikotsu → Noboribetsu (58m) → Cape Chikyū (30m) → Kojohama Coast (25m) · All daylight, arrive 15:00 before 16:50 sunset",
+        why: "Why Pacific coast: lowest snowfall in southern Hokkaidō and zero tour buses after 16:00. Alt: Karurusu Valley (15 min inland) if you want deep silent mountain snow.",
+        body: "Beat LNY tour buses at Hell Valley, take in 100 m Pacific sea cliffs at midday, and check in before sunset (Upopoy is closed Mondays → saved for Tue morning!).",
         timeline: [
           { time: "07:15", micro: true, title: "⏰ Wake up at Lake Shikotsu → Breakfast & load car", coords: [42.7697, 141.4044], text: "Leave by 08:00 to beat Lunar New Year tour buses at Hell Valley." },
           { time: "08:00 → 09:05", micro: true, title: "🚗 Drive Lake Shikotsu → Noboribetsu Hell Valley (~1h05 winter · 63 km)", coords: [42.4979, 141.1489], text: "Easy downhill route toward the low-snow Pacific side." },
-          { time: "09:10", fame: "Quiet Early (<09:30)", fameClass: "f-mod", title: "Noboribetsu Hell Valley + Sengen Park Geyser", imgs: [IMG.noboribetsu, IMG.oyunuma], coords: [42.4979, 141.1489], text: "Walk the steaming Jigokudani boardwalk & Sengen geyser before buses pack it; 🟡 Oyunuma forest road/footbath is normally closed Nov–Apr — verify locally.",
+          { time: "09:10", fame: "Quiet Early (<09:30)", fameClass: "f-mod", title: "Noboribetsu Hell Valley + Sengen Park Geyser", imgs: [IMG.noboribetsu], coords: [42.4979, 141.1489], text: "Walk the steaming Jigokudani boardwalk & Sengen geyser before buses pack it; 🟡 Oyunuma road closed in winter — trail/footbath status varies, check visitor center.",
             alts: [
-              { label: "🌋 Hell Valley (<09:30)", title: "Noboribetsu Hell Valley + Sengen Park Geyser", imgs: [IMG.noboribetsu, IMG.oyunuma], coords: [42.4979, 141.1489], text: "Walk the steaming Jigokudani boardwalk & Sengen geyser before buses pack it; 🟡 Oyunuma forest road/footbath is normally closed Nov–Apr — verify locally." },
-              { label: "🏔️ Quiet Swap: Karurusu Valley", title: "Karurusu Silent Snow Valley", imgs: [IMG.karurusu], coords: [42.5222, 141.0875], text: "Skip Hell Valley completely for a hushed mountain valley 15 min further inland with zero tour buses." }
+              { label: "🌋 Hell Valley (<09:30)", title: "Noboribetsu Hell Valley + Sengen Park Geyser", imgs: [IMG.noboribetsu], coords: [42.4979, 141.1489], text: "Walk the steaming Jigokudani boardwalk & Sengen geyser before buses pack it; 🟡 Oyunuma road closed in winter — trail/footbath status varies, check visitor center." },
+              { label: "🏔️ Quiet Swap: Karurusu Valley", title: "Karurusu Silent Snow Valley", imgs: [], coords: [42.5222, 141.0875], text: "Skip Hell Valley completely for a hushed mountain valley 15 min further inland with zero tour buses." }
             ]
           },
           { time: "11:30 → 12:10", micro: true, title: "🚗 Drive Noboribetsu → Cape Chikyū (~35 min · 33 km)", coords: [42.3025, 141.0014], text: "Flat, low-snow Pacific coast road." },
@@ -694,7 +693,7 @@ const ROUTES = [
         timeline: [
           { time: "08:00", micro: true, title: "⏰ Wake up, slow breakfast & check out (drive 15 min to Upopoy)", coords: [42.4631, 141.2275], text: "Top up petrol on the way so CTS drop-off takes 5 minutes." },
           { time: "09:30", fame: "Uncrowded", fameClass: "f-gem", title: "Upopoy National Ainu Museum & Lake Poroto (Open Tue!)", imgs: [IMG.shiraoi, IMG.poroto_fire], coords: [42.5597, 141.3636], text: "Flat lakeside walk through Hokkaidō's indigenous Ainu village & modern museum." },
-          { time: "11:30 → 12:30", micro: true, title: "🚗 Drive Flat Do-O Expwy → CTS Rental Village (47 km · ~55 min winter)", coords: [42.7752, 141.6923], text: "Drop keys & take free 10-min shuttle to CTS terminal — 2h+ buffer before ~15:00 flight." },
+          { time: "11:30 → 12:30", micro: true, via: true, title: "🚗 Drive Flat Do-O Expwy → CTS Rental Village (47 km · ~55 min winter)", coords: [42.7920, 141.6780], text: "Drop keys & take free 10-min shuttle to CTS terminal — 2h+ buffer before ~15:00 flight." },
           { time: "15:00 → 17:35", micro: true, title: "✈️ Fly CTS → Fukuoka (FUK · 2h35 · ~€80–€130 pp; alt: Haneda 1h40)", coords: [33.5859, 130.4507], text: "Direct flight south skips backtracking to Tokyo." }
         ],
         stay: "No Hokkaidō hotel tonight — fly out (Tokyo, Osaka, or Fukuoka)",
@@ -717,7 +716,7 @@ const ROUTES = [
         body: "Start with Snow Festival spectacle by day & night (or swap to Hokkaido Shrine & Maruyama Forest for quiet cedar woods).",
         timeline: [
           { time: "10:30", title: "Land at CTS → JR Express to Sapporo", imgs: [IMG.cts, IMG.sapporo_stn], coords: [43.0687, 141.3508], text: "37-min warm train straight into central Sapporo." },
-          { time: "12:30", fame: "Famous", fameClass: "f-fam", title: "Odori Park Snow Festival (Day & Night)", imgs: [IMG.sapporo, IMG.odori], coords: [43.0606, 141.3545], text: "Giant snow sculptures by daylight, miso ramen break, then illuminated ice sculptures after dark." }
+          { time: "12:30", fame: "Famous", fameClass: "f-fam", title: "Odori Park Snow Festival (Day & Night)", imgs: [IMG.sapporo, IMG.snowfest_night], coords: [43.0606, 141.3545], text: "Giant snow sculptures by daylight, miso ramen break, then illuminated ice sculptures after dark." }
         ],
         stay: "Sat night in Sapporo (Nakamuraya Ryokan or Toyoko Inn)",
         stays: [
@@ -730,12 +729,12 @@ const ROUTES = [
         day: "Sun Feb 7", title: "Hill of Buddha, Snow Tubing & Jozankei Snow Candles", drive: "🚗 1h05 · Daylight", busy: "Quiet Evening", busyClass: "b-low",
         coords: [42.9665, 141.1642], zoom: 11, img: IMG.jozankei,
         transit: "🚗 4WD CAR: Pick up Sapporo Stn (10:00) → Hill of Buddha (20m) → Jozankei Gorge (35m) · ~€185–€230 for 3-day 4WD + CTS drop",
-        why: "Why sleep in Jozankei: lets you walk to Jozankei Shrine's candlelit Yukitōrō festival after dark with zero night driving. Alt: swap Jozankei for Lake Shikotsu (Option A).",
-        body: "Combine Option A's Hill of the Buddha + Takino 200m snow tubing with Option B's Jozankei Gorge & evening Shrine Snow Candles — zero dark driving!",
+        why: "Why sleep in Jozankei: lets you walk to Jozankei Shrine's candlelit Yukitōrō festival if still running (🟡 often ends ~Feb 3; else quiet gorge walk + snow soak) with zero night driving.",
+        body: "Combine Hill of the Buddha + Takino 200 m snow tubing with Jozankei Gorge & evening Shrine Snow Candles (🟡 verify 2027 dates) — zero dark driving!",
         timeline: [
-          { time: "10:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Hill of the Buddha + Takino 200m Snow Tubing", imgs: [IMG.buddha, IMG.shikotsu2], coords: [42.9203, 141.3636], text: "30m south of Sapporo: Tadao Ando's snow-draped Buddha + Japan's longest 200m snow-tubing hill right next door." },
-          { time: "14:00", fame: "Quiet Trail", fameClass: "f-gem", title: "Futami Suspension Bridge & Kappabuchi Walk", imgs: [IMG.hoheikyo], coords: [42.9635, 141.1605], text: "35m west into Jozankei Gorge: 45-min snowy riverside loop across the bright-red bridge." },
-          { time: "18:00", fame: "🟡 Check 2027 Dates", fameClass: "f-mod", title: "Jozankei Shrine Snow Candles (Yukitōrō · Walkable!)", imgs: [IMG.jozankei], coords: [42.9679, 141.1656], text: "Walk from your hotel through snow lanterns — 🟡 verify jozankei.jp (often ends ~Feb 3; if finished, enjoy a quiet evening gorge walk & snow soak)." }
+          { time: "10:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Hill of the Buddha + Takino 200 m Snow Tubing", imgs: [IMG.buddha, IMG.buddha_tunnel], coords: [42.9203, 141.3636], text: "30 min south of Sapporo: Tadao Ando's snow-draped Buddha + 200 m snow-tubing hill right next door." },
+          { time: "14:00", fame: "Quiet Trail", fameClass: "f-gem", title: "Futami Suspension Bridge & Kappabuchi Walk", imgs: [IMG.jozankei], coords: [42.9635, 141.1605], text: "35 min west into Jozankei Gorge: 45-min snowy riverside loop across the bright-red bridge." },
+          { time: "18:00", fame: "🟡 Check 2027 Dates", fameClass: "f-mod", title: "Jozankei Shrine Snow Candles (Yukitōrō · Walkable!)", imgs: [IMG.hoheikyo], coords: [42.9679, 141.1656], text: "Walk from your hotel through snow lanterns — 🟡 verify jozankei.jp (often ends ~Feb 3; if finished, enjoy a quiet evening gorge walk & snow soak)." }
         ],
         stay: "Sun night in Jozankei (walkable to Yukitōrō)",
         stays: [
@@ -745,14 +744,15 @@ const ROUTES = [
         places: ["Hill of the Buddha Sapporo", "Jozankei Shrine"]
       },
       {
-        day: "Mon Feb 8", title: "Lake Shikotsu Shore → Hell Valley → Pacific Coast", drive: "🚗 2h45 · All Daylight", busy: "Quiet", busyClass: "b-low",
+        day: "Mon Feb 8", title: "Lake Shikotsu Shore → Hell Valley → Pacific Coast", drive: "🚗 ~3h15 · Flat via Chitose", busy: "Quiet", busyClass: "b-low",
         coords: [42.4979, 141.1489], zoom: 10, img: IMG.noboribetsu,
-        transit: "🚗 4WD CAR: Jozankei → Lake Shikotsu (1h15) → Noboribetsu (58m) → Kojohama Coast (25m) · All daylight",
-        why: "Why this sweep: hits both Lake Shikotsu & Hell Valley in daylight and finishes on the low-snow Pacific coast for an easy Tuesday drive to CTS.",
-        body: "Scenic daylight sweep south: crystal-clear Lake Shikotsu for lunch, Noboribetsu Hell Valley + birch forest trail in the afternoon, and quiet Pacific coast before sunset.",
+        transit: "🚗 4WD CAR: Jozankei → Chitose IC → Lake Shikotsu (~2h flat, avoids Nakayama Pass) → Noboribetsu (58m) → Kojohama Coast (25m) · All daylight",
+        why: "Why this sweep: hits both Lake Shikotsu & Hell Valley in daylight via plowed expressway and finishes on the low-snow Pacific coast for an easy Tuesday drive to CTS.",
+        body: "Scenic daylight sweep south via Chitose IC: crystal-clear Lake Shikotsu for lunch, Noboribetsu Hell Valley in the afternoon, and quiet Pacific coast before sunset.",
         timeline: [
+          { time: "09:00 → 11:00", micro: true, via: true, title: "🚗 Drive Jozankei → Chitose IC → Lake Shikotsu (~2h flat route)", coords: [42.825, 141.615], text: "Loops around via flat Do-O Expwy to skip icy Nakayama Pass." },
           { time: "11:00", fame: "Local Favorite", fameClass: "f-gem", title: "Lake Shikotsu Shoreline Walk & Kotobuki Salmon", imgs: [IMG.shikotsu, IMG.shikotsu2], coords: [42.7705, 141.4048], text: "Flat 2 km caldera shore walk & red Yamasen Bridge + local himemasu salmon lunch." },
-          { time: "14:00", fame: "Quiet Trail", fameClass: "f-gem", title: "Noboribetsu Hell Valley + Oyunuma Birch Forest", imgs: [IMG.noboribetsu, IMG.oyunuma], coords: [42.4979, 141.1489], text: "Steaming sulfur craters + 2.2 km snowy birch trail to Oyunuma Pond & hot river." },
+          { time: "14:00", fame: "Busy Midday (LNY)", fameClass: "f-mod", title: "Noboribetsu Hell Valley + Sengen Park Geyser", imgs: [IMG.noboribetsu], coords: [42.4979, 141.1489], text: "Steaming Jigokudani sulfur craters boardwalk; 🟡 Oyunuma road closed in winter — trail/footbath status varies, check visitor center." },
           { time: "16:15", fame: "Very Quiet", fameClass: "f-gem", title: "Check in on Shiraoi / Kojohama Coast", imgs: [IMG.kojohama], coords: [42.4631, 141.2275], text: "Arrive before dark on the low-snow Pacific coast; optional ocean-view onsen soak." }
         ],
         stay: "Mon night on Shiraoi / Kojohama coast",
@@ -783,7 +783,6 @@ const ROUTES = [
     driveTotal: "~4.5h drive", snowRisk: "Moderate", crowds: "Packed Sat · Moderate Sun · Quiet Mon", drop: "CTS Airport", color: "#0d9488",
     flightIn: { from: [35.5494, 139.7798], to: [42.7752, 141.6923], label: "✈️ HND → CTS (1h35 · ~€70–€115 pp)" },
     flightOut: { from: [42.7752, 141.6923], to: [33.5859, 130.4507], label: "✈️ CTS → Fukuoka FUK (~15:00 · 2h35)" },
-    path: [[43.0687,141.3508],[42.9665,141.1642],[42.985,141.525],[42.636,141.603],[42.463,141.227],[42.470,140.865],[42.5646,140.8168],[42.470,140.865],[42.636,141.603],[42.7752,141.6923]],
     steps: [
       {
         day: "Sat Feb 6", title: "Sapporo Snow Festival", drive: "✈️ 1h35 + 🚆 37m", busy: "Very Busy", busyClass: "b-high",
@@ -793,7 +792,7 @@ const ROUTES = [
         why: "Staying right by Sapporo Station or Odori lets you walk to the festival and pick up your 4WD car effortlessly Sunday morning.",
         timeline: [
           { time: "10:30", title: "Land at CTS → JR Express to Sapporo", imgs: [IMG.cts, IMG.sapporo_stn], coords: [43.0687, 141.3508], text: "37-min warm train straight into central Sapporo." },
-          { time: "12:30", fame: "Famous", fameClass: "f-fam", title: "Odori Park Snow Festival (Day & Night)", imgs: [IMG.sapporo, IMG.odori], coords: [43.0606, 141.3545], text: "Giant snow sculptures by daylight, miso ramen break, then illuminated sculptures after dark." }
+          { time: "12:30", fame: "Famous", fameClass: "f-fam", title: "Odori Park Snow Festival (Day & Night)", imgs: [IMG.sapporo, IMG.snowfest_night], coords: [43.0606, 141.3545], text: "Giant snow sculptures by daylight, miso ramen break, then illuminated sculptures after dark." }
         ],
         stay: "Sat night in Sapporo",
         stays: [
@@ -815,7 +814,7 @@ const ROUTES = [
               { label: "Jozankei Winter Drive (15:16)", vid: "IweUbKSWnf0", start: 916 }
             ]
           },
-          { time: "13:30", title: "Hoheikyo Onsen Snow Bath + Naan Curry", imgs: [IMG.hoheikyo], coords: [42.9278, 141.1586], text: "Huge 100% free-flowing outdoor snow rotenburo + famous hot Indian curry lunch, then evening snow candles at Jozankei Shrine." }
+          { time: "13:30", title: "Hoheikyo Onsen Snow Bath + Naan Curry", imgs: [IMG.hoheikyo], coords: [42.9278, 141.1586], text: "Huge 100% free-flowing outdoor snow rotenburo + hot curry lunch; evening Yukitōrō snow candles at Jozankei Shrine (🟡 verify jozankei.jp — often ends ~Feb 3)." }
         ],
         things: [
           { name: "Futami Bridge & Kappabuchi Walk", coords: [42.9635, 141.1605], note: "30–45m easy snowy riverside loop" },
@@ -831,21 +830,18 @@ const ROUTES = [
         places: ["Jozankei Onsen", "Kappabuchi Park Jozankei", "Hoheikyo Onsen"]
       },
       {
-        day: "Mon Feb 8", title: "Lake Tōya Winter Caldera", drive: "🚗 2h · Via Expressway", busy: "Quiet", busyClass: "b-low",
+        day: "Mon Feb 8", title: "Lake Tōya Winter Caldera", drive: "🚗 ~3h30 Do-O (or 1h30 Pass)", busy: "Quiet", busyClass: "b-low",
         coords: [42.5646, 140.8168], zoom: 11, img: IMG.yt_toya,
-        transit: "🚗 4WD CAR: Jozankei → Lake Tōya via flat Do-O Expwy if snowy (~2h; skips icy Nakayama Pass)",
-        why: "Why Lake Tōya: super calm in February with short volcano/caldera walks and rooftop snow baths. Alt: take Rt 230 Nakayama Pass only in clear dry weather.",
-        body: "A full day of short, high-reward winter walks around Lake Tōya — active volcano crater, caldera panorama, and lakeside infinity bath.",
+        transit: "🚗 4WD CAR: Jozankei → Lake Tōya via flat Do-O Expwy/Noboribetsu (~200 km / ~3h30–3h45 winter; direct Rt 230 Nakayama Pass is 71 km / ~1h30 in clear dry weather only)",
+        why: "Why Lake Tōya: super calm in February with short volcano/caldera walks and rooftop snow baths; depart by 09:30 if looping via flat Do-O Expressway.",
+        body: "A full day of short, high-reward winter walks around Lake Tōya — caldera panorama, active volcano crater, and lakeside infinity bath.",
         timeline: [
-          { time: "12:00", fame: "Quiet in Winter", fameClass: "f-gem", title: "Lake Tōya & Silo Observatory Panorama", video: VID.toya, imgs: [IMG.yt_toya, IMG.showa], coords: [42.6075, 140.7850], text: "Take the flat Do-O Expressway if snowy; stop at Silo Observatory for postcard caldera views + Hokkaidō yogurt.",
-            clips: [
-              { label: "Lake Toya Winter (8:46)", vid: "IweUbKSWnf0", start: 526 }
-            ]
+          { time: "09:30 → 13:15", micro: true, via: true, title: "🚗 Drive Jozankei → Chitose IC → Noboribetsu → Lake Tōya (flat Do-O route)", coords: [42.456, 141.180], text: "Skips icy Nakayama Pass (~3h30–3h45 winter); in clear dry weather Rt 230 cuts this to ~1h30." },
+          { time: "13:45", fame: "Quiet in Winter", fameClass: "f-gem", title: "Lake Tōya & Silo Observatory Panorama", video: VID.toya, imgs: [IMG.yt_toya, IMG.showa], coords: [42.6075, 140.7850], text: "Postcard caldera viewpoint overlooking Nakajima Island + fresh Hokkaidō yogurt.",
+            clips: [{ label: "Lake Toya Winter (8:46)", vid: "IweUbKSWnf0", start: 526 }]
           },
-          { time: "13:30", title: "Usuzan Ropeway & Active Crater Walk", imgs: [IMG.usuzan, IMG.usu], coords: [42.5405, 140.8617], text: "6-min cable car up an active volcano + crisp 15-min boardwalk overlooking the steaming crater, then rooftop lake onsen.",
-            clips: [
-              { label: "Showa Shinzan & Mt. Usu (11:50)", vid: "IweUbKSWnf0", start: 710 }
-            ]
+          { time: "15:00", title: "Usuzan Ropeway & Active Crater Walk (Last Winter Car ~16:00)", imgs: [IMG.usuzan, IMG.usu], coords: [42.5405, 140.8617], text: "6-min cable car up an active volcano + crisp 15-min boardwalk overlooking the steaming crater, then rooftop lake onsen.",
+            clips: [{ label: "Showa Shinzan & Mt. Usu (11:50)", vid: "IweUbKSWnf0", start: 710 }]
           }
         ],
         things: [
@@ -863,7 +859,7 @@ const ROUTES = [
       {
         day: "Tue Feb 9", title: "Pacific Expressway → CTS Airport", drive: "🚗 1h45 + ✈️ 2h35", busy: "Quiet", busyClass: "b-low",
         coords: [42.7752, 141.6923], zoom: 11, img: IMG.cts,
-        transit: "🚗→✈️ CAR DROP + FLIGHT: Lake Tōya → Upopoy (1h15) → CTS drop by 12:45 (45m) → Direct CTS → Fukuoka (~15:00; skip Cape Chikyū if flight is before 16:00)",
+        transit: "🚗→✈️ CAR DROP + FLIGHT: Lake Tōya → Upopoy (1h15) → CTS drop by 12:30 (45m) → Direct CTS → Fukuoka (~15:00; skip Cape Chikyū unless flying 17:30+)",
         why: "Why Pacific expressway: flattest, lowest-snow route back to CTS; pick either Cape Chikyū OR Upopoy depending on your exact flight time.",
         body: "Anchored for a 15:00+ flight: stop at Upopoy (open Tuesdays!) right off the expressway, and drop your car at CTS by 12:30 with plenty of snow & shuttle buffer.",
         timeline: [
@@ -890,7 +886,6 @@ const ROUTES = [
     driveTotal: "~6h trains/waits (0m drive)", snowRisk: "None", crowds: "Packed Sat · Busy transfers · Calm eves", drop: "No car", color: "#7c3aed", dashed: true,
     flightIn: { from: [35.5494, 139.7798], to: [42.7752, 141.6923], label: "✈️ HND → CTS (1h35 · ~€70–€115 pp)" },
     flightOut: { from: [42.7752, 141.6923], to: [33.5859, 130.4507], label: "✈️ CTS → Fukuoka FUK (~15:00 · 2h35)" },
-    path: [[43.0687,141.3508],[42.828,141.652],[42.639,141.603],[42.553,141.352],[42.456,141.181],[42.828,141.652],[42.7697,141.3282],[42.7752,141.6923]],
     steps: [
       {
         day: "Sat Feb 6", title: "Sapporo Snow Festival", drive: "✈️ 1h35 + 🚆 37m", busy: "Very Busy", busyClass: "b-high",
@@ -933,7 +928,7 @@ const ROUTES = [
         why: "Why ONE Monday base (Shiraoi): avoids dragging bags across 6–7 transfers to Noboribetsu; KAI Poroto is a flat 10-min walk from Shiraoi Station.",
         body: "Catch the JR Limited Express Hokuto at Minami-Chitose straight to Shiraoi for frozen Lake Poroto, dark peat hot springs, and zero bag-juggling.",
         timeline: [
-          { time: "10:00", title: "Bus → Minami-Chitose → JR Hokuto to Shiraoi", imgs: [IMG.sapporo_stn], coords: [42.5594, 141.3596], text: "Board Limited Express Hokuto at Minami-Chitose (40 min along the snowy Pacific coast to Shiraoi)." },
+          { time: "10:00", micro: true, title: "🚌→🚆 Chūō Bus → Minami-Chitose → JR Hokuto to Shiraoi (1h30 + wait)", coords: [42.5594, 141.3596], text: "Board Limited Express Hokuto at Minami-Chitose (40 min along the snowy Pacific coast to Shiraoi)." },
           { time: "14:00", title: "Lake Poroto Winter Walk & KAI Poroto Peat Onsen", imgs: [IMG.shiraoi, IMG.poroto_bath], coords: [42.5594, 141.3596], text: "10-min walk from Shiraoi Stn: quiet lakeside stroll, fireplace lounge & iconic conical bathhouse." }
         ],
         stay: "Mon night at Hoshino Resorts KAI Poroto (10m walk from Shiraoi Stn)",
@@ -972,7 +967,7 @@ const ROUTES = [
         body: "Start with Sapporo's Snow Festival energy, ramen alleys, and neon nightscapes before heading east into Currently Hannah's 3 winter hidden gems.",
         timeline: [
           { time: "10:30", title: "Land at CTS → JR Express to Sapporo", imgs: [IMG.cts, IMG.sapporo_stn], coords: [43.0687, 141.3508], text: "37-min warm train into central Sapporo." },
-          { time: "13:00", fame: "Famous", fameClass: "f-fam", title: "Odori Park Snow Festival (Day & Night)", imgs: [IMG.sapporo, IMG.odori], coords: [43.0606, 141.3545], text: "Towering snow sculptures by day, ramen break, and illuminated sculptures after dark." }
+          { time: "13:00", fame: "Famous", fameClass: "f-fam", title: "Odori Park Snow Festival (Day & Night)", imgs: [IMG.sapporo, IMG.snowfest_night], coords: [43.0606, 141.3545], text: "Towering snow sculptures by day, ramen break, and illuminated sculptures after dark." }
         ],
         stay: "Sat night in Sapporo",
         stays: [
@@ -1007,7 +1002,7 @@ const ROUTES = [
         coords: [43.4934, 142.6140], zoom: 11, img: IMG.blue_pond,
         transit: "🚗 4WD CAR: Lake Shikaribetsu → Karikachi Pass (Rt 38 · ~2h30 winter) → Biei Blue Pond & Shirahige Falls → Asahikawa Stn (40m)",
         why: "Why sleep at Asahikawa Station Mon night: puts you 25 min from AKJ Airport (and next to JR back to Sapporo if AKJ cancels). Note: Blue Pond is frozen snow-white in Feb and busy with LNY buses at dusk.",
-        body: "Head northwest through Biei's vast white hills to Currently Hannah's 3rd Hokkaidō gem — the frozen Shirogane Blue Pond & steaming cobalt Shirahige Waterfall — plus twilight Ningle Terrace cabins in Furano.",
+        body: "Head northwest over Karikachi Pass through Biei's vast white hills to the frozen Shirogane Blue Pond & steaming cobalt Shirahige Waterfall, then sleep at Asahikawa Station for an easy airport morning.",
         timeline: [
           { time: "11:00", fame: "Well-Known (Magical Winter)", fameClass: "f-mod", title: "Shirogane Blue Pond & Shirahige Waterfall (Biei)", imgs: [IMG.blue_pond, IMG.furano], coords: [43.4934, 142.6140], text: "Steaming mineral-blue river cascading into deep snow; Blue Pond is illuminated after dusk.",
             clips: [
@@ -1101,13 +1096,13 @@ const ROUTES = [
       },
       {
         day: "Tue Feb 9", title: "Drop Car at Kōriyama Stn → Shinkansen Back to Tokyo", drive: "🚗 1h + 🚆 1h20", busy: "Quiet", busyClass: "b-low",
-        coords: [37.3982, 140.3886], trainTo: [35.6812, 139.7671], zoom: 8, img: IMG.yamadera,
+        coords: [37.3982, 140.3886], trainTo: [35.6812, 139.7671], zoom: 8, img: IMG.koriyama_stn,
         transit: "🚗→🚆 RETURN TO TOKYO: Drop 4WD Kōriyama Stn (11:30 · ~€20–€35 drop fee) → Tōhoku Shinkansen Yamabiko (12:10 → Tokyo Stn 13:30 · 1h20 · ~€52 / ¥8,500 pp)",
         why: "Why Kōriyama drop: 1h20 direct Shinkansen straight into Tokyo Station (arriving 13:30 with the whole afternoon free — or connect immediately onto the Tōkaidō Shinkansen to Kyoto in 2h15).",
         body: "Drop your 4WD right at Kōriyama Station (~¥3k–¥6k one-way fee) and ride the Tōhoku Shinkansen (Yamabiko, 1h20) straight back to Tokyo Station — zero flights, zero weather cancellations.",
         timeline: [
-          { time: "10:15", title: "Drive Ōuchi-juku / Aizu → Kōriyama Station (69 km · 1h)", imgs: [IMG.koriyama_stn], coords: [37.3982, 140.3886], text: "Drop your 4WD at Toyota/Nippon/Times right outside Kōriyama Station by 11:30." },
-          { time: "12:10", title: "Tōhoku Shinkansen (Yamabiko) → Tokyo Station (13:30)", imgs: [IMG.tokyo_stn], coords: [35.6812, 139.7671], text: "1h20 direct to Tokyo Station (~€52 / ¥8,500 pp). Stay in Tokyo or transfer straight to Kyoto (2h15 Tōkaidō Shinkansen)." }
+          { time: "10:15", title: "Drive Higashiyama → Kōriyama Station Car Drop (69 km · 1h15)", imgs: [IMG.koriyama_stn], coords: [37.3982, 140.3886], text: "Drop your 4WD at Toyota/Nippon/Times right outside Kōriyama Station by 11:30." },
+          { time: "12:10 → 13:30", micro: true, title: "🚆 Tōhoku Shinkansen (Yamabiko) Kōriyama → Tokyo Station (1h20 · ~€52 pp)", coords: [35.6812, 139.7671], text: "Direct into Tokyo Station (or connect straight onto the Tōkaidō Shinkansen to Kyoto in 2h15)." }
         ],
         stay: "Arrive Tokyo Station ~13:30 (or continue to Kyoto by 16:00)",
         stays: [],
@@ -1117,34 +1112,34 @@ const ROUTES = [
   },
   {
     id: "t2", name: "KAI Tsugaru, Nyūtō & Hiraizumi", badge: "Shinkansen + Car", badgeClass: "b-low",
-    driveTotal: "479 km · ~8.5h winter", snowRisk: "Moderate", crowds: "Very Quiet", drop: "Ichinoseki Stn", color: "#9333ea",
+    driveTotal: "~550 km · ~11h winter", snowRisk: "Moderate", crowds: "Very Quiet", drop: "Ichinoseki Stn", color: "#9333ea",
     steps: [
       {
-        day: "Sat Feb 6", title: "Tokyo → Shin-Aomori 4WD → Takayama Inari Shrine → KAI Tsugaru", drive: "🚆 3h10 + 🚗 1h55", busy: "Quiet", busyClass: "b-low",
+        day: "Sat Feb 6", title: "Tokyo → Shin-Aomori 4WD → Takayama Inari Shrine → KAI Tsugaru", drive: "🚆 3h10 + 🚗 ~2h45", busy: "Quiet", busyClass: "b-low",
         coords: [40.9373, 140.3130], trainFrom: [35.6812, 139.7671], zoom: 8, img: IMG.hirosaki,
-        transit: "🚆→🚗 TRAIN + 4WD: Hayabusa Tokyo → Shin-Aomori (3h10 · ~€105 pp, or €180 Tōhoku Pass) → pick up 4WD at Shin-Aomori Stn (11:45) · 1h55 daylight driving",
+        transit: "🚆→🚗 TRAIN + 4WD: Hayabusa Tokyo → Shin-Aomori (3h10 · ~€108 pp, or €185 Tōhoku Pass) → pick up 4WD at Shin-Aomori Stn (11:45) · ~2h45 winter driving",
         why: "Why pick up the car at Shin-Aomori on Sat: Takayama Inari Shrine is 50m west of Shin-Aomori and directly on the way south to Hirosaki & KAI Tsugaru — zero backtracking on Sunday morning! Obvious alt: skip the shrine if you want zero Day-1 driving and take the JR train to Hirosaki.",
         body: "Step off the Shinkansen at Shin-Aomori, grab your 4WD, and sweep straight through Bruno Maltor's 200+ red torii gates in snow at Takayama Inari Shrine, Hirosaki Castle, and into KAI Tsugaru before sunset.",
         timeline: [
           { time: "08:20", title: "Hayabusa Shinkansen · Tokyo → Shin-Aomori (3h10)", imgs: [IMG.tokyo_stn, IMG.hirosaki_stn], coords: [40.8275, 140.6935], text: "All-reserved (~€105 pp; €180 JR East Tōhoku 5-day Pass covers Sat + Tue). Pick up 4WD + ETC right outside Shin-Aomori Stn at 11:45." },
           { time: "12:45", fame: "Hidden Gem", fameClass: "f-gem", title: "Takayama Inari Shrine (200+ Red Torii in Snow)", imgs: [IMG.takayama_inari], coords: [40.9373, 140.3130], text: "50m west of Shin-Aomori (Bruno Maltor's map): winding tunnel of 200+ vermilion torii gates in snow with zero Fushimi Inari crowds." },
           { time: "14:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Hirosaki Castle Park (45m south)", imgs: [IMG.hirosaki], coords: [40.6075, 140.4640], text: "Snow-draped wooden castle keep, frozen moats & quiet cedar grounds." },
-          { time: "16:15", fame: "Design Ryokan", fameClass: "f-gem", title: "Check in at KAI Tsugaru (20m south · before sunset)", imgs: [IMG.kaitsugaru], coords: [40.5170, 140.5560], text: "Apple-scented cypress onsen & live evening Tsugaru-shamisen.",
+          { time: "16:15", fame: "Design Ryokan", fameClass: "f-gem", title: "Check in at KAI Tsugaru (20 min south · before sunset)", imgs: [IMG.kaitsugaru], coords: [40.5118, 140.5743], text: "Apple-scented cypress onsen & live evening Tsugaru-shamisen.",
             clips: [{ label: "Bruno Maltor: Japon Caché (Tōhoku)", vid: "V055peD0mDI", start: 0 }]
           }
         ],
         stay: "Sat night at Hoshino Resorts KAI Tsugaru (free parking)",
-        stays: [{ name: "Hoshino Resorts KAI Tsugaru", note: "20m south of Hirosaki · Apple cypress onsen" }],
+        stays: [{ name: "Hoshino Resorts KAI Tsugaru", note: "20 min south of Hirosaki · Apple cypress onsen" }],
         places: ["Takayama Inari Shrine Aomori", "Hirosaki Castle", "Hoshino Resorts KAI Tsugaru"]
       },
       {
-        day: "Sun Feb 7", title: "KAI Tsugaru → Morioka → Kakunodate → Lake Tazawa → Nyūtō", drive: "🚗 ~3h30 · Via Morioka", busy: "Very Quiet", busyClass: "b-low",
+        day: "Sun Feb 7", title: "KAI Tsugaru → Morioka → Kakunodate → Lake Tazawa → Nyūtō", drive: "🚗 ~4h30 · Via Morioka", busy: "Very Quiet", busyClass: "b-low",
         coords: [39.8058, 140.7997], zoom: 9, img: IMG.nyuto,
-        transit: "🚗 4WD CAR: Drive south via Tōhoku Expwy → Morioka IC → Rt 46 (⛔ Northern Rt 341 is CLOSED in winter!) → Kakunodate → Lake Tazawa → Nyūtō (~3h30 winter)",
-        why: "Critical winter correction: northern Rt 341 (Kazuno → Tamagawa) closes Nov–Apr — routing via Tōhoku Expwy + Morioka IC + plowed Rt 46 keeps you on open major roads. Even easier: see ⭐ Aomori by Train for 0 km driving!",
-        body: "Stay strictly on plowed Tōhoku Expressway → Morioka IC → Rt 46 (northern Rt 341 is winter-closed!) to reach Kakunodate's samurai street, cobalt Lake Tazawa, and 2m forest snow at Nyūtō before dark.",
+        transit: "🚗 4WD CAR: Depart 08:00 via Tōhoku Expwy → Morioka IC → Rt 46 (⛔ Northern Rt 341 is CLOSED in winter!) → Kakunodate (~3h30) → Lake Tazawa → Nyūtō (~4h30 total)",
+        why: "Critical winter correction: northern Rt 341 (Kazuno → Tamagawa) closes Nov–Apr — routing via Tōhoku Expwy + Morioka IC + Shizukuishi (Rt 46) keeps you on open major roads. For 0 km driving, see ⭐ Aomori by Train!",
+        body: "Depart 08:00 and stay strictly on plowed Tōhoku Expressway → Morioka IC → Rt 46 (northern Rt 341 is winter-closed!) to reach Kakunodate's samurai street, cobalt Lake Tazawa, and 2 m forest snow at Nyūtō before dark.",
         timeline: [
-          { time: "08:45", title: "Drive South via Tōhoku Expwy → Morioka IC → Rt 46", imgs: [IMG.kaitsugaru], coords: [40.5170, 140.5560], text: "5 min from KAI Tsugaru onto Ōwani-Hirosaki IC; bypass winter-closed northern Rt 341 via Morioka IC (~2h30 to Kakunodate)." },
+          { time: "08:00 → 11:30", micro: true, via: true, title: "🚗 Drive South via Tōhoku Expwy → Morioka IC → Rt 46 (Shizukuishi · 202 km / ~3h30)", coords: [39.6961, 140.9747], text: "5 min from KAI Tsugaru onto Ōwani-Hirosaki IC; bypasses winter-closed northern Rt 341 cleanly." },
           { time: "11:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Kakunodate Samurai Street & Inaniwa Udon Lunch", imgs: [IMG.kakunodate], coords: [39.6003, 140.5614], text: "Walk black-walled Edo samurai residences under snow + famous silky Akita Inaniwa udon." },
           { time: "14:00", fame: "Hidden Gem", fameClass: "f-gem", title: "Lake Tazawa & Goza-no-ishi Red Torii Shrine", imgs: [IMG.tazawa], coords: [39.7236, 140.6611], text: "25m drive: Japan's deepest unfrozen cobalt lake with a vermilion shrine gate right on the icy shore." },
           { time: "15:15", fame: "Bucket-List Onsen", fameClass: "f-gem", title: "Arrive Nyūtō Onsen Before Sunset (25m drive)", imgs: [IMG.nyuto], coords: [39.8058, 140.7997], text: "Check in before 16:45 dark; soak in milky open-air forest baths surrounded by silent beech snow." }
@@ -1193,18 +1188,18 @@ const ROUTES = [
     steps: [
       {
         day: "Sat Feb 6", title: "Hayabusa → Hakkōda Snow Monsters & Sukayu Cypress Onsen", drive: "🚆 3h10 + 🚌 1h", busy: "Low–Moderate", busyClass: "b-low",
-        coords: [40.6540, 140.8810], trainFrom: [35.6812, 139.7671], zoom: 9, img: IMG.zao,
+        coords: [40.6809, 140.8317], trainFrom: [35.6812, 139.7671], zoom: 9, img: IMG.zao,
         transit: "🚆→🚌 ALL TRANSIT: Hayabusa Tokyo → Shin-Aomori (3h10 · €108 pp or €185 JR East Tōhoku 5-day Pass) → Aomori (6m) → JR Bus Mizuumi-gō to Hakkōda/Sukayu (1h · €8 · ~4 winter runs/day)",
-        why: "Why ⭐ Aomori by Train: 0 km snow driving, Japan's deepest snow record (566 cm at Sukayu), wilder Snow Monsters than Zao with a fraction of LNY tour buses, and only 2 hotels across 3 nights.",
+        why: "Why ⭐ Aomori by Train: 0 km snow driving, Sukayu's 566 cm snow-depth record, wilder Snow Monsters than Zao with a fraction of LNY tour buses, and only 2 hotels across 3 nights.",
         body: "Step off the Shinkansen for build-your-own sashimi (nokke-don) in Aomori, ride the gondola up Hakkōda's frost-covered snow monsters, and spend the night 10 min down the road at Sukayu's 300-year cypress bathhouse.",
         timeline: [
           { time: "06:30", micro: true, title: "⏰ Wake up in Tokyo → Grab coffee & ekiben at Tokyo Station", coords: [35.6812, 139.7671], text: "Forward big suitcases via Yamato Takkyubin; board with just a 3-night backpack." },
-          { time: "07:30 → 10:45", micro: true, title: "🚆 Hayabusa Shinkansen · Tokyo Stn → Shin-Aomori (3h10 · €108 pp or €185 Pass)", coords: [40.8275, 140.6935], text: "All-reserved seat; snow-proof rail straight to northern Honshū." },
+          { time: "07:30 → 10:45", micro: true, via: true, title: "🚆 Hayabusa Shinkansen · Tokyo Stn → Shin-Aomori (3h10 · €108 pp or €185 Pass)", coords: [40.8275, 140.6935], text: "All-reserved seat; snow-proof rail straight to northern Honshū." },
           { time: "10:55 → 11:01", micro: true, title: "🚆 JR Ōu Line · Shin-Aomori → Aomori Station (6 min) + Nokke-don Lunch", coords: [40.8287, 140.7347], text: "5-min walk to Aomori Gyosai Center to build your own fresh sashimi rice bowl (~€12)." },
-          { time: "12:00 → 13:00", micro: true, title: "🚌 JR Bus Mizuumi-gō · Aomori Stn East Exit → Hakkōda Ropeway (1h · €8)", coords: [40.6540, 140.8810], text: "Only ~4 winter buses/day (🟡 verify 2027 timetable); sit back while a local winter driver handles the mountain snow." },
-          { time: "13:15", fame: "Quieter than Zao", fameClass: "f-gem", title: "Hakkōda Ropeway Snow Monsters (1,324 m Summit)", imgs: [IMG.zao], coords: [40.6540, 140.8810], text: "10-min gondola into vast frost-encrusted fir trees; stay inside marked trails (−15 °C wind). Plan B if wind shuts ropeway: try again Sunday morning!" },
+          { time: "12:00 → 13:00", micro: true, title: "🚌 JR Bus Mizuumi-gō · Aomori Stn East Exit → Hakkōda Ropeway (1h · €8)", coords: [40.6809, 140.8317], text: "Only ~4 winter buses/day (🟡 verify exact 2027 departure time — may be ~13:15); sit back while a local winter driver handles the mountain snow." },
+          { time: "13:15", fame: "Quieter than Zao", fameClass: "f-gem", title: "Hakkōda Ropeway Snow Monsters (1,324 m Summit)", imgs: [IMG.zao], coords: [40.6809, 140.8317], text: "10-min gondola into vast frost-encrusted fir trees; stay inside marked trails (−15 °C wind). Plan B if wind shuts ropeway: try again Sunday morning!" },
           { time: "15:15 → 15:25", micro: true, title: "🚌 JR Bus · Hakkōda Ropeway → Sukayu Onsen (10 min · drops at front door)", coords: [40.6489, 140.8506], text: "Zero walking in snow with bags." },
-          { time: "15:30", fame: "300-Yr Cypress Hall", fameClass: "f-gem", title: "Check in at Sukayu Onsen & Sennin-buro Bath", imgs: [IMG.sukayu], coords: [40.6489, 140.8506], text: "Japan's all-time snow-depth record (566 cm); historic cypress bathhouse (mixed bath with women-only morning hour & bathing wraps allowed; dinner ~18:00)." }
+          { time: "15:30", fame: "300-Yr Cypress Hall", fameClass: "f-gem", title: "Check in at Sukayu Onsen & Sennin-buro Bath", imgs: [IMG.sukayu], coords: [40.6489, 140.8506], text: "Japan's snow-depth record holder (566 cm); historic cypress bathhouse (mixed bath with women-only morning hour & bathing wraps allowed; dinner ~18:00)." }
         ],
         stay: "Sat night at Sukayu Onsen (right on the JR bus stop — zero dark walking)",
         stays: [{ name: "Sukayu Onsen Ryokan", note: "300-yr wooden bathhouse · Right on JR bus route" }],
@@ -1218,6 +1213,7 @@ const ROUTES = [
         body: "Start with a guided morning beech-forest snowshoe (or second ropeway shot if wind closed Saturday), then ride down to Hirosaki for snowy castle moats and golden hour along 33 quiet Zen temples.",
         timeline: [
           { time: "08:30", fame: "Guided Snow Walk", fameClass: "f-gem", title: "Sukayu Beech-Forest Snowshoe (or Ropeway Retry)", imgs: [IMG.sukayu], coords: [40.6489, 140.8506], text: "2-hour guided snowshoe walk (~€45–€60 pp) through deep powdery beech & fir woods right from the inn." },
+          { time: "11:30 → 13:45", micro: true, title: "🚌→🚆 JR Bus Sukayu → Aomori (70 min) → JR Ōu Line → Hirosaki Stn (45 min)", coords: [40.5990, 140.4855], text: "Check into Dormy Inn Hirosaki (2 nights same room)." },
           { time: "14:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Hirosaki Castle Park & Zenrin-gai (33 Zen Temples)", imgs: [IMG.hirosaki], coords: [40.6075, 140.4640], text: "Snow-draped wooden castle keep followed by a hushed golden-hour walk down cedar-lined Zenrin-gai & Chōshō-ji." }
         ],
         stay: "Sun night in Hirosaki (2 nights same room; or KAI Tsugaru 12m south)",
@@ -1234,8 +1230,10 @@ const ROUTES = [
         why: "Why Monday for the Stove Train: weekend runs pack with domestic day-trippers; riding on Monday gets you a relaxed seat beside the coal stove while the attendant grills dried squid & pours local sake.",
         body: "Ride Japan's beloved winter coal-stove train across the snowy Tsugaru plain, visit writer Dazai Osamu's mansion + live shamisen in Kanagi, and optionally join a guided Jifubuki snow-wrap walk.",
         timeline: [
-          { time: "09:30", fame: "Bucket-List Rail", fameClass: "f-gem", title: "Tsugaru Railway Coal-Stove Train (Goshogawara → Kanagi)", imgs: [IMG.hirosaki_stn], coords: [40.8095, 140.4480], text: "Cast-iron coal stoves heat vintage carriages while attendants grill dried squid and sell warm sake; Plan B if Gono Line delays: Kōnan Bus Hirosaki↔Goshogawara (1h)." },
-          { time: "12:30", fame: "Local Culture", fameClass: "f-gem", title: "Kanagi: Shayōkan Mansion, Shamisen & Jifubuki Walk", imgs: [IMG.saishoin], coords: [40.8965, 140.4570], text: "Hear live Tsugaru-shamisen, tour Shayōkan mansion, and optionally try a traditional straw-coat Jifubuki snow walk (reserve ahead)." }
+          { time: "09:30 → 10:30", micro: true, title: "🚆 JR Ōu + Gono Line · Hirosaki → Goshogawara (~50 min + wait)", coords: [40.8095, 140.4480], text: "Wait in heated station room if needed; Plan B if Gono Line delays: Kōnan Bus Hirosaki↔Goshogawara (1h)." },
+          { time: "11:50", fame: "Bucket-List Rail", fameClass: "f-gem", title: "Tsugaru Railway Coal-Stove Train (Goshogawara → Kanagi · 25 min)", imgs: [IMG.hirosaki_stn], coords: [40.8095, 140.4480], text: "Cast-iron coal stoves heat vintage carriages while attendants grill dried squid & pour warm sake (🟡 verify weekday departure time)." },
+          { time: "12:30", fame: "Local Culture", fameClass: "f-gem", title: "Kanagi: Shayōkan Mansion, Shamisen & Jifubuki Walk", imgs: [IMG.saishoin], coords: [40.8965, 140.4570], text: "Hear live Tsugaru-shamisen, tour Shayōkan mansion, and optionally try a traditional straw-coat Jifubuki snow walk (reserve ahead)." },
+          { time: "15:15 → 17:00", micro: true, title: "🚆 Return Kanagi → Goshogawara → Hirosaki Hotel (~1h30 incl. wait)", coords: [40.6012, 140.4716], text: "Back to your same Hirosaki room before dinner — zero repacking!" }
         ],
         stay: "Mon night in Hirosaki (same hotel — zero repacking!)",
         stays: [
@@ -1285,7 +1283,9 @@ const ROUTES = [
         why: "Why sleep at a Zenkō-ji temple lodge: puts you right outside the main hall for Monday's free 06:30 O-asaji dawn rosary blessing.",
         body: "Greet Togakushi's giant triple cedar in morning silence, return to Nagano for Zenkō-ji's pitch-black underground corridor, take a sweet side-trip to Hokusai's Obuse village, and sleep in a Zenkō-ji shukubō.",
         timeline: [
-          { time: "10:30", fame: "Historic Temple", fameClass: "f-mod", title: "Zenkō-ji Temple & Okaidan-meguri Pitch-Black Corridor", imgs: [IMG.zenkoji], coords: [36.6617, 138.1877], text: "Feel along the pitch-black tunnel beneath the main altar for the 'key to paradise' + optional Nagano Tōmyō lantern festival in the evening (🟡 verify 2027 dates)." }
+          { time: "09:30 → 10:30", micro: true, title: "🚌 Alpico Bus #70 · Togakushi → Nagano Station (1h)", coords: [36.6431, 138.1886], text: "Drop bags at your Zenkō-ji temple lodging (10 min by local bus or taxi from Nagano Stn)." },
+          { time: "11:00", fame: "Historic Temple", fameClass: "f-mod", title: "Zenkō-ji Temple & Okaidan-meguri Pitch-Black Corridor", imgs: [IMG.zenkoji], coords: [36.6617, 138.1877], text: "Feel along the pitch-black tunnel beneath the main altar for the 'key to paradise' + optional Nagano Tōmyō lantern festival in the evening (🟡 verify 2027 dates)." },
+          { time: "14:00", fame: "Art & Chestnuts", fameClass: "f-gem", title: "Obuse: Hokusai-kan & Chestnut Lanes (Nagaden 25 min)", imgs: [IMG.shibu], coords: [36.6941, 138.3172], text: "25 min local rail to Obuse for Hokusai's phoenix ceiling at Ganshō-in & fresh chestnut sweets; train back to Nagano by 17:00." }
         ],
         stay: "Sun night in a Zenkō-ji Shukubō (e.g. Yakuō-in · right beside temple)",
         stays: [{ name: "Zenko-ji Temple Lodging (Yakuo-in)", note: "Walkable to 06:30 dawn O-asaji rosary blessing" }],
@@ -1299,7 +1299,9 @@ const ROUTES = [
         body: "Start with Zenkō-ji's moving dawn rosary blessing, eat hot-pot inside your own lantern-lit snow igloo in Iiyama (plus snow rafting & sledding!), then finish with Shibu Onsen's 9-bath crawl.",
         timeline: [
           { time: "06:30", fame: "Local Ritual", fameClass: "f-gem", title: "Zenkō-ji O-asaji Dawn Service & Rosary Blessing", imgs: [IMG.zenkoji], coords: [36.6617, 138.1877], text: "Free morning service where the head priest touches kneeling visitors' heads with prayer beads (time tracks sunrise)." },
+          { time: "08:40 → 09:30", micro: true, title: "🚆→🚕 Hakutaka Nagano → Iiyama (11m) → Taxi 15m (€20) to Kamakura Village", coords: [36.9125, 138.3740], text: "Leave big bags in Iiyama Stn lockers." },
           { time: "10:30", fame: "Snow-Hut Hot-Pot", fameClass: "f-gem", title: "Iiyama Kamakura Snow-Hut Lunch + Snow Rafting", imgs: [IMG.zao], coords: [36.9125, 138.3740], text: "Snowmobile-towed snow rafting & sledding (~€8), then steaming noroshi-nabe hot-pot inside your own snow hut (~€28 pp; book 3–4 wks ahead, verify 2027 dates)." },
+          { time: "13:30 → 16:00", micro: true, title: "🚕→🚆 Taxi → Iiyama → Nagano → Nagaden Express (45m) → Yudanaka / Shibu", coords: [36.7330, 138.4310], text: "Allow up to 50 min wait for hourly Hakutaka back to Nagano, then 45 min Nagaden express." },
           { time: "17:00", fame: "Lantern Cobblestones", fameClass: "f-gem", title: "Shibu Onsen 9-Bath Crawl (Guests-Only Master Key)", imgs: [IMG.shibu], coords: [36.7330, 138.4310], text: "Borrow wooden geta/snow boots from your ryokan and stroll between 9 tiny neighborhood hot-spring baths." }
         ],
         stay: "Mon night in Shibu Onsen (includes 9-bath master key)",
@@ -1335,20 +1337,23 @@ const ROUTES = [
         why: "Why East Hokkaidō over Sapporo: sunniest, lowest-snowflight-risk Pacific side of Hokkaidō, zero Snow Festival crowds, and an unforgettable guided winter river canoe (zero skill required!).",
         body: "Skip Sapporo's LNY crowds for Hokkaidō's sunny wild east: paddle a dry-overalls guided canoe down the unfrozen Kushiro River through frosted birches & steam fog, then catch sunset at Hosooka Observatory.",
         timeline: [
-          { time: "13:00", fame: "Bucket-List Nature", fameClass: "f-gem", title: "Guided Winter Canoe: Kushiro River (Tōro → Hosooka)", imgs: [IMG.kushiro], coords: [43.1330, 144.5050], text: "2.5-hour guided drift down unfrozen marsh water past deer, eagles & frosted birches (~€60 pp, dry suits provided); sunset at Hosooka (~16:35), then JR back to Kushiro." }
+          { time: "07:40 → 09:25", micro: true, title: "✈️ Fly Haneda (HND) → Kushiro (KUH · 1h40) → Bus 45m → JR Senmō 30m to Tōro", coords: [43.0410, 144.1930], text: "Drop bags at Kushiro Stn lockers before boarding the 30-min JR Senmō local to Tōro." },
+          { time: "13:00", fame: "Bucket-List Nature", fameClass: "f-gem", title: "Guided Winter Canoe: Kushiro River (Tōro → Hosooka)", imgs: [IMG.kushiro], coords: [43.1330, 144.5050], text: "2.5-hour guided drift down unfrozen marsh water past deer, eagles & frosted birches (~€60 pp, dry suits provided); sunset at Hosooka (~16:35)." },
+          { time: "17:00 → 17:30", micro: true, title: "🚆 JR Senmō Line · Hosooka → Kushiro Stn (25 min) → Walk to La Vista", coords: [42.9845, 144.3832], text: "Check in right along the Kushiro River." }
         ],
         stay: "Sat night in Kushiro (walking distance to station & riverfront)",
         stays: [{ name: "La Vista Kushirogawa", note: "Riverfront hotel near Kushiro Stn · Top-floor bath" }],
         places: ["Kushiro Marshland", "Hosooka Observatory"]
       },
       {
-        day: "Sun Feb 7", title: "Red-Crowned Cranes → Lake Akan Snowshoe & Ainu Kotan", drive: "🚌 Akan Bus", busy: "Low–Moderate", busyClass: "b-low",
+        day: "Sun Feb 7", title: "Red-Crowned Cranes (Line 30 Direct!) → Lake Akan Snowshoe & Ainu Kotan", drive: "🚌 Akan Bus Line 30", busy: "Low–Moderate", busyClass: "b-low",
         coords: [43.4342, 144.0956], zoom: 10, img: IMG.akan,
-        transit: "🚌 BUSES: Kushiro Stn → Tsurui-Itō Crane Sanctuary → Akan Bus to Lake Akan Onsen (~€30 pp total; verify winter connections)",
-        why: "Why Lake Akan × 2 nights (same room): puts you right on the frozen caldera lake for dawn frost flowers, snowshoeing past mud volcanoes, and Ainu woodcarving/dance.",
-        body: "Watch wild red-crowned cranes perform winter courtship dances in the snow, ride up to frozen Lake Akan, snowshoe past steaming Bokke mud volcanoes, and spend the evening in Ainu Kotan village.",
+        transit: "🚌 DIRECT BUS: Akan Bus Line 30 from Kushiro Stn → Tancho-no-Sato (GRUS Crane Center) → re-board Line 30 straight to Akanko BC (~€30 pp total; note: Airport Liner skips cranes)",
+        why: "Why GRUS Crane Center (Tancho-no-Sato) instead of Tsurui: sits DIRECTLY on Akan Bus Line 30 so you never backtrack 1h to Kushiro — and Lake Akan × 2 nights means zero repacking.",
+        body: "Watch wild red-crowned cranes at Akan International Crane Center 'GRUS' right along Line 30, continue straight up to frozen Lake Akan, snowshoe past steaming Bokke mud volcanoes, and spend the evening in Ainu Kotan.",
         timeline: [
-          { time: "09:30", fame: "Wildlife Wonder", fameClass: "f-gem", title: "Tsurui-Itō Red-Crowned Crane Sanctuary", imgs: [IMG.kushiro], coords: [43.2260, 144.3310], text: "Wild tancho cranes dancing in snowy fields — keep respectful distance & zero drones." },
+          { time: "09:30", fame: "Wildlife Wonder", fameClass: "f-gem", title: "Akan International Crane Center 'GRUS' (Line 30 Direct)", imgs: [IMG.kushiro], coords: [43.1434, 144.1491], text: "Wild tancho cranes dancing in snowy fields right on Akan Bus Line 30 — keep respectful distance & zero drones." },
+          { time: "12:30 → 13:45", micro: true, title: "🚌 Re-board Akan Bus Line 30 · Tancho-no-Sato → Akanko Onsen (~1h15)", coords: [43.4342, 144.0956], text: "Drops straight in Lake Akan Onsen town; check in for 2 nights." },
           { time: "14:30", fame: "Volcanic Snowshoe", fameClass: "f-gem", title: "Lake Akan Bokke Trail Snowshoe & Ainu Kotan", imgs: [IMG.akan], coords: [43.4342, 144.0956], text: "Rent snowshoes (~€6) for steaming mud pots beside the frozen lake, then evening Ainu Kotan village & Lost Kamuy theatre (€14)." }
         ],
         stay: "Sun night at Lake Akan Onsen (2 nights same room)",
@@ -1371,7 +1376,7 @@ const ROUTES = [
       },
       {
         day: "Tue Feb 9", title: "Akan Airport Liner → Kushiro Airport → Haneda", drive: "🚌 1h15 + ✈️ 1h45", busy: "Quiet", busyClass: "b-low",
-        coords: [43.0410, 144.1930], zoom: 10, img: IMG.cts,
+        coords: [43.0410, 144.1930], zoom: 10, img: IMG.kushiro,
         transit: "🚌→✈️ BUS + FLIGHT: Reserve Akan Airport Liner (1h15 · €14 pp) → Kushiro KUH (13:00+ flight to Haneda · ~€90–€150 pp; Plan B if KUH cancels: JR Ōzora 4h → CTS)",
         why: "Why Kushiro Airport: sunny Pacific side has far fewer snow closures than CTS — and JR Ōzora gives a reliable rail backup to Minami-Chitose.",
         body: "Board the direct Akan Airport Liner straight to Kushiro Airport and fly back to Haneda relaxed.",
@@ -1417,7 +1422,7 @@ const PLACE_COORDS = {
   "Notoya Ryokan (Ginzan Onsen)": [38.5703, 140.5305],
   "Higashiyama Onsen Aizu": [37.4750, 139.9610],
   "Mukaitaki Ryokan (Higashiyama)": [37.4750, 139.9610],
-  "Hoshino Resorts KAI Tsugaru": [40.5170, 140.5560],
+  "Hoshino Resorts KAI Tsugaru": [40.5118, 140.5743],
   "Tsurunoyu Onsen Nyuto": [39.7985, 140.7852],
   "Kyukamura Nyuto Onsenkyo": [39.8058, 140.7997],
   "Musashibo Hiraizumi": [38.9942, 141.1060],
@@ -1548,7 +1553,7 @@ let stepMarkers = [];
 
 function focusPlace(name, coords, note, el, zoomLevel = 10) {
   focusLayer.clearLayers();
-  document.querySelectorAll(".stay-opt.selected, .onsen-card.selected").forEach(x => x.classList.remove("selected"));
+  document.querySelectorAll(".stay-opt.selected, .tl-item.selected, .tl-micro.selected").forEach(x => x.classList.remove("selected"));
   if (el) el.classList.add("selected");
   const icon = L.divIcon({ className: "", html: `<div class="focus-ring"></div>`, iconSize: [34, 34], iconAnchor: [17, 17] });
   L.marker(coords, { icon, zIndexOffset: 1000 })
@@ -1691,8 +1696,16 @@ function formatTransitChips(text, r) {
     actionUrl = `https://www.google.com/travel/flights?q=${q}`;
     actionLabel = "✈️ Check Flights ↗";
   } else if (text.includes("🚆")) {
-    actionUrl = "https://www.jreast.co.jp/multi/en/pass/eastpass_t.html";
-    actionLabel = "🚆 JR East Pass / Trains ↗";
+    if (r.flightIn) {
+      actionUrl = "https://www.jrhokkaido.co.jp/global/english/";
+      actionLabel = "🚆 JR Hokkaido Trains ↗";
+    } else if (r.id === "t4") {
+      actionUrl = "https://www.jreast.co.jp/multi/en/pass/eastpass_n.html";
+      actionLabel = "🚆 JR East Nagano Pass ↗";
+    } else {
+      actionUrl = "https://www.jreast.co.jp/multi/en/pass/eastpass_t.html";
+      actionLabel = "🚆 JR East Tōhoku Pass ↗";
+    }
   } else if (text.includes("🚗")) {
     actionUrl = "https://rent.toyota.co.jp/global_eng/";
     actionLabel = "🚗 Check 4WD Cars ↗";
@@ -1746,8 +1759,8 @@ function renderWalkthrough() {
   if (r.id === "a" && activeStepIdx === 2) pushSlide(IMG.chikyu_lh, "Cape Chikyū · Pacific Cliff Lighthouse");
 
   heroIdx = 0;
-  const checkIn = `2027-02-0${6 + activeStepIdx}`;
-  const checkOut = `2027-02-0${7 + activeStepIdx}`;
+  const checkIn = `2027-02-${String(6 + activeStepIdx).padStart(2, "0")}`;
+  const checkOut = `2027-02-${String(7 + activeStepIdx).padStart(2, "0")}`;
 
   document.getElementById("walkthrough").innerHTML = `
     <div class="hero">
@@ -1788,7 +1801,7 @@ function renderWalkthrough() {
         const cur = altIdx >= 0 ? t.alts[altIdx] : t;
         const pics = cur.imgs || (cur.img ? [cur.img] : []);
         const vid = cur.video || t.video;
-        const bullets = cur.text.split(/(?<!\bMt|\bSt|\bDr|\bNo)[;.]\s+/).map(x => x.replace(/\.$/, "").trim()).filter(Boolean);
+        const bullets = cur.text.replace(/\b(Mt|St|Dr|No|e\.g|i\.e)\./gi, "$1§").split(/[;.]\s+/).map(x => x.replace(/§/g, ".").replace(/\.$/, "").trim()).filter(Boolean);
         const conn = (ti > 0 && !t.micro) ? `<div class="tl-conn" id="conn-${ti}">Calculating travel time…</div>` : "";
         if (t.micro) {
           return `<div class="tl-micro" onclick="focusPlace('${cur.title.replace(/'/g, "\\'")}', [${cur.coords[0]}, ${cur.coords[1]}], '${t.time} · ${cur.text.replace(/'/g, "\\'")}', this)">
@@ -1888,7 +1901,7 @@ function getRouteChain(r) {
   r.steps.forEach((s, si) => {
     if (s.timeline && s.timeline.length) {
       s.timeline.forEach((t, ti) => {
-        if (t.micro && /^[⏰✈️🚆]/.test(t.title)) return;
+        if (t.micro && !t.via) return;
         const slotKey = `${r.id}-${si}-${ti}`;
         const altIdx = (t.alts && t.alts.length) ? (tlChoices[slotKey] || 0) : -1;
         const cur = altIdx >= 0 ? t.alts[altIdx] : t;
@@ -1934,7 +1947,9 @@ async function renderMap(flyToStep = true) {
   });
 
   const chain = getRouteChain(r);
-  const gmapsStops = chain.slice(0, 10).map(p => `${p.coords[0]},${p.coords[1]}`);
+  const i0 = Math.max(chain.findIndex(p => p.dayIdx === activeStepIdx), 0);
+  const gmapsStops = chain.filter((p, i) => i === i0 - 1 || p.dayIdx === activeStepIdx)
+    .slice(0, 10).map(p => `${p.coords[0]},${p.coords[1]}`);
   document.getElementById("gmaps-link").href = "https://www.google.com/maps/dir/" + gmapsStops.join("/");
 
   if (flyToStep === "day") {
@@ -2026,6 +2041,10 @@ async function renderMap(flyToStep = true) {
       dashArray: r.dashed ? "8 6" : null
     }).bindTooltip(`${fromPt.label} → ${toPt.label}<br><strong>${timeLabel}</strong>`, { sticky: true })
       .addTo(routeLayer);
+  });
+
+  document.querySelectorAll(".tl-conn").forEach(el => {
+    if (el.textContent.startsWith("Calculating")) el.textContent = "🚶 Same area · short walk";
   });
 
   const sumEl = document.getElementById("leg-summary");
@@ -2129,6 +2148,14 @@ function onSearch(q) {
 
 function jumpToHit(routeId, stepIdx, label, coords, slotKey, altIdx) {
   document.getElementById("search-results").classList.remove("open");
+  if (carFreeOnly) {
+    const target = ROUTES.find(r => r.id === routeId);
+    if (target && !target.carFree && !target.dashed) {
+      carFreeOnly = false;
+      const btn = document.getElementById("carfree-btn");
+      if (btn) btn.classList.remove("on");
+    }
+  }
   activeRouteId = routeId;
   activeStepIdx = stepIdx;
   if (slotKey && altIdx >= 0) {
