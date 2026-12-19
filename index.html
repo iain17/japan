@@ -1201,8 +1201,11 @@ const ROUTES = [
           { time: "13:00", fame: "UNESCO Quiet Gem", fameClass: "f-gem", title: "Chūson-ji Cedar Avenue & Golden Hall (Konjikidō)", imgs: [IMG.chusonji], coords: [39.0014, 141.1003], text: "Walk up snow-dusted ancient cedars to the 12th-century gold-leaf temple hall — serene and uncrowded in Feb." },
           { time: "15:00", fame: "Quiet Gem", fameClass: "f-gem", title: "Mōtsū-ji Snow Garden & Check-in (5m drive)", imgs: [IMG.motsuji], coords: [38.9889, 141.1078], text: "UNESCO Pure Land temple garden blanketed in snow; check in 5 min away before sunset." }
         ],
-        stay: "Mon night in Hiraizumi (Musashibo) or Ichinoseki Station",
-        stays: [{ name: "Musashibo Hiraizumi", note: "Quiet ryokan 5m from Chūson-ji" }],
+        stay: "Mon night at Ichinoseki Onsen Yamazakura Momonoyu (10m from Hiraizumi; alt: Musashibo)",
+        stays: [
+          { name: "Ichinoseki Onsen Yamazakura Momonoyu", note: "Google Maps · Onsen ryokan 10m from Hiraizumi & Ichinoseki Stn", mapsUrl: "https://maps.app.goo.gl/13K8kiq4a5o9crmb8", picked: true },
+          { name: "Musashibo Hiraizumi", note: "Quiet ryokan 5m from Chūson-ji" }
+        ],
         places: ["Chuson-ji Temple Hiraizumi", "Motsu-ji Temple Hiraizumi"]
       },
       {
@@ -1440,6 +1443,7 @@ const PLACE_COORDS = {
   "47 House (Shiraoi Onsen Villa & BBQ)": [42.4777, 141.2346],
   "Historical Ryokan Senyukan (Ōwani)": [40.5213, 140.5758],
   "Saiei Ryokan (Hirosaki Castle)": [40.6046, 140.4702],
+  "Ichinoseki Onsen Yamazakura Momonoyu": [38.9504, 141.1071],
   "Nakamuraya Ryokan": [43.0642, 141.3478],
   "SappoLodge": [43.0567, 141.3608],
   "JR Tower Hotel Nikko": [43.0681, 141.3522],
@@ -1492,6 +1496,7 @@ const HOTEL_INFO = {
   "47 House (Shiraoi Onsen Villa & BBQ)": { price: "Private onsen + BBQ", avail: "Open on Booking", cls: "b-low" },
   "Historical Ryokan Senyukan (Ōwani)": { price: "Check Booking (3 ppl)", avail: "Open on Booking", cls: "b-low" },
   "Saiei Ryokan (Hirosaki Castle)": { price: "Check Maps / direct", avail: "Next to Castle", cls: "b-med" },
+  "Ichinoseki Onsen Yamazakura Momonoyu": { price: "Check Maps / Booking", avail: "10m to Hiraizumi", cls: "b-low" },
   "Nakamuraya Ryokan": { price: "~€160–€240/nt", avail: "Book by Oct (LNY+Fest)", cls: "b-high" },
   "SappoLodge": { price: "~€80–€140/nt", avail: "Book by Oct (LNY+Fest)", cls: "b-high" },
   "JR Tower Hotel Nikko": { price: "~€260–€420/nt", avail: "Book by Oct (LNY+Fest)", cls: "b-high" },
