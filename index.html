@@ -1169,17 +1169,17 @@ const ROUTES = [
   {
     id: "t2", name: "Hirosaki, Nyūtō & Hiraizumi", badge: "Shinkansen + Car", badgeClass: "b-low",
     pickLabel: "💜 Cammie Pick", pickTone: "cammie",
-    estTotal: "~€1,500–€1,810", estBreakdown: "~€500–€605 pp · €630 rail (€555 Pass) + €164 4WD (+~€45 fuel/tolls) + 3 nts",
+    estTotal: "~€1,500–€1,810", estBreakdown: "~€500–€605 pp · €630 Shinkansen + €164 4WD (+~€45 fuel/tolls) + 3 nts",
     driveTotal: "~640 km · ~12.5h winter", snowRisk: "Moderate", crowds: "Very Quiet", drop: "Sendai Stn", color: "#9333ea",
     steps: [
       {
         day: "Sat Feb 6", title: "Tokyo → Shin-Aomori 4WD → Takayama Inari Shrine → Hirosaki Castle", drive: "🚆 3h10 + 🚗 ~2h30", busy: "Quiet", busyClass: "b-low",
         coords: [40.9373, 140.3130], trainFrom: [35.6812, 139.7671], zoom: 8, img: IMG.hirosaki,
-        transit: "🚆→🚗 TRAIN + 4WD: Hayabusa Tokyo → Shin-Aomori (3h10 · €124 pp, or €185 Tōhoku Pass) → pick up 4WD at Shin-Aomori Stn (€164 total rental, Sendai drop)",
+        transit: "🚆→🚗 TRAIN + 4WD: Hayabusa Tokyo → Shin-Aomori (3h10 · €124 pp) → pick up 4WD at Shin-Aomori Stn (€164 total rental, Sendai drop)",
         why: "Why pick up the car at Shin-Aomori on Sat: Takayama Inari Shrine is 50m west of Shin-Aomori and directly on the way south to Hirosaki Castle & Saiei Ryokan — zero backtracking on Sunday morning!",
         body: "Step off the Shinkansen at Shin-Aomori, grab your 4WD, and sweep straight through Bruno Maltor's 200+ red torii gates in snow at Takayama Inari Shrine, Hirosaki Castle, and into Saiei Ryokan right beside the castle before sunset.",
         timeline: [
-          { time: "08:20", title: "Hayabusa Shinkansen · Tokyo → Shin-Aomori (3h10)", imgs: [IMG.tokyo_stn, IMG.hirosaki_stn], coords: [40.8275, 140.6935], text: "All-reserved (€124 pp; €185 JR East Tōhoku 5-day Pass covers both Sat + Tue and saves €25 pp). Pick up 4WD + ETC right outside Shin-Aomori Stn (€164 total rental)." },
+          { time: "08:20", title: "Hayabusa Shinkansen · Tokyo → Shin-Aomori (3h10)", imgs: [IMG.tokyo_stn, IMG.hirosaki_stn], coords: [40.8275, 140.6935], text: "All-reserved (€124 pp). Pick up 4WD + ETC right outside Shin-Aomori Stn (€164 total rental)." },
           { time: "12:45", fame: "Hidden Gem", fameClass: "f-gem", title: "Takayama Inari Shrine (200+ Red Torii in Snow)", imgs: [IMG.takayama_inari], coords: [40.9373, 140.3130], text: "50m west of Shin-Aomori (Bruno Maltor's map): winding tunnel of 200+ vermilion torii gates in snow with zero Fushimi Inari crowds." },
           { time: "14:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Hirosaki Castle Park (45m south)", imgs: [IMG.hirosaki], coords: [40.6075, 140.4640], text: "Snow-draped wooden castle keep, frozen moats & quiet cedar grounds." },
           { time: "16:15", fame: "Historic Ryokan", fameClass: "f-gem", title: "Check in at Saiei Ryokan (right next to Hirosaki Castle)", imgs: [IMG.hirosaki], coords: [40.6046, 140.4702], text: "Traditional Japanese inn steps from Hirosaki Castle — park once for the evening before sunset.",
@@ -1237,7 +1237,7 @@ const ROUTES = [
         body: "Optional heated-kotatsu wooden boat through 100 m snow cliffs at Geibikei Gorge, drive south down the plowed Tōhoku Expressway to drop your 4WD at Sendai Station, and ride the fast Hayabusa straight back to Tokyo.",
         timeline: [
           { time: "09:30", fame: "Hidden Gem", fameClass: "f-gem", title: "Geibikei Gorge Winter Kotatsu Boat (25m drive)", imgs: [IMG.geibikei], coords: [38.9850, 141.2580], text: "90-min hand-poled wooden boat with heated kotatsu blankets gliding between 100 m snow-covered limestone cliffs." },
-          { time: "13:30", title: "Drop 4WD at Sendai Stn → Hayabusa Shinkansen (1h35 · €86 pp)", imgs: [IMG.ichinoseki_stn, IMG.tokyo_stn], coords: [38.2601, 140.8824], text: "Drop car right outside Sendai Stn (€164 total rental); fast 1h35 Hayabusa to Tokyo (€86 pp, or covered by €185 Tōhoku Pass) → Tōkaidō Shinkansen south." }
+          { time: "13:30", title: "Drop 4WD at Sendai Stn → Hayabusa Shinkansen (1h35 · €86 pp)", imgs: [IMG.ichinoseki_stn, IMG.tokyo_stn], coords: [38.2601, 140.8824], text: "Drop car right outside Sendai Stn (€164 total rental); fast 1h35 Hayabusa to Tokyo (€86 pp) → Tōkaidō Shinkansen south." }
         ],
         stay: "Shinkansen straight south to Kyoto / Hiroshima / Tokyo",
         stays: [],
@@ -1247,19 +1247,19 @@ const ROUTES = [
   },
   {
     id: "t3", name: "⭐ Aomori by Train: Stove Train & Snow Monsters", badge: "0 km Drive · Top Pick", badgeClass: "b-rec", carFree: true,
-    estTotal: "~€1,065–€1,285", estBreakdown: "~€355–€430 pp · Tōhoku Pass + 3 nts (no car)",
+    estTotal: "~€1,330–€1,550", estBreakdown: "~€445–€515 pp · €850 rail/bus + 3 nts (no car)",
     driveTotal: "0 km drive · ~9h rail/bus", snowRisk: "None (Rail/Bus)", crowds: "Low–Mod (Dodges LNY)", drop: "No car", color: "#0066cc", dashed: true,
     steps: [
       {
         day: "Sat Feb 6", title: "Hayabusa → Hakkōda Snow Monsters & Sukayu Cypress Onsen", drive: "🚆 3h10 + 🚌 1h", busy: "Low–Moderate", busyClass: "b-low",
         coords: [40.6809, 140.8317], trainFrom: [35.6812, 139.7671], zoom: 9, img: IMG.zao,
-        transit: "🚆→🚌 ALL TRANSIT: Hayabusa 53 (07:08→10:15, runs Feb 6) or Hayabusa 3 (07:32→10:52) Tokyo → Shin-Aomori (€108 pp or €185 Pass) → JR Bus Hakkōda-gō 6 (11:10 reserve, covered by Pass!) → Hakkōda Ropeway (12:15)",
+        transit: "🚆→🚌 ALL TRANSIT: Hayabusa 53 (07:08→10:15, runs Feb 6) or Hayabusa 3 (07:32→10:52) Tokyo → Shin-Aomori (€124 pp) → JR Bus Hakkōda-gō 6 (11:10 reserve · ~€8 pp) → Hakkōda Ropeway (12:15)",
         why: "Why ⭐ Aomori by Train: 0 km snow driving, Sukayu's 566 cm snow-depth record, wilder Snow Monsters than Zao with a fraction of LNY tour buses, and only 2 hotels across 3 nights.",
         body: "Step straight from the Hayabusa onto the reserved JR Bus Hakkōda-gō 6 up to Hakkōda's frost-covered snow monsters, then hop 10 min by pre-booked taxi to Sukayu's 300-year cypress bathhouse (or take bus 6 straight to Sukayu 12:30 for zero taxis and do the ropeway Sunday!).",
         timeline: [
           { time: "06:30", micro: true, title: "⏰ Wake up in Tokyo → Grab coffee & ekiben at Tokyo Station", coords: [35.6812, 139.7671], text: "Forward big suitcases via Yamato Takkyubin; board with just a 3-night backpack (eat ekiben on the Shinkansen)." },
-          { time: "07:08 → 10:15", micro: true, via: true, title: "🚆 Hayabusa 53 (07:08→10:15, Feb 6) or Hayabusa 3 (07:32→10:52) · Tokyo → Shin-Aomori", coords: [40.8275, 140.6935], text: "All-reserved seat (€108 pp or €185 Pass); Hayabusa 53 gives a relaxed 55-min buffer before the 11:10 bus." },
-          { time: "11:10 → 12:15", micro: true, title: "🚌 JR Bus Hakkōda-gō 6 (Reserve!) · Shin-Aomori → Hakkōda Ropeway (1h05 · Covered by Pass)", coords: [40.6809, 140.8317], text: "Last of 3 winter buses/day (08:10 / 09:20 / 10:50 ex-Aomori; 11:10 ex-Shin-Aomori); zero-taxi option: stay on bus to Sukayu (12:30) and do Ropeway Sunday morning!" },
+          { time: "07:08 → 10:15", micro: true, via: true, title: "🚆 Hayabusa 53 (07:08→10:15, Feb 6) or Hayabusa 3 (07:32→10:52) · Tokyo → Shin-Aomori", coords: [40.8275, 140.6935], text: "All-reserved seat (€124 pp); Hayabusa 53 gives a relaxed 55-min buffer before the 11:10 bus." },
+          { time: "11:10 → 12:15", micro: true, title: "🚌 JR Bus Hakkōda-gō 6 (Reserve!) · Shin-Aomori → Hakkōda Ropeway (1h05 · ~€8 pp)", coords: [40.6809, 140.8317], text: "Last of 3 winter buses/day (08:10 / 09:20 / 10:50 ex-Aomori; 11:10 ex-Shin-Aomori); zero-taxi option: stay on bus to Sukayu (12:30) and do Ropeway Sunday morning!" },
           { time: "12:20", fame: "Quieter than Zao", fameClass: "f-gem", title: "Hakkōda Ropeway Snow Monsters (1,324 m Summit)", imgs: [IMG.zao], coords: [40.6809, 140.8317], text: "10-min gondola into vast frost-encrusted fir trees; stay inside marked trails (−15 °C wind). Plan B if wind shuts ropeway: retry Sunday at 11:08!" },
           { time: "14:30 → 14:40", micro: true, title: "🚕 Pre-booked Taxi · Hakkōda Ropeway → Sukayu Onsen (10 min · last southbound bus is 12:30)", coords: [40.6489, 140.8506], text: "Ask Sukayu Onsen to arrange a taxi pickup (or skip the taxi by riding bus 6 direct to Sukayu at 12:30 and visiting the ropeway Sunday)." },
           { time: "15:00", fame: "300-Yr Cypress Hall", fameClass: "f-gem", title: "Check in at Sukayu Onsen & Sennin-buro Bath", imgs: [IMG.sukayu], coords: [40.6489, 140.8506], text: "Japan's snow-depth record holder (566 cm); historic cypress bathhouse (mixed bath with women-only morning hour & bathing wraps allowed; dinner ~18:00)." }
@@ -1271,7 +1271,7 @@ const ROUTES = [
       {
         day: "Sun Feb 7", title: "Sukayu Forest Snowshoe → Hirosaki 33 Cedar Temples", drive: "🚌 1h08 + 🚆 45m", busy: "Quiet", busyClass: "b-low",
         coords: [40.6075, 140.4640], zoom: 11, img: IMG.hirosaki,
-        transit: "🚌→🚆 BUS + TRAIN: JR Bus Hakkōda-gō 1 Sukayu (10:55) → Aomori (12:03 · covered by Pass) → Nokke-don sashimi lunch → JR Ōu Line → Hirosaki Stn (~13:45)",
+        transit: "🚌→🚆 BUS + TRAIN: JR Bus Hakkōda-gō 1 Sukayu (10:55) → Aomori (12:03 · ~€8 pp) → Nokke-don sashimi lunch → JR Ōu Line → Hirosaki Stn (~13:45)",
         why: "Why Hirosaki × 2 nights (same room): puts you steps from Zenrin-gai's 33 cedar temples, Saishō-in's snow pagoda, and Monday's Tsugaru Stove Train with zero repacking.",
         body: "Start with a 08:30 guided morning beech-forest snowshoe (or ride bus 1 to the Ropeway at 11:08 and catch bus 3 at 13:43 if Saturday was windy!), grab nokke-don sashimi lunch in Aomori, then head to Hirosaki's 33 Zen temples.",
         timeline: [
@@ -1308,12 +1308,12 @@ const ROUTES = [
       {
         day: "Tue Feb 9", title: "Saishō-in Snow Pagoda → Hayabusa Back to Tokyo", drive: "🚆 35m + 3h10 Shinkansen", busy: "Quiet", busyClass: "b-low",
         coords: [40.8275, 140.6935], trainTo: [35.6812, 139.7671], zoom: 8, img: IMG.saishoin,
-        transit: "🚆 RETURN TO TOKYO: 09:51 JR local Hirosaki → Shin-Aomori (10:29) → Hayabusa 16 (10:39) → Tokyo Stn (14:08 · €108 pp or covered by €185 Tōhoku Pass)",
+        transit: "🚆 RETURN TO TOKYO: 09:51 JR local Hirosaki → Shin-Aomori (10:29) → Hayabusa 16 (10:39) → Tokyo Stn (14:08 · €124 pp)",
         why: "Why this finish works: 08:00 fresh-snow visit to Japan's northernmost 5-story pagoda, zero car drop-off stress, and back in Tokyo Station by ~14:15 (connect straight to Kyoto if heading south).",
         body: "Start with a silent 08:00 walk to Saishō-in's five-story wooden pagoda in fresh snow, then board the Hayabusa straight back to Tokyo Station.",
         timeline: [
           { time: "08:00", fame: "Hidden Gem", fameClass: "f-gem", title: "Saishō-in Five-Story Pagoda in Fresh Snow", imgs: [IMG.saishoin], coords: [40.5988, 140.4698], text: "10-min walk from central Hirosaki: Japan's northernmost five-story wooden pagoda, practically empty at 08:00." },
-          { time: "09:51", title: "09:51 JR Local → Shin-Aomori (10:29) → Hayabusa 16 → Tokyo Stn (14:08)", imgs: [IMG.tokyo_stn], coords: [40.8275, 140.6935], text: "Covered by your €185 JR East Tōhoku 5-day Pass; zero flight cancellation anxiety." }
+          { time: "09:51", title: "09:51 JR Local → Shin-Aomori (10:29) → Hayabusa 16 → Tokyo Stn (14:08)", imgs: [IMG.tokyo_stn], coords: [40.8275, 140.6935], text: "All-reserved Hayabusa (€124 pp); zero flight cancellation anxiety." }
         ],
         stay: "Arrive Tokyo Station ~14:15 (zero domestic flights)",
         stays: [],
@@ -1890,8 +1890,8 @@ function formatTransitChips(text, r) {
       actionUrl = "https://www.jreast.co.jp/multi/en/pass/eastpass_n.html";
       actionLabel = "🚆 JR East Nagano Pass ↗";
     } else {
-      actionUrl = "https://www.jreast.co.jp/multi/en/pass/eastpass_t.html";
-      actionLabel = "🚆 JR East Tōhoku Pass ↗";
+      actionUrl = "https://www.eki-net.com/en/jreast-train-reservation/Top/Index";
+      actionLabel = "🚆 JR East Tickets ↗";
     }
   } else if (text.includes("🚗")) {
     actionUrl = "https://rent.toyota.co.jp/eng/";
