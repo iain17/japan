@@ -49,7 +49,7 @@ These facts were verified during 4 adversarial Mixture-of-Agents rounds (`Opus 5
   - Micro-steps (`micro: true`) are skipped from the driving chain **unless** `via: true` (used intentionally for highway bypass waypoints & CTS Rental Village). Never regex-match emoji without the `/u` flag (UTF-16 surrogate-pair collision).
   - OSRM failure falls back cleanly to `"Drive time unavailable offline"` (never `"Short walk"`).
 - **Photos:** Visually inspect every new photo or extracted video frame before shipping (never trust blind YouTube timestamps or Wikimedia filenames without viewing). Keep winter-appropriate shots only.
-- **Local state:** `localStorage` persists `hokkaido_route`, `hokkaido_step`, `hokkaido_tl_choices`, `hokkaido_stay_choices`, and `hokkaido_checks`.
+- **Local state:** `localStorage` persists `hokkaido_route`, `hokkaido_step`, `hokkaido_tl_choices`, `hokkaido_stay_choices`, `hokkaido_day_notes`, and `hokkaido_checks`.
 
 ## 5. Open / Next Work for Future Agents
 1. **Extend to Feb 10–27 (rest of the Japan trip):** Once Iain & Ronan pick their Feb 6–9 winter plan (Hokkaidō vs. Tōhoku vs. Nagano), build out the Feb 10–27 southbound/northbound itinerary (Kyūshū + Dazaifu plum blossoms, Onomichi / Shimanami Kaidō, Kurashiki, Kyoto plum blossoms, Tokyo + optional Kawazu-zakura) and sync it to Wanderlog.

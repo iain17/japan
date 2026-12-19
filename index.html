@@ -267,6 +267,33 @@
   .stay-opt.selected { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 2px rgba(0,102,204,0.18); }
   .stay-opt strong { display: block; font-size: 12.5px; color: var(--ink); }
   .stay-opt span { font-size: 11.5px; color: var(--muted); }
+  .day-notes {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; margin-bottom: 12px;
+  }
+  .day-notes-head {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: 13px; color: #334155;
+  }
+  .day-notes-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .note-btn {
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    font-size: 11.5px; font-weight: 650; padding: 4px 10px; border-radius: 8px; cursor: pointer;
+  }
+  .note-btn:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+  .note-btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .note-btn.primary:hover:not(:disabled) { background: #0052a3; color: #fff; }
+  .note-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .day-notes textarea {
+    width: 100%; min-height: 76px; resize: vertical; padding: 9px 11px;
+    border-radius: 10px; border: 1.5px solid var(--line); background: #fff;
+    font: inherit; font-size: 13px; color: var(--ink); line-height: 1.45; outline: none;
+  }
+  .day-notes textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,102,204,0.12); }
+  .step-pill .note-dot {
+    display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--amber); margin-left: 5px; vertical-align: middle;
+  }
   .focus-ring {
     width: 34px; height: 34px; border-radius: 50%;
     background: rgba(0,102,204,0.22); border: 3px solid #0066cc;
@@ -1638,6 +1665,98 @@ function renderTabs() {
 
 const tlChoices = JSON.parse(localStorage.getItem("hokkaido_tl_choices") || "{}");
 const stayChoices = JSON.parse(localStorage.getItem("hokkaido_stay_choices") || "{}");
+let dayNotes = {};
+try { dayNotes = JSON.parse(localStorage.getItem("hokkaido_day_notes") || "{}") || {}; } catch (e) {}
+
+function hasNote(routeId, stepIdx) {
+  return Boolean((dayNotes[`${routeId}-${stepIdx}`] || "").trim());
+}
+
+function countAllNotes() {
+  let n = 0;
+  ROUTES.forEach(r => r.steps.forEach((_, si) => { if (hasNote(r.id, si)) n++; }));
+  return n;
+}
+
+function formatDayNote(r, si) {
+  const key = `${r.id}-${si}`;
+  const note = (dayNotes[key] || "").trim();
+  if (!note) return "";
+  const s = r.steps[si];
+  const stayLine = (s.stays && s.stays.length)
+    ? `\nSelected stay: ${(s.stays[stayChoices[key] || 0] || s.stays[0]).name}`
+    : "";
+  return `### ${s.day} — ${s.title}${stayLine}\n${note}`;
+}
+
+function buildDayCopyText(r, si) {
+  const body = formatDayNote(r, si);
+  return body ? `## ${r.name} (${r.id})\n\n${body}\n` : "";
+}
+
+function buildAllNotesCopyText() {
+  const sections = [];
+  ROUTES.forEach(r => {
+    const blocks = r.steps.map((_, si) => formatDayNote(r, si)).filter(Boolean);
+    if (blocks.length) sections.push(`## ${r.name} (${r.id})\n\n${blocks.join("\n\n")}`);
+  });
+  return sections.length ? sections.join("\n\n") + "\n" : "";
+}
+
+async function copyText(text, btn) {
+  if (!text) return;
+  let ok = false;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+  }
+  if (!ok) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  if (btn) {
+    const prev = btn.dataset.label || btn.textContent;
+    btn.dataset.label = prev;
+    btn.textContent = ok ? "✓ Copied!" : "Copy failed";
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { btn._t = null; btn.textContent = btn.dataset.label; }, 1600);
+  }
+}
+
+function copyDayNote(btn) { copyText(buildDayCopyText(getRoute(), activeStepIdx), btn); }
+function copyAllNotes(btn) { copyText(buildAllNotesCopyText(), btn); }
+
+function updateNoteUI() {
+  const dayHas = hasNote(activeRouteId, activeStepIdx);
+  const total = countAllNotes();
+  const dayBtn = document.getElementById("copy-day-note-btn");
+  if (dayBtn) dayBtn.disabled = !dayHas;
+  const allBtn = document.getElementById("copy-all-notes-btn");
+  if (allBtn) {
+    const lbl = total ? `📋 Copy all (${total})` : "📋 Copy all";
+    allBtn.dataset.label = lbl;
+    if (!allBtn._t) allBtn.textContent = lbl;
+    allBtn.disabled = total === 0;
+  }
+  const pill = document.querySelector(`.step-pill[data-step="${activeStepIdx}"]`);
+  if (pill) {
+    const dot = pill.querySelector(".note-dot");
+    if (dayHas && !dot) pill.insertAdjacentHTML("beforeend", '<span class="note-dot" title="Has notes"></span>');
+    else if (!dayHas && dot) dot.remove();
+  }
+}
+
+function onDayNoteInput(val) {
+  const key = `${activeRouteId}-${activeStepIdx}`;
+  if (val.trim()) dayNotes[key] = val;
+  else delete dayNotes[key];
+  try { localStorage.setItem("hokkaido_day_notes", JSON.stringify(dayNotes)); } catch (e) {}
+  updateNoteUI();
+}
 
 function pickAlt(slotKey, altIdx, e) {
   e.stopPropagation();
@@ -1790,7 +1909,7 @@ function renderWalkthrough() {
         <button class="nav-btn" onclick="goStep(-1)" ${activeStepIdx === 0 ? "disabled" : ""}>← Prev</button>
         <div class="step-pills">
           ${r.steps.map((st, i) => `
-            <button class="step-pill ${i === activeStepIdx ? "active" : ""}" onclick="setStep(${i})">${i + 1}. ${st.day.split(" ")[0]}</button>
+            <button class="step-pill ${i === activeStepIdx ? "active" : ""}" data-step="${i}" onclick="setStep(${i})">${i + 1}. ${st.day.split(" ")[0]}${hasNote(r.id, i) ? '<span class="note-dot" title="Has notes"></span>' : ""}</button>
           `).join("")}
         </div>
         <button class="nav-btn primary" onclick="goStep(1)" ${activeStepIdx === r.steps.length - 1 ? "disabled" : ""}>Next Step →</button>
@@ -1855,6 +1974,16 @@ function renderWalkthrough() {
           </div>`;
         }).join("")}</div>` : ""}
       </div>
+      <div class="day-notes">
+        <div class="day-notes-head">
+          <div>📝 <strong>Notes for ${s.day}</strong> <span style="color:var(--muted);font-size:11.5px">(saved locally · copy to share or update hotels)</span></div>
+          <div class="day-notes-actions">
+            <button type="button" id="copy-day-note-btn" class="note-btn" onclick="copyDayNote(this)">📋 Copy day</button>
+            <button type="button" id="copy-all-notes-btn" class="note-btn primary" onclick="copyAllNotes(this)">📋 Copy all</button>
+          </div>
+        </div>
+        <textarea id="day-note" placeholder="Add notes for ${s.day} (e.g. Booking.com hotel URLs, room prices, tweaks to copy over)…" oninput="onDayNoteInput(this.value)"></textarea>
+      </div>
       <div class="stats">
         <div class="stat"><div class="stat-label">Total Transit</div><div class="stat-val">${r.driveTotal}</div></div>
         <div class="stat"><div class="stat-label">Winter Roads</div><div class="stat-val">${r.snowRisk}</div></div>
@@ -1863,6 +1992,9 @@ function renderWalkthrough() {
       </div>
     </div>
   `;
+  const noteEl = document.getElementById("day-note");
+  if (noteEl) noteEl.value = dayNotes[`${r.id}-${activeStepIdx}`] || "";
+  updateNoteUI();
   restartHeroTimer();
 }
 
@@ -2110,7 +2242,7 @@ function toggleCheck(i, val) {
 }
 
 document.addEventListener("keydown", e => {
-  if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+  if (document.activeElement && (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable)) return;
   if (e.key === "ArrowRight") goStep(1);
   if (e.key === "ArrowLeft") goStep(-1);
 });
