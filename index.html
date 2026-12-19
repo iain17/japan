@@ -1173,28 +1173,27 @@ const ROUTES = [
     driveTotal: "~640 km · ~12.5h winter", snowRisk: "Moderate", crowds: "Very Quiet", drop: "Sendai Stn", color: "#9333ea",
     steps: [
       {
-        day: "Sat Feb 6", title: "Tokyo → Shin-Aomori 4WD → Takayama Inari Shrine → Hirosaki / Ōwani", drive: "🚆 3h10 + 🚗 ~2h45", busy: "Quiet", busyClass: "b-low",
+        day: "Sat Feb 6", title: "Tokyo → Shin-Aomori 4WD → Takayama Inari Shrine → Hirosaki Castle", drive: "🚆 3h10 + 🚗 ~2h30", busy: "Quiet", busyClass: "b-low",
         coords: [40.9373, 140.3130], trainFrom: [35.6812, 139.7671], zoom: 8, img: IMG.hirosaki,
         transit: "🚆→🚗 TRAIN + 4WD: Hayabusa Tokyo → Shin-Aomori (3h10 · €124 pp, or €185 Tōhoku Pass) → pick up 4WD at Shin-Aomori Stn (€164 total rental, Sendai drop)",
-        why: "Why pick up the car at Shin-Aomori on Sat: Takayama Inari Shrine is 50m west of Shin-Aomori and directly on the way south to Hirosaki & Ōwani Onsen — zero backtracking on Sunday morning! (KAI Tsugaru is booked out for Feb 6 → swapped to Cultural Property Senyukan or Saiei Ryokan right by Hirosaki Castle.)",
-        body: "Step off the Shinkansen at Shin-Aomori, grab your 4WD, and sweep straight through Bruno Maltor's 200+ red torii gates in snow at Takayama Inari Shrine, Hirosaki Castle, and into a historic ryokan near Hirosaki before sunset.",
+        why: "Why pick up the car at Shin-Aomori on Sat: Takayama Inari Shrine is 50m west of Shin-Aomori and directly on the way south to Hirosaki Castle & Saiei Ryokan — zero backtracking on Sunday morning!",
+        body: "Step off the Shinkansen at Shin-Aomori, grab your 4WD, and sweep straight through Bruno Maltor's 200+ red torii gates in snow at Takayama Inari Shrine, Hirosaki Castle, and into Saiei Ryokan right beside the castle before sunset.",
         timeline: [
           { time: "08:20", title: "Hayabusa Shinkansen · Tokyo → Shin-Aomori (3h10)", imgs: [IMG.tokyo_stn, IMG.hirosaki_stn], coords: [40.8275, 140.6935], text: "All-reserved (€124 pp; €185 JR East Tōhoku 5-day Pass covers both Sat + Tue and saves €25 pp). Pick up 4WD + ETC right outside Shin-Aomori Stn (€164 total rental)." },
           { time: "12:45", fame: "Hidden Gem", fameClass: "f-gem", title: "Takayama Inari Shrine (200+ Red Torii in Snow)", imgs: [IMG.takayama_inari], coords: [40.9373, 140.3130], text: "50m west of Shin-Aomori (Bruno Maltor's map): winding tunnel of 200+ vermilion torii gates in snow with zero Fushimi Inari crowds." },
           { time: "14:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Hirosaki Castle Park (45m south)", imgs: [IMG.hirosaki], coords: [40.6075, 140.4640], text: "Snow-draped wooden castle keep, frozen moats & quiet cedar grounds." },
-          { time: "16:15", fame: "Historic Ryokan", fameClass: "f-gem", title: "Check in near Hirosaki Castle or Ōwani Onsen (before sunset)", imgs: [IMG.hirosaki], coords: [40.5213, 140.5758], text: "Either sleep right beside Hirosaki Castle (Saiei Ryokan) or 20 min south at Registered Cultural Property ryokan Senyukan in Ōwani Onsen.",
+          { time: "16:15", fame: "Historic Ryokan", fameClass: "f-gem", title: "Check in at Saiei Ryokan (right next to Hirosaki Castle)", imgs: [IMG.hirosaki], coords: [40.6046, 140.4702], text: "Traditional Japanese inn steps from Hirosaki Castle — park once for the evening before sunset.",
             clips: [{ label: "Bruno Maltor: Japon Caché (Tōhoku)", vid: "V055peD0mDI", start: 0 }]
           }
         ],
-        stay: "Sat night near Hirosaki (KAI Tsugaru unavailable · live options below)",
+        stay: "Sat night at Saiei Ryokan (chosen · right next to Hirosaki Castle)",
         stays: [
-          { name: "Historical Ryokan Senyukan (Ōwani)", note: "Booking.com · Registered Cultural Property onsen ryokan, 20m S of Hirosaki", bookingUrl: "https://www.booking.com/hotel/jp/deng-lu-you-xing-wen-hua-cai-nosu-yamanixian-you-guan.html?checkin=2027-02-06&checkout=2027-02-07&group_adults=3&no_rooms=1" },
-          { name: "Saiei Ryokan (Hirosaki Castle)", note: "Google Maps · Traditional Japanese inn right next to Hirosaki Castle", mapsUrl: "https://maps.app.goo.gl/FUkTAEsaEVTpNBgt6" }
+          { name: "Saiei Ryokan (Hirosaki Castle)", note: "Chosen stay · Traditional Japanese inn right next to Hirosaki Castle", mapsUrl: "https://maps.app.goo.gl/FUkTAEsaEVTpNBgt6", picked: true }
         ],
-        places: ["Takayama Inari Shrine Aomori", "Hirosaki Castle", "Owani Onsen"]
+        places: ["Takayama Inari Shrine Aomori", "Hirosaki Castle"]
       },
       {
-        day: "Sun Feb 7", title: "Hirosaki / Ōwani → Morioka → Kakunodate → Lake Tazawa → Nyūtō", drive: "🚗 ~4h30 · Via Morioka", busy: "Very Quiet", busyClass: "b-low",
+        day: "Sun Feb 7", title: "Hirosaki → Morioka → Kakunodate → Lake Tazawa → Nyūtō", drive: "🚗 ~4h30 · Via Morioka", busy: "Very Quiet", busyClass: "b-low",
         coords: [39.8058, 140.7997], zoom: 9, img: IMG.nyuto,
         transit: "🚗 4WD CAR: Depart 08:00 via Tōhoku Expwy → Morioka IC → Rt 46 (⛔ Northern Rt 341 is CLOSED in winter!) → Kakunodate (~3h30) → Lake Tazawa → Nyūtō (~4h30 total)",
         why: "Critical winter correction: northern Rt 341 (Kazuno → Tamagawa) closes Nov–Apr — routing via Tōhoku Expwy + Morioka IC + Shizukuishi (Rt 46) keeps you on open major roads. For 0 km driving, see ⭐ Aomori by Train!",
@@ -1520,7 +1519,7 @@ const HOTEL_INFO = {
   "Noboribetsu Sekisui Tei": { price: "€225 (¥37,125 · 3 ppl)", avail: "Chosen Stay", cls: "b-low" },
   "47 House (Shiraoi Onsen Villa & BBQ)": { price: "Private onsen + BBQ", avail: "Open on Booking", cls: "b-low" },
   "Historical Ryokan Senyukan (Ōwani)": { price: "Check Booking (3 ppl)", avail: "Open on Booking", cls: "b-low" },
-  "Saiei Ryokan (Hirosaki Castle)": { price: "Check Maps / direct", avail: "Next to Castle", cls: "b-med" },
+  "Saiei Ryokan (Hirosaki Castle)": { price: "Check Maps / direct", avail: "Chosen Stay", cls: "b-low" },
   "Ichinoseki Onsen Yamazakura Momonoyu": { price: "Check Maps / Booking", avail: "10m to Hiraizumi", cls: "b-low" },
   "Nakamuraya Ryokan": { price: "~€160–€240/nt", avail: "Book by Oct (LNY+Fest)", cls: "b-high" },
   "SappoLodge": { price: "~€80–€140/nt", avail: "Book by Oct (LNY+Fest)", cls: "b-high" },
