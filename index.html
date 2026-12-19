@@ -1172,17 +1172,17 @@ const ROUTES = [
   {
     id: "t2", name: "Hirosaki, Nyūtō & Hiraizumi", badge: "Shinkansen + Car", badgeClass: "b-low",
     pickLabel: "💜 Cammie Pick", pickTone: "cammie",
-    estTotal: "~€1,455–€1,825", estBreakdown: "~€485–€610 pp · Tōhoku Pass + 4WD + 3 nts",
-    driveTotal: "~550 km · ~11h winter", snowRisk: "Moderate", crowds: "Very Quiet", drop: "Ichinoseki Stn", color: "#9333ea",
+    estTotal: "~€1,500–€1,810", estBreakdown: "~€500–€605 pp · €630 rail (€555 Pass) + €164 4WD (+~€45 fuel/tolls) + 3 nts",
+    driveTotal: "~640 km · ~12.5h winter", snowRisk: "Moderate", crowds: "Very Quiet", drop: "Sendai Stn", color: "#9333ea",
     steps: [
       {
         day: "Sat Feb 6", title: "Tokyo → Shin-Aomori 4WD → Takayama Inari Shrine → Hirosaki / Ōwani", drive: "🚆 3h10 + 🚗 ~2h45", busy: "Quiet", busyClass: "b-low",
         coords: [40.9373, 140.3130], trainFrom: [35.6812, 139.7671], zoom: 8, img: IMG.hirosaki,
-        transit: "🚆→🚗 TRAIN + 4WD: Hayabusa Tokyo → Shin-Aomori (3h10 · ~€108 pp, or €185 Tōhoku Pass) → pick up 4WD at Shin-Aomori Stn (11:45) · ~2h45 winter driving",
+        transit: "🚆→🚗 TRAIN + 4WD: Hayabusa Tokyo → Shin-Aomori (3h10 · €124 pp, or €185 Tōhoku Pass) → pick up 4WD at Shin-Aomori Stn (€164 total rental, Sendai drop)",
         why: "Why pick up the car at Shin-Aomori on Sat: Takayama Inari Shrine is 50m west of Shin-Aomori and directly on the way south to Hirosaki & Ōwani Onsen — zero backtracking on Sunday morning! (KAI Tsugaru is booked out for Feb 6 → swapped to Cultural Property Senyukan or Saiei Ryokan right by Hirosaki Castle.)",
         body: "Step off the Shinkansen at Shin-Aomori, grab your 4WD, and sweep straight through Bruno Maltor's 200+ red torii gates in snow at Takayama Inari Shrine, Hirosaki Castle, and into a historic ryokan near Hirosaki before sunset.",
         timeline: [
-          { time: "08:20", title: "Hayabusa Shinkansen · Tokyo → Shin-Aomori (3h10)", imgs: [IMG.tokyo_stn, IMG.hirosaki_stn], coords: [40.8275, 140.6935], text: "All-reserved (~€105 pp; €180 JR East Tōhoku 5-day Pass covers Sat + Tue). Pick up 4WD + ETC right outside Shin-Aomori Stn at 11:45." },
+          { time: "08:20", title: "Hayabusa Shinkansen · Tokyo → Shin-Aomori (3h10)", imgs: [IMG.tokyo_stn, IMG.hirosaki_stn], coords: [40.8275, 140.6935], text: "All-reserved (€124 pp; €185 JR East Tōhoku 5-day Pass covers both Sat + Tue and saves €25 pp). Pick up 4WD + ETC right outside Shin-Aomori Stn (€164 total rental)." },
           { time: "12:45", fame: "Hidden Gem", fameClass: "f-gem", title: "Takayama Inari Shrine (200+ Red Torii in Snow)", imgs: [IMG.takayama_inari], coords: [40.9373, 140.3130], text: "50m west of Shin-Aomori (Bruno Maltor's map): winding tunnel of 200+ vermilion torii gates in snow with zero Fushimi Inari crowds." },
           { time: "14:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Hirosaki Castle Park (45m south)", imgs: [IMG.hirosaki], coords: [40.6075, 140.4640], text: "Snow-draped wooden castle keep, frozen moats & quiet cedar grounds." },
           { time: "16:15", fame: "Historic Ryokan", fameClass: "f-gem", title: "Check in near Hirosaki Castle or Ōwani Onsen (before sunset)", imgs: [IMG.hirosaki], coords: [40.5213, 140.5758], text: "Either sleep right beside Hirosaki Castle (Saiei Ryokan) or 20 min south at Registered Cultural Property ryokan Senyukan in Ōwani Onsen.",
@@ -1234,18 +1234,18 @@ const ROUTES = [
         places: ["Chuson-ji Temple Hiraizumi", "Motsu-ji Temple Hiraizumi"]
       },
       {
-        day: "Tue Feb 9", title: "Geibikei Kotatsu Snow Boat → Ichinoseki Drop → Shinkansen Back to Tokyo", drive: "🚗→🚆 Drop + 2h15 Train", busy: "Quiet", busyClass: "b-low",
-        coords: [38.9265, 141.1384], trainTo: [35.6812, 139.7671], zoom: 8, img: IMG.geibikei,
-        transit: "🚗→🚆 RETURN TO TOKYO: Drop 4WD Ichinoseki Stn (11:30) → Yamabiko Shinkansen (12:15 → Tokyo Stn 14:30 · 2h15 · ~€85 / ¥14,000 pp, or covered by €180 Tōhoku Pass)",
-        why: "Why Ichinoseki drop: closest Shinkansen hub to Hiraizumi & Geibikei Gorge (15m drive), so you never backtrack north. Obvious alt: skip Geibikei Gorge and take an earlier 09:30 Shinkansen to reach Kyoto by early afternoon.",
-        body: "Optional heated-kotatsu wooden boat through 100m snow cliffs at Geibikei Gorge, drop your 4WD at Ichinoseki Station, and ride the Shinkansen straight south to Kyoto/Tokyo.",
+        day: "Tue Feb 9", title: "Geibikei Kotatsu Snow Boat → Sendai Drop → Shinkansen Back to Tokyo", drive: "🚗 ~2h15 + 🚆 1h35", busy: "Quiet", busyClass: "b-low",
+        coords: [38.2601, 140.8824], trainTo: [35.6812, 139.7671], zoom: 8, img: IMG.geibikei,
+        transit: "🚗→🚆 RETURN TO TOKYO: Drive south via Tōhoku Expwy to Sendai Stn (127 km incl. Geibikei · ~2h15, or 1h40 direct) → Drop 4WD (€164 total rental) → Hayabusa Sendai → Tokyo Stn (1h35 · €86 pp)",
+        why: "Why Sendai drop: fast Hayabusa trains depart every ~20 min (1h35 to Tokyo · €86 pp) and major rental desks sit right outside Sendai Station. Alt: skip Geibikei Gorge to drive direct (88 km · ~1h40) and reach Tokyo before noon.",
+        body: "Optional heated-kotatsu wooden boat through 100 m snow cliffs at Geibikei Gorge, drive south down the plowed Tōhoku Expressway to drop your 4WD at Sendai Station, and ride the fast Hayabusa straight back to Tokyo.",
         timeline: [
-          { time: "09:30", fame: "Hidden Gem", fameClass: "f-gem", title: "Geibikei Gorge Winter Kotatsu Boat (25m drive)", imgs: [IMG.geibikei], coords: [38.9850, 141.2580], text: "90-min hand-poled wooden boat with heated kotatsu blankets gliding between 100m snow-covered limestone cliffs." },
-          { time: "11:30", title: "Drop 4WD at Ichinoseki Stn → Yamabiko Shinkansen (12:15)", imgs: [IMG.ichinoseki_stn, IMG.tokyo_stn], coords: [38.9265, 141.1384], text: "Drop car right outside Ichinoseki Stn; 2h15 Shinkansen to Tokyo (covered by Tōhoku Pass) → Tōkaidō Shinkansen south." }
+          { time: "09:30", fame: "Hidden Gem", fameClass: "f-gem", title: "Geibikei Gorge Winter Kotatsu Boat (25m drive)", imgs: [IMG.geibikei], coords: [38.9850, 141.2580], text: "90-min hand-poled wooden boat with heated kotatsu blankets gliding between 100 m snow-covered limestone cliffs." },
+          { time: "13:30", title: "Drop 4WD at Sendai Stn → Hayabusa Shinkansen (1h35 · €86 pp)", imgs: [IMG.ichinoseki_stn, IMG.tokyo_stn], coords: [38.2601, 140.8824], text: "Drop car right outside Sendai Stn (€164 total rental); fast 1h35 Hayabusa to Tokyo (€86 pp, or covered by €185 Tōhoku Pass) → Tōkaidō Shinkansen south." }
         ],
         stay: "Shinkansen straight south to Kyoto / Hiroshima / Tokyo",
         stays: [],
-        places: ["Geibikei Gorge Iwate", "Ichinoseki Station Iwate"]
+        places: ["Geibikei Gorge Iwate", "Sendai Station"]
       }
     ]
   },
