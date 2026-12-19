@@ -1169,7 +1169,7 @@ const ROUTES = [
   {
     id: "t2", name: "Hirosaki, Nyūtō & Hiraizumi", badge: "Shinkansen + Car", badgeClass: "b-low",
     pickLabel: "💜 Cammie Pick", pickTone: "cammie",
-    estTotal: "~€1,500–€1,810", estBreakdown: "~€500–€605 pp · €630 Shinkansen + €164 4WD (+~€45 fuel/tolls) + 3 nts",
+    estTotal: "~€1,375–€1,775", estBreakdown: "~€460–€590 pp · €630 Shinkansen + €164 4WD (+~€45 fuel/tolls) + 3 nts",
     driveTotal: "~640 km · ~12.5h winter", snowRisk: "Moderate", crowds: "Very Quiet", drop: "Sendai Stn", color: "#9333ea",
     steps: [
       {
@@ -1202,12 +1202,13 @@ const ROUTES = [
           { time: "08:00 → 11:30", micro: true, via: true, title: "🚗 Drive South via Tōhoku Expwy → Morioka IC → Rt 46 (Shizukuishi · 202 km / ~3h30)", coords: [39.6961, 140.9747], text: "5–15 min onto Ōwani-Hirosaki IC; bypasses winter-closed northern Rt 341 cleanly." },
           { time: "11:30", fame: "Quiet Gem", fameClass: "f-gem", title: "Kakunodate Samurai Street & Inaniwa Udon Lunch", imgs: [IMG.kakunodate], coords: [39.6003, 140.5614], text: "Walk black-walled Edo samurai residences under snow + famous silky Akita Inaniwa udon." },
           { time: "14:00", fame: "Hidden Gem", fameClass: "f-gem", title: "Lake Tazawa & Goza-no-ishi Red Torii Shrine", imgs: [IMG.tazawa], coords: [39.7516, 140.6505], text: "25 min drive: Japan's deepest unfrozen cobalt lake with a vermilion shrine gate right on the icy shore." },
-          { time: "15:15", fame: "Bucket-List Onsen", fameClass: "f-gem", title: "Arrive Nyūtō Onsen Before Sunset (25m drive)", imgs: [IMG.nyuto], coords: [39.8058, 140.7997], text: "Check in before 16:45 dark; soak in milky open-air forest baths surrounded by silent beech snow." }
+          { time: "15:15", fame: "Bucket-List Onsen", fameClass: "f-gem", title: "Nyūtō Onsen Day-Use Snow Bath → Tazawako Check-in", imgs: [IMG.nyuto], coords: [39.8058, 140.7997], text: "Soak in Nyūtō's milky open-air forest baths surrounded by 2 m beech snow, then sleep 6–12 min down the road at Tazawako / Mizusawa Onsen before dark." }
         ],
-        stay: "Sun night in Nyūtō Onsen (Kyukamura Nyuto confirmed available Feb 7; alt: Tsurunoyu)",
+        stay: "Sun night at Tazawako / Mizusawa Onsen (Kyukamura Nyuto sold out · 3 live Booking.com picks 6–12 min from Nyūtō)",
         stays: [
-          { name: "Kyukamura Nyuto Onsenkyo", note: "Confirmed available Feb 7 · Modern forest baths", picked: true },
-          { name: "Tsurunoyu Onsen Nyuto", note: "1600s thatched-roof snow onsen (phone booking)" }
+          { name: "Tazawako Lake Resort & Onsen", note: "Booking.com (8.2 · 589 rev) · Onsen resort, free parking, 12m to Nyūtō", bookingUrl: "https://www.booking.com/hotel/jp/morinikaze-tazawako.html?checkin=2027-02-07&checkout=2027-02-08&group_adults=3&no_rooms=1", picked: true },
+          { name: "Tazawa Kogen Hotel", note: "Booking.com (7.4) · Best value, closest to Nyūtō (6m) · Tatami + rotenburo", bookingUrl: "https://www.booking.com/hotel/jp/tazawa-kogen.html?checkin=2027-02-07&checkout=2027-02-08&group_adults=3&no_rooms=1", picked: true },
+          { name: "Aoni Sanso (Mizusawa Onsen)", note: "Booking.com (8.8 · 132 rev) · Cozy milky-water onsen ryokan, 8m to Nyūtō", bookingUrl: "https://www.booking.com/hotel/jp/aoni-sanso.html?checkin=2027-02-07&checkout=2027-02-08&group_adults=3&no_rooms=1", picked: true }
         ],
         places: ["Kakunodate Samurai District", "Lake Tazawa", "Nyuto Onsen"]
       },
@@ -1230,18 +1231,24 @@ const ROUTES = [
         places: ["Chuson-ji Temple Hiraizumi", "Motsu-ji Temple Hiraizumi"]
       },
       {
-        day: "Tue Feb 9", title: "Geibikei Kotatsu Snow Boat → Sendai Drop → Shinkansen Back to Tokyo", drive: "🚗 ~2h15 + 🚆 1h35", busy: "Quiet", busyClass: "b-low",
+        day: "Tue Feb 9", title: "Geibikei Boat (or Yamadera 1,000 Steps / Zao) → Sendai Drop", drive: "🚗 ~2h15–3h30 + 🚆 1h35", busy: "Quiet", busyClass: "b-low",
         coords: [38.2601, 140.8824], trainTo: [35.6812, 139.7671], zoom: 8, img: IMG.geibikei,
-        transit: "🚗→🚆 RETURN TO TOKYO: Drive south via Tōhoku Expwy to Sendai Stn (127 km incl. Geibikei · ~2h15, or 1h40 direct) → Drop 4WD (€164 total rental) → Hayabusa Sendai → Tokyo Stn (1h35 · €86 pp)",
-        why: "Why Sendai drop: fast Hayabusa trains depart every ~20 min (1h35 to Tokyo · €86 pp) and major rental desks sit right outside Sendai Station. Alt: skip Geibikei Gorge to drive direct (88 km · ~1h40) and reach Tokyo before noon.",
-        body: "Optional heated-kotatsu wooden boat through 100 m snow cliffs at Geibikei Gorge, drive south down the plowed Tōhoku Expressway to drop your 4WD at Sendai Station, and ride the fast Hayabusa straight back to Tokyo.",
+        transit: "🚗→🚆 RETURN TO TOKYO: Geibikei (127 km) OR swap to Yamadera 1,000 Steps (210 km) / Mt. Zao (258 km) → Drop 4WD at Sendai Stn (€164 total) → Hayabusa Sendai → Tokyo (1h35 · €86 pp)",
+        why: "Why Sendai drop is so flexible: Geibikei Gorge is 25m away, OR leave Momonoyu at 08:30 to swap in Yamadera's 1,000 cliff steps (just 1h15 west of Sendai!) or Mt. Zao Snow Monsters before a 15:30–16:30 Hayabusa. (Ōuchi-juku is 337 km south — only fits if switching car drop to Kōriyama.)",
+        body: "Pick your finale on the way down to Sendai Station: a serene heated-kotatsu snow boat at Geibikei Gorge, Yamadera's 1,000 snowy cliff steps, or Mt. Zao's Snow Monsters — then drop the 4WD at Sendai and ride the fast Hayabusa to Tokyo.",
         timeline: [
-          { time: "09:30", fame: "Hidden Gem", fameClass: "f-gem", title: "Geibikei Gorge Winter Kotatsu Boat (25m drive)", imgs: [IMG.geibikei], coords: [38.9850, 141.2580], text: "90-min hand-poled wooden boat with heated kotatsu blankets gliding between 100 m snow-covered limestone cliffs." },
-          { time: "13:30", title: "Drop 4WD at Sendai Stn → Hayabusa Shinkansen (1h35 · €86 pp)", imgs: [IMG.ichinoseki_stn, IMG.tokyo_stn], coords: [38.2601, 140.8824], text: "Drop car right outside Sendai Stn (€164 total rental); fast 1h35 Hayabusa to Tokyo (€86 pp) → Tōkaidō Shinkansen south." }
+          { time: "09:00", fame: "Pick Finale", fameClass: "f-gem", title: "Geibikei Gorge Winter Kotatsu Boat (25m drive)", imgs: [IMG.geibikei], coords: [38.9850, 141.2580], text: "90-min hand-poled wooden boat with heated kotatsu blankets gliding between 100 m snow-covered limestone cliffs.",
+            alts: [
+              { label: "🚣 Geibikei Kotatsu Boat", title: "Geibikei Gorge Winter Kotatsu Boat (25m drive)", imgs: [IMG.geibikei], coords: [38.9850, 141.2580], text: "90-min hand-poled wooden boat with heated kotatsu blankets gliding between 100 m snow-covered limestone cliffs (~127 km total to Sendai)." },
+              { label: "⛩️ Yamadera (1,000 Steps)", title: "Yamadera (Risshaku-ji) 1,000-Step Cliff Temple", imgs: [IMG.yamadera], coords: [38.3125, 140.4375], text: "Leave Momonoyu ~08:30 (~2h drive) to climb 1,000 snowy stone steps up a cedar cliff to wooden temple halls; then just 1h15 east to Sendai Stn (210 km total)." },
+              { label: "☃️ Mt. Zao Snow Monsters", title: "Mt. Zao Ropeway Snow Monsters (Juhyō)", imgs: [IMG.zao], coords: [38.1517, 140.4005], text: "Leave ~08:00 (~2h30 drive) for giant ice-sculpted fir trees via gondola, then ~1h45 east to Sendai Stn (258 km total; best in clear weather)." }
+            ]
+          },
+          { time: "14:00", title: "Drop 4WD at Sendai Stn → Hayabusa Shinkansen (1h35 · €86 pp)", imgs: [IMG.ichinoseki_stn, IMG.tokyo_stn], coords: [38.2601, 140.8824], text: "Drop car right outside Sendai Stn (€164 total rental); fast 1h35 Hayabusa to Tokyo (€86 pp) → Tōkaidō Shinkansen south." }
         ],
         stay: "Shinkansen straight south to Kyoto / Hiroshima / Tokyo",
         stays: [],
-        places: ["Geibikei Gorge Iwate", "Sendai Station"]
+        places: ["Geibikei Gorge Iwate", "Yamadera Temple Yamagata", "Sendai Station"]
       }
     ]
   },
@@ -1468,6 +1475,9 @@ const PLACE_COORDS = {
   "Historical Ryokan Senyukan (Ōwani)": [40.5213, 140.5758],
   "Saiei Ryokan (Hirosaki Castle)": [40.6046, 140.4702],
   "Ichinoseki Onsen Yamazakura Momonoyu": [38.9504, 141.1071],
+  "Tazawako Lake Resort & Onsen": [39.7411, 140.7269],
+  "Tazawa Kogen Hotel": [39.7791, 140.7621],
+  "Aoni Sanso (Mizusawa Onsen)": [39.7658, 140.7557],
   "Nakamuraya Ryokan": [43.0642, 141.3478],
   "SappoLodge": [43.0567, 141.3608],
   "JR Tower Hotel Nikko": [43.0681, 141.3522],
@@ -1521,6 +1531,9 @@ const HOTEL_INFO = {
   "Historical Ryokan Senyukan (Ōwani)": { price: "Check Booking (3 ppl)", avail: "Open on Booking", cls: "b-low" },
   "Saiei Ryokan (Hirosaki Castle)": { price: "Check Maps / direct", avail: "Chosen Stay", cls: "b-low" },
   "Ichinoseki Onsen Yamazakura Momonoyu": { price: "Check Maps / Booking", avail: "10m to Hiraizumi", cls: "b-low" },
+  "Tazawako Lake Resort & Onsen": { price: "€210 (3 ppl · 8.2/10)", avail: "Open on Booking", cls: "b-low" },
+  "Tazawa Kogen Hotel": { price: "€156 (3 ppl · 6m Nyūtō)", avail: "Open on Booking", cls: "b-low" },
+  "Aoni Sanso (Mizusawa Onsen)": { price: "€355 (3 ppl · 8.8/10)", avail: "Open on Booking", cls: "b-low" },
   "Nakamuraya Ryokan": { price: "~€160–€240/nt", avail: "Book by Oct (LNY+Fest)", cls: "b-high" },
   "SappoLodge": { price: "~€80–€140/nt", avail: "Book by Oct (LNY+Fest)", cls: "b-high" },
   "JR Tower Hotel Nikko": { price: "~€260–€420/nt", avail: "Book by Oct (LNY+Fest)", cls: "b-high" },
