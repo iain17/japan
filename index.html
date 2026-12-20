@@ -713,42 +713,57 @@ const ROUTES = [
             ],
             clips: [{ label: "Kotobuki Salmon (6:44)", vid: "Ey356ksgrP8", start: 404 }, { label: "Lake Shikotsu Day (8:50)", vid: "PSkyBDmCeCA", start: 530 }]
           },
-          { time: "12:45 → 14:05", micro: true, via: true, title: "🚗 Drive via Rt 276 → Tomakomai-Nishi IC → Do-O to Noboribetsu (~1h20 winter · 71 km)", coords: [42.705, 141.535], text: "Bypasses winter-closed Rt 141 (closed Nov 9 – Apr 12) onto plowed highway." },
-          { time: "14:15", fame: "Steaming Crater", fameClass: "f-mod", title: "Noboribetsu Hell Valley + Sengen Park Geyser", imgs: [IMG.noboribetsu], coords: [42.4979, 141.1489], text: "Walk the steaming Jigokudani sulfur boardwalk & Sengen geyser; 🟡 Oyunuma road closed in winter — trail/footbath status varies, check visitor center.",
+          { time: "12:45 → 13:20", micro: true, via: true, title: "🚗 Descend via Rt 276 → Tomakomai-Nishi IC (bypasses winter-closed Rt 141)", coords: [42.705, 141.535], text: "Plowed highway corridor down to the Pacific coast — break up the drive with a walk or bear stop below." },
+          { time: "13:20", fame: "On-the-Way Stop", fameClass: "f-gem", title: "Lake Utonai Swan Boardwalk (or Kojohama Beach / Bear Park / Edo Village)", imgs: [IMG.shikotsu, IMG.kojohama], coords: [42.7000, 141.6941], text: "Flat snowy Ramsar wetland & birch-forest boardwalk where wild whooper swans gather on the icy shore with Mt. Tarumae views; Warm michi-no-eki cafe right at the trailhead; Or swap to Kojohama Pacific Beach, Noboribetsu Bear Park Ropeway, or Date Jidaimura Edo Village below.",
             alts: [
-              { label: "🌋 Hell Valley", title: "Noboribetsu Hell Valley + Sengen Park Geyser", imgs: [IMG.noboribetsu], coords: [42.4979, 141.1489], text: "Walk the steaming Jigokudani sulfur boardwalk & Sengen geyser; 🟡 Oyunuma road closed in winter — check visitor center." },
-              { label: "🌊 Cape Chikyū Cliffs", title: "Cape Chikyū (Earth Cape) 100 m Sea-Cliff Walk", imgs: [IMG.chikyu, IMG.chikyu_lh], coords: [42.3025, 141.0014], text: "35 min south on flat coast road: dramatic 100 m Pacific cliffs & white lighthouse in daylight." },
+              { label: "🦢 Lake Utonai Walk", title: "Lake Utonai Swan & Snowy Birch Boardwalk", imgs: [IMG.shikotsu], coords: [42.7000, 141.6941], text: "Flat snowy Ramsar wetland & birch-forest boardwalk right off the Tomakomai route where wild whooper swans gather; Warm michi-no-eki cafe & lookout at the trailhead (~20 min detour)." },
+              { label: "🌊 Kojohama Coast Walk", title: "Kojohama Pacific Beach & Volcanic Coast Walk", imgs: [IMG.kojohama], coords: [42.4648, 141.2150], text: "Crisp, almost snow-free Pacific surf walk 10 min before Noboribetsu; Dramatic winter ocean swell against snow-dusted coastal bluffs with zero crowds." },
+              { label: "🐻 Bear Park Ropeway", title: "Noboribetsu Bear Park Ropeway & Frozen Lake Kuttara Lookout", imgs: [IMG.noboribetsu], coords: [42.4897, 141.1587], text: "7-min gondola right beside Hell Valley up Mt. Shihorei to see Hokkaidō brown bears (higuma) in the snow; Panoramic summit view over frozen crater Lake Kuttara plus the Yukara Ainu village (open all winter)." },
+              { label: "🏯 Edo Snow Village", title: "Noboribetsu Date Jidaimura (Snowy Edo Village)", imgs: [IMG.ouchi], coords: [42.4631, 141.1615], text: "8 min before Hell Valley: stroll a recreated wooden Edo-period samurai & ninja town under winter snow; Open year-round with indoor theater shows." }
+            ]
+          },
+          { time: "14:45", fame: "Steaming Crater", fameClass: "f-mod", title: "Noboribetsu Hell Valley + Oyunuma Forest Walk", imgs: [IMG.noboribetsu], coords: [42.4979, 141.1489], text: "Walk the steaming Jigokudani sulfur boardwalk & Sengen Park geyser before dusk; Extend into the snowy cedar forest trail toward Oyunuma & the natural hot-river footbath (🟡 road closed in winter — check visitor center for trail/footbath status).",
+            alts: [
+              { label: "🌋 Hell Valley & Trail", title: "Noboribetsu Hell Valley + Oyunuma Forest Walk", imgs: [IMG.noboribetsu], coords: [42.4979, 141.1489], text: "Walk the steaming Jigokudani sulfur boardwalk & Sengen geyser; Extend into the snowy forest trail toward Oyunuma & the steaming river footbath (🟡 check visitor center for trail status)." },
+              { label: "🐻 Bear Park Ropeway", title: "Noboribetsu Bear Park Ropeway & Lake Kuttara View", imgs: [IMG.noboribetsu], coords: [42.4897, 141.1587], text: "7-min gondola up Mt. Shihorei for Hokkaidō brown bears in snow, Yukara Ainu village & panoramic views over frozen Lake Kuttara (3 min from Sekisui Tei)." },
               { label: "🏔️ Karurusu Valley", title: "Karurusu Silent Snow Valley", imgs: [], coords: [42.5222, 141.0875], text: "Skip Hell Valley for a hushed mountain valley 15 min further inland with zero tour buses." }
             ]
           },
-          { time: "16:00", fame: "Before Sunset", fameClass: "f-gem", title: "Check in at Noboribetsu Sekisui Tei (3 min from Hell Valley)", imgs: [IMG.kojohama], coords: [42.4997, 141.1416], text: "Unwind in Noboribetsu's milky sulfur baths before dinner — zero night driving." }
+          { time: "16:15", fame: "Before Sunset", fameClass: "f-gem", title: "Check in at Noboribetsu Sekisui Tei (3 min from Hell Valley)", imgs: [IMG.kojohama], coords: [42.4997, 141.1416], text: "Unwind in Noboribetsu's milky sulfur baths before dinner — zero night driving." }
         ],
         things: [
-          { name: "Lake Shikotsu Ice Festival", coords: [42.7710, 141.4035], note: "Natural blue ice sculptures right on the lakeshore" },
-          { name: "Oyunuma Natural River Footbath", coords: [42.5015, 141.1585], note: "20m snowy forest walk from Hell Valley to a steaming hot river" },
-          { name: "Cape Chikyū (Earth Cape)", coords: [42.3025, 141.0014], note: "Optional 100 m Pacific sea cliffs & lighthouse (35m south)" }
+          { name: "Lake Utonai Swan Boardwalk", coords: [42.7000, 141.6941], note: "Flat snowy Ramsar wetland walk with wild whooper swans" },
+          { name: "Noboribetsu Bear Park Ropeway", coords: [42.4897, 141.1587], note: "Gondola to Hokkaidō brown bears in snow + Lake Kuttara lookout" },
+          { name: "Oyunuma Natural River Footbath", coords: [42.5015, 141.1585], note: "20m snowy forest walk from Hell Valley to a steaming hot river" }
         ],
         stay: "Mon night at Noboribetsu Sekisui Tei (chosen · €225 for 3 adults)",
         stays: [
           { name: "Noboribetsu Sekisui Tei", note: "Chosen stay · Classic Noboribetsu onsen hotel (3 min from Hell Valley)", bookingUrl: "https://www.booking.com/hotel/jp/noboribetsu-sekisui-tei.html?checkin=2027-02-08&checkout=2027-02-09&group_adults=3&no_rooms=1", picked: true }
         ],
-        places: ["Lake Shikotsu", "Noboribetsu Jigokudani Hell Valley"]
+        places: ["Lake Shikotsu", "Lake Utonai", "Noboribetsu Jigokudani Hell Valley", "Noboribetsu Bear Park"]
       },
       {
-        day: "Tue Feb 9", title: "Upopoy (Open Tue!) → Flat Expressway → New Chitose Airport (CTS)", drive: "🚗 ~1h30 + ✈️ 2h35", busy: "Quiet", busyClass: "b-low",
+        day: "Tue Feb 9", title: "Upopoy (or Cape Chikyū Cliffs / Bear Park) → CTS Airport", drive: "🚗 ~1h30–2h30 + ✈️ 2h35", busy: "Quiet", busyClass: "b-low",
         coords: [42.7752, 141.6923], zoom: 11, img: IMG.cts,
-        transit: "🚗→✈️ CAR DROP + FLIGHT: Noboribetsu → Upopoy (25m) → Drop 4WD at CTS by 12:45 → Direct flight CTS → Fukuoka (FUK ~15:00–17:35 · 2h35 · ~€80–€130 pp; alt: CTS → Haneda HND 1h40)",
-        why: "Why Tuesday Upopoy + CTS → Fukuoka: Upopoy is closed Mondays, sits 25 min north of Noboribetsu on the way to CTS, and flying straight south saves a full backtracking day to Tokyo.",
-        body: "Anchored for a 15:00+ flight: spend a couple of hours at Upopoy (open 09:00 Tuesdays · ¥1,200 / ¥1,000 online) — Japan's only national museum & open-air lakeside village for the indigenous Ainu people — then glide ~1h up the flat Do-O Expressway to CTS.",
+        transit: "🚗→✈️ CAR DROP + FLIGHT: Upopoy (76 km total) OR Cape Chikyū cliffs (126 km) / Both (128 km, leave 08:00) → Drop 4WD at CTS by 12:45 → Direct CTS → Fukuoka (~15:00 · 2h35 · ~€80–€130 pp)",
+        why: "Why Tuesday is so flexible: Upopoy opens 09:00 right on the way north (25m), OR swing 35 min south first to Cape Chikyū & Tokkarisho's dramatic 100 m Pacific sea cliffs — you can even fit BOTH Cape Chikyū + Upopoy (+2 km!) if you roll out at 08:00.",
+        body: "Anchored for a 15:00+ flight: choose between Upopoy National Ainu Museum & open-air lakeside village, a dramatic Pacific sea-cliff walk at Cape Chikyū & Tokkarisho, both back-to-back, or a morning gondola up to Noboribetsu Bear Park — then cruise up the flat Do-O Expressway to CTS.",
         timeline: [
-          { time: "08:00", micro: true, title: "⏰ Wake up at Sekisui Tei, breakfast & check out (25 min flat drive to Upopoy)", coords: [42.4997, 141.1416], text: "Top up petrol on the way so CTS drop-off takes 5 minutes; Upopoy parking opens 08:30 & doors open 09:00." },
-          { time: "09:30", fame: "Uncrowded · €6–€7", fameClass: "f-gem", title: "Upopoy National Ainu Museum & Open-Air Park (Open Tue 09:00!)", imgs: [IMG.shiraoi, IMG.poroto_fire], coords: [42.5597, 141.3636], text: "Japan's first national museum dedicated to Hokkaidō's indigenous Ainu people — completely different from mainland Japanese shrines, exploring animist spirit beliefs (kamuy), bark-cloth embroidery, language & history from Ainu perspectives; Half modern museum, half snowy lakeside park on Lake Poroto with a reconstructed traditional thatched village (kotan) and craft studios; Catch live UNESCO-listed Ainu dance & mukkuri (bamboo mouth harp) performances — ¥1,200 at the door or ¥1,000 (~€6) online." },
-          { time: "11:30 → 12:35", micro: true, via: true, title: "🚗 Drive Flat Do-O Expwy → CTS Rental Village (48 km · ~1h winter)", coords: [42.7920, 141.6780], text: "Drop keys & take free 10-min shuttle to CTS terminal — 2h+ buffer before ~15:00 flight." },
+          { time: "08:00", micro: true, title: "⏰ Wake up at Sekisui Tei, breakfast & check out (leave 08:00 if adding Cape Chikyū)", coords: [42.4997, 141.1416], text: "Top up petrol on the way so CTS drop-off takes 5 minutes; Upopoy opens 09:00 (parking 08:30)." },
+          { time: "09:15", fame: "Pick Morning Finale", fameClass: "f-gem", title: "Upopoy National Ainu Museum & Open-Air Park (Open Tue 09:00!)", imgs: [IMG.shiraoi, IMG.poroto_fire], coords: [42.5597, 141.3636], text: "Japan's first national museum dedicated to Hokkaidō's indigenous Ainu people — completely different from mainland Japanese shrines, exploring animist spirit beliefs (kamuy), bark-cloth embroidery, language & history from Ainu perspectives; Half modern museum, half snowy lakeside park on Lake Poroto with a reconstructed traditional thatched village (kotan) and craft studios; Catch live UNESCO-listed Ainu dance & mukkuri (bamboo mouth harp) performances — ¥1,200 at the door or ¥1,000 (~€6) online.",
+            alts: [
+              { label: "🏛️ Upopoy Ainu Park", title: "Upopoy National Ainu Museum & Open-Air Park (Open Tue 09:00!)", imgs: [IMG.shiraoi, IMG.poroto_fire], coords: [42.5597, 141.3636], text: "Japan's first national museum dedicated to Hokkaidō's indigenous Ainu people — completely different from mainland Japanese shrines, exploring animist spirit beliefs (kamuy), bark-cloth embroidery, language & history from Ainu perspectives; Half modern museum, half snowy lakeside park on Lake Poroto with a reconstructed traditional thatched village (kotan) and craft studios; Catch live UNESCO-listed Ainu dance & mukkuri (bamboo mouth harp) performances — ¥1,200 at the door or ¥1,000 (~€6) online." },
+              { label: "🌊 Cape Chikyū & Tokkarisho", title: "Cape Chikyū (Earth Cape) & Tokkarisho 100 m Sea-Cliff Walk", imgs: [IMG.chikyu, IMG.chikyu_lh], coords: [42.3025, 141.0014], text: "35 min south along the flat low-snow Pacific coast to Muroran's sheer 100 m sea cliffs & white lighthouse; Walk 5 min east to Tokkarisho Cliff Lookout (42.3107, 141.0112) for wild sea-stack views; Depart 10:45 via Do-O Expwy to reach CTS Rental Village by 12:40 (126 km total)." },
+              { label: "🌊+🏛️ Cape Chikyū → Upopoy", title: "Combo: Cape Chikyū Sea Cliffs (08:45) → Upopoy Ainu Park (10:15)", imgs: [IMG.chikyu, IMG.shiraoi], coords: [42.3025, 141.0014], text: "Leave Sekisui Tei at 08:00 sharp for 45 min at Cape Chikyū's dramatic Pacific cliffs (08:45–09:30); Upopoy sits right on the way north (+2 km total!) for a 75-min visit (10:15–11:30); Still reaches CTS Rental Village by 12:35 (128 km total)." },
+              { label: "🐻 Morning Bear Park", title: "Noboribetsu Bear Park Ropeway & Frozen Lake Kuttara", imgs: [IMG.noboribetsu], coords: [42.4897, 141.1587], text: "3 min from Sekisui Tei if you saved the gondola & Hokkaidō brown bears in snow for Tuesday morning; Opens 09:30 — spend 90 min at the summit & Lake Kuttara lookout, then cruise ~1h10 up Do-O Expwy straight to CTS." }
+            ]
+          },
+          { time: "11:30 → 12:35", micro: true, via: true, title: "🚗 Drive Flat Do-O Expwy → CTS Rental Village (~1h from Upopoy · ~1h55 from Cape Chikyū)", coords: [42.7920, 141.6780], text: "Drop keys & take free 10-min shuttle to CTS terminal — 2h+ buffer before ~15:00 flight." },
           { time: "15:00 → 17:35", micro: true, title: "✈️ Fly CTS → Fukuoka (FUK · 2h35 · ~€80–€130 pp; alt: Haneda 1h40)", coords: [33.5859, 130.4507], text: "Direct flight south skips backtracking to Tokyo." }
         ],
         stay: "No Hokkaidō hotel tonight — fly out (Tokyo, Osaka, or Fukuoka)",
         stays: [],
-        places: ["New Chitose Airport"]
+        places: ["Upopoy National Ainu Museum", "Cape Chikyu Muroran", "New Chitose Airport"]
       }
     ]
   },
